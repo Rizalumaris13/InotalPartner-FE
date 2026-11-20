@@ -4,7 +4,7 @@ import { navItems } from '../data/sidebarNavItems'
 
 export default function Sidebar({ user, activeNav, setActiveNav, sidebarOpen, setSidebarOpen, onNavigate }) {
   const [showUserMenu, setShowUserMenu] = useState(false)
-  const [openDropdowns, setOpenDropdowns] = useState({}) 
+  const [openDropdowns, setOpenDropdowns] = useState({})
   const menuRef = useRef(null)
 
   useEffect(() => {
@@ -31,7 +31,7 @@ export default function Sidebar({ user, activeNav, setActiveNav, sidebarOpen, se
       if (item.subGroups) {
         item.subGroups.forEach(group => {
           let isGroupMatch = false
-          
+
           if (group.key === 'aboutSettingsGroup' && activeNav === 'formAboutMember') {
             isGroupMatch = true
           }
@@ -115,7 +115,7 @@ export default function Sidebar({ user, activeNav, setActiveNav, sidebarOpen, se
             const hasSubGroups = !!item.subGroups
             const hasChildren = hasSubItems || hasSubGroups
             const isOpen = openDropdowns[item.key]
-            
+
             // Cek apakah ada anak aktif (level 1 atau level 2 atau level 3)
             const isSubItemActive = hasSubItems && item.subItems.some(sub => sub.key === activeNav)
             const isSubGroupActive = hasSubGroups && item.subGroups.some(group => {
@@ -153,11 +153,11 @@ export default function Sidebar({ user, activeNav, setActiveNav, sidebarOpen, se
                     <item.icon size={17} className={isActive ? 'text-sky-500' : 'text-gray-400'} />
                     {item.label}
                   </div>
-                  
+
                   {hasChildren && (
-                    <ChevronDown 
-                      size={16} 
-                      className={`transition-transform duration-200 ${isOpen ? 'rotate-180 text-sky-500' : 'text-gray-400'}`} 
+                    <ChevronDown
+                      size={16}
+                      className={`transition-transform duration-200 ${isOpen ? 'rotate-180 text-sky-500' : 'text-gray-400'}`}
                     />
                   )}
                 </button>
@@ -170,9 +170,9 @@ export default function Sidebar({ user, activeNav, setActiveNav, sidebarOpen, se
                       return (
                         <button
                           key={subItem.key}
-                          onClick={() => { 
+                          onClick={() => {
                             setActiveNav(subItem.key)
-                            setSidebarOpen(false) 
+                            setSidebarOpen(false)
                           }}
                           className={`w-full py-2 pr-3 pl-11 rounded-xl text-sm font-medium transition-all text-left
                             ${isSubActive
@@ -191,7 +191,7 @@ export default function Sidebar({ user, activeNav, setActiveNav, sidebarOpen, se
                   <div className="flex flex-col space-y-1 mt-0.5 pl-6 border-l-2 border-sky-100 ml-5">
                     {item.subGroups.map(group => {
                       const isGroupOpen = openDropdowns[group.key]
-                      const isGroupActive = 
+                      const isGroupActive =
                         (group.key === 'aboutSettingsGroup' && activeNav === 'formAboutMember') ||
                         group.items?.some(sub => {
                           if (sub.key === activeNav) return true
@@ -211,9 +211,9 @@ export default function Sidebar({ user, activeNav, setActiveNav, sidebarOpen, se
                                 : 'text-gray-600 hover:text-gray-900 hover:bg-gray-50'}`}
                           >
                             <span>{group.label}</span>
-                            <ChevronDown 
-                              size={14} 
-                              className={`transition-transform duration-200 ${isGroupOpen ? 'rotate-180 text-sky-500' : 'text-gray-400'}`} 
+                            <ChevronDown
+                              size={14}
+                              className={`transition-transform duration-200 ${isGroupOpen ? 'rotate-180 text-sky-500' : 'text-gray-400'}`}
                             />
                           </button>
 
@@ -235,9 +235,9 @@ export default function Sidebar({ user, activeNav, setActiveNav, sidebarOpen, se
                                             : 'text-gray-600 hover:text-gray-900 hover:bg-gray-50'}`}
                                       >
                                         <span>{subItem.label}</span>
-                                        <ChevronDown 
-                                          size={13} 
-                                          className={`transition-transform duration-200 ${isNestedOpen ? 'rotate-180 text-sky-500' : 'text-gray-400'}`} 
+                                        <ChevronDown
+                                          size={13}
+                                          className={`transition-transform duration-200 ${isNestedOpen ? 'rotate-180 text-sky-500' : 'text-gray-400'}`}
                                         />
                                       </button>
 
@@ -272,9 +272,9 @@ export default function Sidebar({ user, activeNav, setActiveNav, sidebarOpen, se
                                 return (
                                   <button
                                     key={subItem.key}
-                                    onClick={() => { 
+                                    onClick={() => {
                                       setActiveNav(subItem.key)
-                                      setSidebarOpen(false) 
+                                      setSidebarOpen(false)
                                     }}
                                     className={`w-full py-1.5 px-2.5 rounded-lg text-xs font-medium transition-all text-left
                                       ${isSubActive
@@ -314,7 +314,7 @@ export default function Sidebar({ user, activeNav, setActiveNav, sidebarOpen, se
             </div>
           )}
 
-          <div 
+          <div
             onClick={() => setShowUserMenu(!showUserMenu)}
             className="flex items-center gap-3 px-3 py-2.5 rounded-xl bg-sky-50 cursor-pointer hover:bg-sky-100 transition-colors"
           >

@@ -95,6 +95,15 @@ export function useAuth() {
     }
   }, [])
 
+  // ── Update Local User Session ─────────────────────────────────
+  const updateSessionUser = useCallback((updatedUserData) => {
+    setUser((prevUser) => {
+      const newUser = { ...prevUser, ...updatedUserData }
+      localStorage.setItem(USER_KEY, JSON.stringify(newUser))
+      return newUser
+    })
+  }, [])
+
   // ── Logout ────────────────────────────────────────────────────
   const logout = useCallback(() => {
     clearSession()
@@ -104,7 +113,7 @@ export function useAuth() {
 
   return {
     user,
-    role: user?.role || 'guest', // Expose role langsung, default ke guest jika belum login
+    role: (typeof user?.role === 'object' ? user?.role?.name : user?.role) || '', // Role pengguna yang login; kosong jika belum login/tidak tersedia
     token,
     loading,
     error,
@@ -113,6 +122,7 @@ export function useAuth() {
     register,
     googleLogin,
     changePassword,
+    updateSessionUser,
     logout,
     setError,
   }

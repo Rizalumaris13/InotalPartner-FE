@@ -1,15 +1,134 @@
-import { Menu, ChevronRight } from 'lucide-react'
+import { useState, useRef, useEffect } from 'react'
+import {
+  Menu,
+  ChevronRight,
+  ChevronDown,
+  User,
+  Key,
+  Settings,
+  LogOut,
+  Bell,
+  CheckCheck,
+} from 'lucide-react'
 import { navItems } from '../data/sidebarNavItems'
 import { JOIN_SECTION_NAV_GROUP } from '../data/homepageJoinSection'
 import { ABOUT_INTRO_NAV } from '../data/aboutIntro'
 import { HOMEPAGE_SERVICES_NAV } from '../data/homepageServices'
 import { ABOUT_EMPOWERING_NAV } from '../data/aboutEmpowering'
+import { useAuth } from '../hooks/useAuth'
 
-export default function Topbar({ activeNav, setSidebarOpen }) {
+// Data dummy awal notifikasi (aktivitas akun & kemitraan)
+const INITIAL_NOTIFICATIONS = [
+  {
+    id: 1,
+    title: 'Pengajuan Kemitraan Diterima',
+    description: 'Proposal kemitraan strategis Anda telah disetujui oleh tim Inotal Partner.',
+    time: '10 menit yang lalu',
+    unread: true,
+  },
+  {
+    id: 2,
+    title: 'Verifikasi Dokumen Profil',
+    description: 'Dokumen legalitas profil perusahaan Anda berhasil diverifikasi.',
+    time: '1 jam yang lalu',
+    unread: true,
+  },
+  {
+    id: 3,
+    title: 'Undangan Kolaborasi Baru',
+    description: 'Ada 1 program kolaborasi inovasi baru yang sesuai dengan industri Anda.',
+    time: '3 jam yang lalu',
+    unread: true,
+  },
+  {
+    id: 4,
+    title: 'Pembaruan Kebijakan Kemitraan',
+    description: 'Kami telah memperbarui syarat dan ketentuan kemitraan tahun 2026.',
+    time: 'Kemarin',
+    unread: false,
+  },
+  {
+    id: 5,
+    title: 'Selamat Datang di Inotal Partner',
+    description: 'Akun Anda telah aktif. Jelajahi fitur dan peluang kemitraan sekarang.',
+    time: '3 hari yang lalu',
+    unread: false,
+  },
+]
+
+export default function Topbar({
+  activeNav,
+  setSidebarOpen,
+  user: userProp,
+  setActiveNav,
+  onNavigate,
+}) {
+  const { user: authUser, role: authRole, logout } = useAuth()
+  const user = userProp || authUser
+  const currentRole =
+    (typeof user?.role === 'object' ? user?.role?.name : user?.role) ||
+    authRole ||
+    'guest'
+  const isGuest = currentRole === 'guest'
+
+  // State notifikasi
+  const [notifications, setNotifications] = useState(INITIAL_NOTIFICATIONS)
+  const [notifOpen, setNotifOpen] = useState(false)
+  const notifRef = useRef(null)
+
+  const unreadCount = notifications.filter((n) => n.unread).length
+
+  const handleMarkAllAsRead = () => {
+    setNotifications((prev) => prev.map((item) => ({ ...item, unread: false })))
+  }
+
+  const handleNotificationClick = (id) => {
+    setNotifications((prev) =>
+      prev.map((item) => (item.id === id ? { ...item, unread: false } : item))
+    )
+  }
+
+  // Profile dropdown state
+  const [dropdownOpen, setDropdownOpen] = useState(false)
+  const dropdownRef = useRef(null)
+
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+        setDropdownOpen(false)
+      }
+      if (notifRef.current && !notifRef.current.contains(event.target)) {
+        setNotifOpen(false)
+      }
+    }
+    document.addEventListener('mousedown', handleClickOutside)
+    return () => document.removeEventListener('mousedown', handleClickOutside)
+  }, [])
+
+  const handleLogout = () => {
+    setDropdownOpen(false)
+    if (logout) {
+      logout()
+    } else {
+      localStorage.removeItem('inotal_token')
+      localStorage.removeItem('inotal_user')
+    }
+    onNavigate?.('login')
+  }
+
+  const handleMenuClick = (navKey) => {
+    setDropdownOpen(false)
+    setActiveNav?.(navKey)
+  }
+
+  const initials = user?.full_name?.slice(0, 2).toUpperCase() || '??'
+  const displayName = user?.full_name || 'Guest User'
   const getActiveLabel = () => {
     if (activeNav === 'dashboard') return 'Dashboard'
-    if (activeNav === 'formAboutMember') return 'About / Form Member'
+    if (activeNav === 'profile') return 'Profil'
     if (activeNav === 'changePassword') return 'Change Password'
+    if (activeNav === 'settings') return 'Pengaturan Aplikasi'
+    if (activeNav === 'formAboutMember') return 'About / Form Member'
 
     const empoweringItem = ABOUT_EMPOWERING_NAV.subItems.find((item) => item.key === activeNav)
     if (empoweringItem) return `${ABOUT_EMPOWERING_NAV.label} / ${empoweringItem.label}`
@@ -67,6 +186,195 @@ export default function Topbar({ activeNav, setSidebarOpen }) {
         </div>
       </div>
 
+      <div className="flex items-center gap-2">
+        {/* Notification Dropdown (hanya untuk role guest) */}
+        {isGuest && (
+          <div className="relative" ref={notifRef}>
+            <button
+              type="button"
+              onClick={() => setNotifOpen((prev) => !prev)}
+              aria-label="Notifikasi"
+              aria-expanded={notifOpen}
+              className={`relative p-2 rounded-lg transition-colors focus:outline-none ${
+                notifOpen ? 'text-sky-600 bg-sky-50' : 'text-gray-500 hover:text-gray-700 hover:bg-slate-50'
+              }`}
+            >
+              <Bell size={18} />
+              {unreadCount > 0 && (
+                <span className="absolute top-1 right-1 flex items-center justify-center min-w-[16px] h-4 px-1 rounded-full bg-red-500 text-[10px] font-bold text-white leading-none shadow-sm">
+                  {unreadCount > 99 ? '99+' : unreadCount}
+                </span>
+              )}
+            </button>
+
+            {notifOpen && (
+              <div className="absolute right-0 top-full mt-2 w-80 sm:w-96 bg-white border border-gray-100 rounded-2xl shadow-[0_4px_24px_-4px_rgba(0,0,0,0.12)] py-2 z-50 animate-in fade-in zoom-in-95 duration-150">
+                {/* Header Notifikasi */}
+                <div className="px-4 py-2.5 border-b border-gray-100 flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <h3 className="text-xs font-bold text-gray-800">Notifikasi</h3>
+                    {unreadCount > 0 && (
+                      <span className="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-sky-100 text-sky-600">
+                        {unreadCount} baru
+                      </span>
+                    )}
+                  </div>
+                  {unreadCount > 0 && (
+                    <button
+                      type="button"
+                      onClick={handleMarkAllAsRead}
+                      className="text-[11px] font-medium text-sky-600 hover:text-sky-700 flex items-center gap-1 transition-colors"
+                    >
+                      <CheckCheck size={14} />
+                      <span>Tandai dibaca</span>
+                    </button>
+                  )}
+                </div>
+
+                {/* List Notifikasi */}
+                <div className="max-h-80 overflow-y-auto divide-y divide-gray-50">
+                  {notifications.length === 0 ? (
+                    <div className="py-8 text-center text-gray-400 text-xs">
+                      Tidak ada notifikasi saat ini
+                    </div>
+                  ) : (
+                    notifications.map((item) => (
+                      <div
+                        key={item.id}
+                        onClick={() => handleNotificationClick(item.id)}
+                        className={`p-3.5 flex items-start gap-3 hover:bg-slate-50 transition-colors cursor-pointer ${
+                          item.unread ? 'bg-sky-50/40' : ''
+                        }`}
+                      >
+                        <div
+                          className={`w-2 h-2 rounded-full mt-1.5 shrink-0 ${
+                            item.unread ? 'bg-sky-500' : 'bg-transparent'
+                          }`}
+                        />
+                        <div className="flex-1 min-w-0">
+                          <p
+                            className={`text-xs ${
+                              item.unread
+                                ? 'font-bold text-gray-900'
+                                : 'font-medium text-gray-700'
+                            }`}
+                          >
+                            {item.title}
+                          </p>
+                          <p className="text-[11.5px] leading-relaxed text-gray-500 mt-1 line-clamp-2 break-words">
+                            {item.description}
+                          </p>
+                          <span className="inline-block text-[10px] font-medium text-gray-400 mt-1.5">
+                            {item.time}
+                          </span>
+                        </div>
+                      </div>
+                    ))
+                  )}
+                </div>
+
+                {/* Footer Dropdown Notifikasi */}
+                <div className="px-4 py-2 border-t border-gray-100 bg-gray-50/50 text-center">
+                  <span className="text-[11px] text-gray-400">
+                    Aktivitas Akun & Kemitraan
+                  </span>
+                </div>
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* User profile dropdown (Shopee-style) */}
+        <div className="relative" ref={dropdownRef}>
+          <button
+            type="button"
+            onClick={() => setDropdownOpen((prev) => !prev)}
+            className="flex items-center gap-2.5 py-1 px-2 rounded-lg hover:bg-slate-50 transition-colors focus:outline-none"
+            aria-expanded={dropdownOpen}
+            aria-haspopup="true"
+          >
+            {user?.avatar_url ? (
+              <img
+                src={user.avatar_url}
+                alt={displayName}
+                className="w-8 h-8 rounded-full object-cover shrink-0 border border-slate-200"
+              />
+            ) : (
+              <div className="w-8 h-8 rounded-full bg-sky-500 flex items-center justify-center shrink-0">
+                <span className="text-white text-xs font-bold">{initials}</span>
+              </div>
+            )}
+
+            <span className="hidden md:inline-block text-xs font-medium text-gray-700 max-w-[140px] truncate">
+              {displayName}
+            </span>
+
+            <ChevronDown
+              size={14}
+              className={`text-gray-400 transition-transform duration-200 ${
+                dropdownOpen ? 'rotate-180 text-sky-500' : ''
+              }`}
+            />
+          </button>
+
+          {dropdownOpen && (
+            <div className="absolute right-0 top-full mt-2 w-56 bg-white border border-gray-100 rounded-xl shadow-[0_4px_24px_-4px_rgba(0,0,0,0.12)] py-1.5 z-50 animate-in fade-in zoom-in-95 duration-150">
+              {/* User quick info in dropdown */}
+              <div className="px-4 py-2.5 border-b border-gray-100 mb-1">
+                <p className="text-xs font-semibold text-gray-800 truncate" title={displayName}>
+                  {displayName}
+                </p>
+                <p className="text-[11px] text-gray-400 truncate" title={user?.email}>
+                  {user?.email || 'No email available'}
+                </p>
+              </div>
+
+              {/* 1. Profile */}
+              <button
+                type="button"
+                onClick={() => handleMenuClick('profile')}
+                className="w-full flex items-center gap-3 px-4 py-2 text-xs font-medium text-gray-700 hover:bg-slate-50 hover:text-sky-600 transition-colors text-left"
+              >
+                <User size={15} className="text-gray-400" />
+                <span>Profile</span>
+              </button>
+
+              {/* 2. Change Password */}
+              <button
+                type="button"
+                onClick={() => handleMenuClick('changePassword')}
+                className="w-full flex items-center gap-3 px-4 py-2 text-xs font-medium text-gray-700 hover:bg-slate-50 hover:text-sky-600 transition-colors text-left"
+              >
+                <Key size={15} className="text-gray-400" />
+                <span>Change Password</span>
+              </button>
+
+              {/* 3. Application Settings */}
+              <button
+                type="button"
+                onClick={() => handleMenuClick('settings')}
+                className="w-full flex items-center gap-3 px-4 py-2 text-xs font-medium text-gray-700 hover:bg-slate-50 hover:text-sky-600 transition-colors text-left"
+              >
+                <Settings size={15} className="text-gray-400" />
+                <span>Application Settings</span>
+              </button>
+
+              {/* Divider */}
+              <div className="my-1 border-t border-gray-100" />
+
+              {/* 4. Log Out */}
+              <button
+                type="button"
+                onClick={handleLogout}
+                className="w-full flex items-center gap-3 px-4 py-2 text-xs font-medium text-red-500 hover:bg-red-50 hover:text-red-600 transition-colors text-left"
+              >
+                <LogOut size={15} className="text-red-500" />
+                <span>Log Out</span>
+              </button>
+            </div>
+          )}
+        </div>
+      </div>
     </header>
   )
 }

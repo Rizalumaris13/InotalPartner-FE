@@ -32,7 +32,7 @@ export default function PublicAboutCards({ onNavigate, preview = false }) {
             status: 'preview',
             cards: previewAboutCards,
             message:
-              'Pratinjau kartu lama — endpoint /api/public/about/cards belum tersedia. Isi dan URL contoh belum dikelola admin.',
+              'About cards preview — /api/public/about/cards endpoint is not yet available.',
           })
         } else {
           setResult({
@@ -40,7 +40,7 @@ export default function PublicAboutCards({ onNavigate, preview = false }) {
             cards: [],
             message: getAboutCardErrorMessage(
               error,
-              'Kartu Tentang belum dapat dimuat. Coba lagi nanti.',
+              'Failed to load About cards. Please try again later.',
             ),
           })
         }
@@ -70,7 +70,7 @@ export default function PublicAboutCards({ onNavigate, preview = false }) {
           }}
           className="mt-4 rounded-lg bg-sky-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-sky-700"
         >
-          Coba Lagi
+          Try Again
         </button>
       </div>
     )

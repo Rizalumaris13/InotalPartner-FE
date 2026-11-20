@@ -6,6 +6,7 @@ import ServiceDistributionChart from '../components/ServiceDistributionChart'
 import ActivePartnersList from '../components/ActivePartnersList'
 import CollaborationProjectsList from '../components/CollaborationProjectsList'
 import PlaceholderPage from '../components/PlaceholderPage'
+import ProfilePage from './ProfilePage'
 import ChangePasswordPage from './ChangePasswordPage'
 import UserPage from './UserPage'
 import CreatePost from './CreatePost'
@@ -128,6 +129,8 @@ export default function DashboardPage({ onNavigate }) {
             </div>
           </>
         )
+      case 'profile':
+        return <ProfilePage />
       case 'changePassword':
         return <ChangePasswordPage />
       case 'company':
@@ -374,6 +377,9 @@ export default function DashboardPage({ onNavigate }) {
         <Topbar 
           activeNav={activeNav} 
           setSidebarOpen={setSidebarOpen} 
+          user={user}
+          setActiveNav={handleNav}
+          onNavigate={onNavigate}
         />
 
         <main className="flex-1 overflow-y-auto p-5 lg:p-6">
