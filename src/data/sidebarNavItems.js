@@ -6,6 +6,7 @@ import { PAGE_BANNER_PAGES, PAGE_BANNER_ROLES } from './pageBanners'
 import { JOIN_SECTION_NAV_GROUP } from './homepageJoinSection'
 import { ABOUT_INTRO_NAV } from './aboutIntro'
 import { HOMEPAGE_SERVICES_NAV } from './homepageServices'
+import { HOMEPAGE_CTA_NAV } from './homepageCta'
 import { ABOUT_EMPOWERING_NAV } from './aboutEmpowering'
 import { COMPANY_MENUS, COMPANY_ROLES } from './companyInputs'
 
@@ -54,6 +55,13 @@ export const navItems = [
         label: HOMEPAGE_SERVICES_NAV.group,
         items: [
           { key: HOMEPAGE_SERVICES_NAV.key, label: HOMEPAGE_SERVICES_NAV.label },
+        ],
+      },
+      {
+        key: 'homeCTAGroup',
+        label: HOMEPAGE_CTA_NAV.group,
+        items: [
+          { key: HOMEPAGE_CTA_NAV.key, label: HOMEPAGE_CTA_NAV.label },
         ],
       },
     ],

@@ -38,6 +38,7 @@ import PageBannerPage from './PageBannerPage'
 import HomepageJoinImagesPage from './HomepageJoinImagesPage'
 import HomepageJoinCardsPage from './HomepageJoinCardsPage'
 import HomepageServicesPage from './HomepageServicesPage'
+import HomepageCtaPage from './HomepageCtaPage'
 import { PAGE_BANNER_PAGES } from '../data/pageBanners'
 import CompanyInputPage from './CompanyInputPage'
 
@@ -192,6 +193,9 @@ export default function DashboardPage({ onNavigate }) {
 
       case 'homeServices':
         return <HomepageServicesPage role={user?.role} />
+
+      case 'homeCTA':
+        return <HomepageCtaPage role={user?.role} />
 
       case 'createSlider':
         return (
