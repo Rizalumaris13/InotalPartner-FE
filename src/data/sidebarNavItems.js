@@ -63,75 +63,12 @@ export const navItems = [
     label: 'About',
     icon: Info,
     roles: ['super_admin','admin'],
-    subGroups: [
-      {
-        key: 'aboutIntroGroup',
-        label: ABOUT_INTRO_NAV.group,
-        items: [
-          { key: ABOUT_INTRO_NAV.key, label: ABOUT_INTRO_NAV.label },
-        ],
-      },
-      {
-        key: 'aboutVideoGroup',
-        label: 'Video Profil',
-        items: [
-          { key: 'createVideo', label: 'Create Video' },
-          { key: 'listVideo',   label: 'List Video' },
-          { key: 'videoSetting', label: 'Deskripsi Video' },
-          {
-            key: 'aboutHighlightGroup',
-            label: 'Poin Video',
-            isSubGroup: true,
-            items: [
-              { key: 'createVideoHighlight', label: 'Tambah Poin Video' },
-              { key: 'listVideoHighlight',   label: 'Daftar Poin Video' },
-            ],
-          },
-        ],
-      },
-      {
-        key: 'aboutStatisticGroup',
-        label: 'Statistik',
-        items: [
-          { key: 'createStatistic', label: 'Tambah Statistik' },
-          { key: 'listStatistic', label: 'List Statistik' },
-        ],
-      },
-      {
-        key: 'aboutSettingsGroup',
-        label: 'Tim Kami',
-        items: [
-          { key: 'createAbout', label: 'Tambah Tim Kami' },
-          { key: 'listAbout', label: 'List Tim Kami' },
-        ],
-      },
-      {
-        key: 'aboutFAQGroup',
-        label: 'FAQ',
-        items: [
-          { key: 'createFAQ',   label: 'Create FAQ' },
-          { key: 'listFAQ',     label: 'List FAQ' },
-        ],
-      },
-      {
-        key: 'aboutJoinInvitationGroup',
-        label: 'Ajakan Bergabung',
-        items: [
-          { key: 'createJoinInvitation', label: 'Tambah Ajakan Bergabung' },
-          { key: 'listJoinInvitation', label: 'Daftar Ajakan Bergabung' },
-        ],
-      },
-    ],
   },
   {
     key: 'partners',
     label: 'Kemitraan',
     icon: Handshake,
     roles: ['super_admin', 'admin'],
-  },
-  {
-    ...ABOUT_EMPOWERING_NAV,
-    icon: LayoutList,
   },
   { key: 'users',     label: 'Users',         icon: Users,           roles: ['super_admin','admin'] },
   {

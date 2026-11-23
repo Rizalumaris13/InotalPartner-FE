@@ -29,9 +29,12 @@ const ALL_PAGES = [
 
 /**
  * Hash route yang didukung:
- * #                 -> landing
- * #berita           -> daftar berita
- * #berita/contoh-slug -> detail berita
+ * #                     -> landing
+ * #berita               -> daftar berita
+ * #berita/contoh-slug   -> detail berita
+ * #dashboard            -> dashboard default
+ * #dashboard/about      -> dashboard sub-halaman about
+ * #dashboard/listVideo  -> dashboard sub-halaman listVideo
  */
 function getRouteFromHash() {
   const rawHash = window.location.hash.replace(/^#/, '').trim()
@@ -44,21 +47,25 @@ function getRouteFromHash() {
   })()
 
   if (!decodedHash) {
-    return { page: 'landing', slug: null }
+    return { page: 'landing', slug: null, subPage: null }
   }
 
   const [route, ...slugParts] = decodedHash.split('/')
   const slug = slugParts.join('/')
 
   if (route === 'berita' && slug) {
-    return { page: 'detailBerita', slug }
+    return { page: 'detailBerita', slug, subPage: null }
+  }
+
+  if (route === 'dashboard') {
+    return { page: 'dashboard', slug: null, subPage: slug || null }
   }
 
   if (ALL_PAGES.includes(route)) {
-    return { page: route, slug: null }
+    return { page: route, slug: null, subPage: null }
   }
 
-  return { page: 'landing', slug: null }
+  return { page: 'landing', slug: null, subPage: null }
 }
 
 function requiresLogin(page) {
@@ -70,8 +77,8 @@ function getInitialRoute() {
   const route = getRouteFromHash()
 
   if (requiresLogin(route.page)) {
-    window.location.hash = 'login'
-    return { page: 'login', slug: null }
+    window.history.replaceState(null, '', '#login')
+    return { page: 'login', slug: null, subPage: null }
   }
 
   return route
@@ -80,25 +87,37 @@ function getInitialRoute() {
 function App() {
   const [route, setRoute] = useState(getInitialRoute)
 
-  const navigate = useCallback((target) => {
+  const navigate = useCallback((target, options = {}) => {
+    const { replace = false } = options
     const safeTarget = String(target || 'landing').replace(/^#/, '')
-    const [targetPage] = safeTarget.split('/')
+    const [targetPage, ...targetParts] = safeTarget.split('/')
 
     if (requiresLogin(targetPage)) {
-      window.location.hash = 'login'
-      setRoute({ page: 'login', slug: null })
+      window.history.replaceState(null, '', '#login')
+      setRoute({ page: 'login', slug: null, subPage: null })
       return
     }
 
-    // Perbarui state dan hash agar URL bisa dibuka langsung,
-    // di-refresh, serta mendukung tombol Back/Forward browser.
-    setRoute(
-      targetPage === 'berita' && safeTarget.includes('/')
-        ? { page: 'detailBerita', slug: safeTarget.slice('berita/'.length) }
-        : { page: targetPage === 'landing' ? 'landing' : targetPage, slug: null }
-    )
+    const nextRoute = (() => {
+      if (targetPage === 'berita' && targetParts.length > 0) {
+        return { page: 'detailBerita', slug: targetParts.join('/'), subPage: null }
+      }
+      if (targetPage === 'dashboard') {
+        return { page: 'dashboard', slug: null, subPage: targetParts.join('/') || null }
+      }
+      return { page: targetPage === 'landing' ? 'landing' : targetPage, slug: null, subPage: null }
+    })()
 
-    window.location.hash = safeTarget === 'landing' ? '' : safeTarget
+    setRoute(nextRoute)
+
+    const hashString = safeTarget === 'landing' ? '' : `#${safeTarget}`
+    if (replace) {
+      window.history.replaceState(null, '', hashString || window.location.pathname)
+    } else {
+      if (window.location.hash !== hashString) {
+        window.location.hash = hashString
+      }
+    }
     window.scrollTo({ top: 0, behavior: 'auto' })
   }, [])
 
@@ -108,8 +127,8 @@ function App() {
       const nextRoute = getRouteFromHash()
 
       if (requiresLogin(nextRoute.page)) {
-        window.location.hash = 'login'
-        setRoute({ page: 'login', slug: null })
+        window.history.replaceState(null, '', '#login')
+        setRoute({ page: 'login', slug: null, subPage: null })
         return
       }
 
@@ -129,18 +148,19 @@ function App() {
 
     if (token) {
       localStorage.setItem('inotal_token', token)
-      window.history.replaceState({}, '', '/')
-      window.location.hash = 'dashboard'
+      window.history.replaceState({}, '', '/#dashboard')
+      setRoute({ page: 'dashboard', slug: null, subPage: null })
     } else {
-      window.location.hash = 'login'
+      window.history.replaceState({}, '', '/#login')
+      setRoute({ page: 'login', slug: null, subPage: null })
     }
   }, [])
 
-  const { page, slug } = route
+  const { page, slug, subPage } = route
 
   if (page === 'login') return <LoginPage onNavigate={navigate} />
   if (page === 'register') return <RegisterPage onNavigate={navigate} />
-  if (page === 'dashboard') return <DashboardPage onNavigate={navigate} />
+  if (page === 'dashboard') return <DashboardPage onNavigate={navigate} initialSubPage={subPage} />
   if (page === 'tentang') return <TentangPage onNavigate={navigate} />
   if (page === 'program') return <ProgramPage onNavigate={navigate} />
   if (page === 'event') return <EventPage onNavigate={navigate} />

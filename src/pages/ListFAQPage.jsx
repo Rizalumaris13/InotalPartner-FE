@@ -18,6 +18,7 @@ import {
 import { useAuth } from '../hooks/useAuth'
 
 import { STATUS_FILTERS } from '../data/statusFilters'
+import { SkeletonTable } from '../components/SkeletonLoaders'
 
 export default function ListFAQPage({ onAddNew, onEdit }) {
   const { role, user } = useAuth()
@@ -137,7 +138,7 @@ export default function ListFAQPage({ onAddNew, onEdit }) {
 
         </div>
 
-        {/* {isAdmin && (
+        {isAdmin && (
           <button
             type="button"
             onClick={onAddNew}
@@ -146,7 +147,7 @@ export default function ListFAQPage({ onAddNew, onEdit }) {
             <Plus size={16} />
             Tambah FAQ Baru
           </button>
-        )} */}
+        )}
       </div>
 
       {/* ── Banner Proteksi Non-Admin ──────────────────────────────────── */}
@@ -228,10 +229,7 @@ export default function ListFAQPage({ onAddNew, onEdit }) {
         {/* Tabel Konten */}
         <div className="overflow-x-auto">
           {loading ? (
-            <div className="py-16 text-center text-gray-400">
-              <div className="w-8 h-8 border-2 border-sky-500 border-t-transparent rounded-full animate-spin mx-auto mb-3" />
-              <p className="text-xs font-medium">Memuat daftar FAQ...</p>
-            </div>
+            <SkeletonTable rows={5} cols={5} />
           ) : error ? (
             <div className="py-16 text-center text-red-500 space-y-2">
               <AlertCircle size={28} className="mx-auto" />

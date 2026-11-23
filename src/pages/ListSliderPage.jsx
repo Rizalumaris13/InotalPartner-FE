@@ -22,7 +22,8 @@ import {
 
 import { useAuth } from '../hooks/useAuth';
 import { toBannerStatusPayload, unwrapBannerList } from '../utils/sliders';
-import { STATUS_FILTERS } from '../data/statusFilters';
+import { STATUS_FILTERS } from '../data/statusFilters'
+import { SkeletonTable } from '../components/SkeletonLoaders';
 
 const PAGE_SIZE = 10;
 
@@ -245,9 +246,7 @@ export default function ListSliderPage({ onEdit }) {
 
         <div className="flex-1 overflow-auto">
           {loading ? (
-            <div className="flex h-40 items-center justify-center">
-              <div className="h-8 w-8 animate-spin rounded-full border-b-2 border-sky-500" />
-            </div>
+            <SkeletonTable rows={5} cols={5} />
           ) : error ? (
             <div className="flex h-40 flex-col items-center justify-center gap-2 text-red-500">
               <ShieldAlert size={32} />

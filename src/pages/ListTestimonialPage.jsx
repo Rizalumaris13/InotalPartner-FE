@@ -20,6 +20,7 @@ import { resolveImageUrl } from '../api/posts'
 import { useAuth } from '../hooks/useAuth'
 
 import { STATUS_FILTERS } from '../data/statusFilters'
+import { SkeletonTable } from '../components/SkeletonLoaders'
 
 export default function ListTestimonialPage({ onAddNew, onEdit }) {
   const { role, user } = useAuth()
@@ -256,9 +257,7 @@ export default function ListTestimonialPage({ onAddNew, onEdit }) {
       <div className="bg-white rounded-2xl border border-sky-100 shadow-sm overflow-hidden flex flex-col flex-1">
         <div className="overflow-x-auto">
           {loading ? (
-            <div className="flex items-center justify-center h-48">
-              <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-sky-500" />
-            </div>
+            <SkeletonTable rows={5} cols={5} />
           ) : error ? (
             <div className="flex flex-col items-center justify-center h-48 text-red-500 gap-2">
               <ShieldAlert size={32} />

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import Sidebar from '../components/Sidebar'
 import Topbar from '../components/Topbar'
 import MonthlyActivityChart from '../components/MonthlyActivityChart'
@@ -32,8 +32,10 @@ import ListVideoHighlightPage from './ListVideoHighlightPage'
 import KontakInboxPage from './KontakInboxPage'
 import KemitraanPage from './KemitraanPage'
 import KartuTentangPage from './KartuTentangPage'
+import FormAboutCardPage from './FormAboutCardPage'
 import AboutEmpoweringPage from './AboutEmpoweringPage'
 import AboutIntroPage from './AboutIntroPage'
+import AboutManagementPage from './AboutManagementPage'
 import PageBannerPage from './PageBannerPage'
 import HomepageJoinImagesPage from './HomepageJoinImagesPage'
 import HomepageJoinCardsPage from './HomepageJoinCardsPage'
@@ -50,14 +52,15 @@ const EDITOR_ROUTES = {
   joinInvitation: { form: 'createJoinInvitation', list: 'listJoinInvitation' },
   statistic: { form: 'createStatistic', list: 'listStatistic' },
   member: { form: 'formAboutMember', list: 'listAbout' },
+  aboutCard: { form: 'createAboutCard', list: 'aboutCards' },
   video: { form: 'createVideo', list: 'listVideo' },
   highlight: { form: 'createVideoHighlight', list: 'listVideoHighlight' },
   faq: { form: 'createFAQ', list: 'listFAQ' },
 }
 const EMPTY_EDITING = Object.fromEntries(Object.keys(EDITOR_ROUTES).map((kind) => [kind, null]))
 
-export default function DashboardPage({ onNavigate }) {
-  const [activeNav, setActiveNav] = useState('dashboard')
+export default function DashboardPage({ onNavigate, initialSubPage = null }) {
+  const [activeNav, setActiveNav] = useState(() => initialSubPage || 'dashboard')
   const [sidebarOpen, setSidebarOpen] = useState(false)
   const [editing, setEditing] = useState(EMPTY_EDITING)
   const {
@@ -67,15 +70,31 @@ export default function DashboardPage({ onNavigate }) {
     joinInvitation: editingJoinInvitation,
     statistic: editingStatistic,
     member: editingMember,
+    aboutCard: editingAboutCard,
     video: editingVideo,
     highlight: editingHighlight,
     faq: editingFAQ,
   } = editing
   const { user } = useAuth()
 
+  // Sinkronkan activeNav jika initialSubPage berubah (misal dari popstate / hashchange tombol Back/Forward)
+  useEffect(() => {
+    if (initialSubPage && initialSubPage !== activeNav) {
+      setEditing(EMPTY_EDITING)
+      setActiveNav(initialSubPage)
+    } else if (!initialSubPage && activeNav !== 'dashboard') {
+      setEditing(EMPTY_EDITING)
+      setActiveNav('dashboard')
+    }
+  }, [initialSubPage])
+
   const handleNav = (key) => {
     setEditing(EMPTY_EDITING)
     setActiveNav(key)
+    const targetHash = key === 'dashboard' ? 'dashboard' : `dashboard/${key}`
+    if (window.location.hash !== `#${targetHash}`) {
+      window.location.hash = targetHash
+    }
   }
 
   const selectRecord = (kind, value) => {
@@ -86,12 +105,12 @@ export default function DashboardPage({ onNavigate }) {
 
   const beginEdit = (kind, value) => {
     selectRecord(kind, value)
-    setActiveNav(EDITOR_ROUTES[kind].form)
+    handleNav(EDITOR_ROUTES[kind].form)
   }
 
   const finishEditing = (kind) => {
     selectRecord(kind, null)
-    setActiveNav(EDITOR_ROUTES[kind].list)
+    handleNav(EDITOR_ROUTES[kind].list)
   }
 
   const finishEdit = () => finishEditing('post')
@@ -102,6 +121,7 @@ export default function DashboardPage({ onNavigate }) {
   const handleEditJoinInvitation = (item) => beginEdit('joinInvitation', item)
   const handleEditStatistic = (statistic) => beginEdit('statistic', statistic)
   const finishEditMember = () => finishEditing('member')
+  const finishEditAboutCard = () => finishEditing('aboutCard')
   const finishEditVideo = () => finishEditing('video')
   const finishEditHighlight = () => finishEditing('highlight')
   const finishEditFAQ = () => finishEditing('faq')
@@ -149,11 +169,42 @@ export default function DashboardPage({ onNavigate }) {
       case 'partners':
         return <KemitraanPage role={user?.role} />
 
+      case 'about':
+        return (
+          <AboutManagementPage
+            onNavigate={onNavigate}
+            onSelectNav={handleNav}
+            role={user?.role}
+          />
+        )
+
       case 'aboutCards':
-        return <KartuTentangPage role={user?.role} />
+        return (
+          <KartuTentangPage
+            role={user?.role}
+            onAddNew={() => beginEdit('aboutCard', null)}
+            onEdit={(card) => beginEdit('aboutCard', card)}
+          />
+        )
+
+      case 'createAboutCard':
+        return (
+          <FormAboutCardPage
+            key={editingAboutCard ? `edit-card-${editingAboutCard.id}` : 'new-card'}
+            card={editingAboutCard}
+            onFinish={finishEditAboutCard}
+            onOpenList={finishEditAboutCard}
+          />
+        )
 
       case 'aboutEmpowering':
-        return <AboutEmpoweringPage role={user?.role} />
+        return (
+          <KartuTentangPage
+            role={user?.role}
+            onAddNew={() => beginEdit('aboutCard', null)}
+            onEdit={(card) => beginEdit('aboutCard', card)}
+          />
+        )
 
       case 'aboutIntro':
         return <AboutIntroPage role={user?.role} />
@@ -272,12 +323,11 @@ export default function DashboardPage({ onNavigate }) {
 
       case 'createAbout':
         return (
-          <CreateAboutPage
-            onFinishEdit={finishEditMember}
-            onCancelEdit={() => selectRecord('member', null)}
-            onAddNew={addMember}
-            onEdit={handleEditMember}
-            onOpenList={() => setActiveNav('listAbout')}
+          <FormTeamMemberPage
+            key="new-member-createAbout"
+            editingMember={null}
+            onFinish={finishEditMember}
+            onOpenList={finishEditMember}
           />
         )
 

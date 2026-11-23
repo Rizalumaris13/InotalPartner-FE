@@ -49,7 +49,7 @@ export default function RegisterPage({ onNavigate }) {
         email:    form.email,
         password: form.password,
       })
-      onNavigate?.('dashboard')
+      onNavigate?.('dashboard', { replace: true })
     } catch {
       // error sudah di-set oleh hook
     }

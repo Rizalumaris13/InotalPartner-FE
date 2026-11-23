@@ -3,6 +3,7 @@ import { useState, useEffect, useMemo } from 'react';
 import { Search, Edit, Eye, Send, ArrowDownCircle, AlertCircle, ShieldAlert, X } from 'lucide-react';
 import { getPostsApi, publishPostApi, takedownPostApi, resolveImageUrl } from '../api/posts';
 import PostPreview from '../components/Postpreview';
+import { SkeletonTable } from '../components/SkeletonLoaders';
 import { useAuth } from '../hooks/useAuth';
 
 const POST_TYPES = [
@@ -224,9 +225,7 @@ export default function PostListPage({ onEdit }) {
         {/* Table */}
         <div className="flex-1 overflow-auto">
           {loading ? (
-            <div className="flex items-center justify-center h-40">
-              <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-sky-500"></div>
-            </div>
+            <SkeletonTable rows={6} cols={5} />
           ) : error ? (
             <div className="flex flex-col items-center justify-center h-40 text-red-500 gap-2">
               <ShieldAlert size={32} />

@@ -2,7 +2,8 @@ import { useFeedback } from '../hooks/useFeedback';
 import { useState, useEffect } from 'react';
 import { Search, Edit, Trash2, AlertCircle, ShieldAlert } from 'lucide-react';
 import { getUsersApi, deleteUserApi, updateUserApi } from '../api/users';
-import { useAuth } from '../hooks/useAuth';
+import { useAuth } from '../hooks/useAuth'
+import { SkeletonTable } from '../components/SkeletonLoaders';
 
 export default function UserPage() {
   const { notify, confirmAction, feedback } = useFeedback();
@@ -185,9 +186,7 @@ export default function UserPage() {
         {/* Table */}
         <div className="flex-1 overflow-auto">
           {loading ? (
-            <div className="flex items-center justify-center h-40">
-              <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-sky-500"></div>
-            </div>
+            <SkeletonTable rows={6} cols={4} />
           ) : error ? (
             <div className="flex flex-col items-center justify-center h-40 text-red-500 gap-2">
               <ShieldAlert size={32} />

@@ -4,6 +4,7 @@ import {
   Briefcase, Calendar, MessageSquare, CheckCheck,
 } from 'lucide-react'
 import { listContactsApi, markContactReadApi, deleteContactApi } from '../api/contacts'
+import { SkeletonTable } from '../components/SkeletonLoaders'
 
 const PAGE_SIZE = 10
 
@@ -253,9 +254,7 @@ export default function KontakInboxPage() {
         {/* Daftar */}
         <div className="flex-1 overflow-auto">
           {loading ? (
-            <div className="flex items-center justify-center h-40">
-              <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-sky-500"></div>
-            </div>
+            <SkeletonTable rows={5} cols={5} />
           ) : error ? (
             <div className="flex flex-col items-center justify-center h-40 text-red-500 gap-2 px-6 text-center">
               <AlertCircle size={32} />

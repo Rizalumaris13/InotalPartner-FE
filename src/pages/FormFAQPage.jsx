@@ -119,8 +119,10 @@ export default function FormFAQPage({
     try {
       if (isEditing) {
         await updateAboutFAQApi(editingFAQ.id, payload)
+        alert('Data FAQ berhasil diperbarui.')
       } else {
         await createAboutFAQApi(payload)
+        alert('Pertanyaan FAQ baru berhasil ditambahkan.')
       }
 
       if (onFinish) {

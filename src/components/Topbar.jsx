@@ -128,10 +128,28 @@ export default function Topbar({
     if (activeNav === 'profile') return 'Profil'
     if (activeNav === 'changePassword') return 'Change Password'
     if (activeNav === 'settings') return 'Pengaturan Aplikasi'
+    if (activeNav === 'about') return 'About'
     if (activeNav === 'formAboutMember') return 'About / Form Member'
+    if (activeNav === 'listAbout') return 'About / Tim Kami'
+    if (activeNav === 'createAbout') return 'About / Tambah Tim Kami'
+    if (activeNav === 'listVideo') return 'About / Video Profil'
+    if (activeNav === 'createVideo') return 'About / Tambah Video'
+    if (activeNav === 'videoSetting') return 'About / Deskripsi Video'
+    if (activeNav === 'listVideoHighlight') return 'About / Poin Video'
+    if (activeNav === 'createVideoHighlight') return 'About / Tambah Poin Video'
+    if (activeNav === 'listStatistic') return 'About / Statistik'
+    if (activeNav === 'createStatistic') return 'About / Tambah Statistik'
+    if (activeNav === 'listFAQ') return 'About / FAQ'
+    if (activeNav === 'createFAQ') return 'About / Tambah FAQ'
+    if (activeNav === 'listJoinInvitation') return 'About / Ajakan Bergabung'
+    if (activeNav === 'createJoinInvitation') return 'About / Tambah Ajakan Bergabung'
+
+    if (activeNav === 'aboutEmpowering') return 'About / Memberdayakan Bisnis'
+    if (activeNav === 'aboutCards') return 'About / Memberdayakan Bisnis'
+    if (activeNav === 'createAboutCard') return 'About / Memberdayakan Bisnis / Form Kartu'
 
     const empoweringItem = ABOUT_EMPOWERING_NAV.subItems.find((item) => item.key === activeNav)
-    if (empoweringItem) return `${ABOUT_EMPOWERING_NAV.label} / ${empoweringItem.label}`
+    if (empoweringItem) return `About / ${empoweringItem.label}`
 
     const joinItem = JOIN_SECTION_NAV_GROUP.items.find((item) => item.key === activeNav)
     if (joinItem) return `Home Page / ${JOIN_SECTION_NAV_GROUP.label} / ${joinItem.label}`

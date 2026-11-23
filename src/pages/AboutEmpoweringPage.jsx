@@ -19,15 +19,15 @@ const SUCCESS_MESSAGES = {
   delete: 'Pengaturan berhasil dihapus. Teks bawaan digunakan kembali.',
 }
 
-export default function AboutEmpoweringPage({ role }) {
+export default function AboutEmpoweringPage({ role, onNavigateCards }) {
   const currentRole = typeof role === 'object' ? role?.name : role
   if (!ABOUT_EMPOWERING_ROLES.includes(currentRole)) {
     return <p role="alert" className="text-sm text-red-600">Kamu tidak memiliki akses untuk mengatur Memberdayakan Bisnis.</p>
   }
-  return <AboutEmpoweringEditor />
+  return <AboutEmpoweringEditor onNavigateCards={onNavigateCards} />
 }
 
-function AboutEmpoweringEditor() {
+function AboutEmpoweringEditor({ onNavigateCards }) {
   const { confirmAction, feedback } = useFeedback()
   const [form, setForm] = useState(DEFAULT_ABOUT_EMPOWERING)
   const [load, setLoad] = useState({ status: 'loading', record: null, message: '' })
@@ -199,6 +199,15 @@ function AboutEmpoweringEditor() {
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
+          {onNavigateCards && (
+            <button
+              type="button"
+              onClick={onNavigateCards}
+              className="inline-flex items-center gap-2 rounded-xl border border-sky-200 bg-white px-4 py-2.5 text-sm font-semibold text-sky-700 hover:bg-sky-50 shadow-xs transition-colors cursor-pointer"
+            >
+              Kelola Kartu
+            </button>
+          )}
           <button type="button" onClick={reload} disabled={busy || load.status === 'loading'}
             className="inline-flex items-center gap-2 rounded-xl bg-sky-50 px-4 py-2.5 text-sm font-semibold text-sky-700 hover:bg-sky-100 disabled:opacity-50">
             <RefreshCw size={16} aria-hidden="true" />{pending ? 'Verifikasi Ulang' : 'Muat Ulang'}

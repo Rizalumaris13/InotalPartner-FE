@@ -15,6 +15,7 @@ import {
 import PartnerFormModal from '../components/PartnerFormModal'
 import PartnerDeleteModal from '../components/PartnerDeleteModal'
 import PartnerLogo from '../components/PartnerLogo'
+import { SkeletonTable } from '../components/SkeletonLoaders'
 import { useFeedback } from '../hooks/useFeedback'
 import {
   deletePartnerApi,
@@ -232,9 +233,7 @@ export default function KemitraanPage({ role }) {
           </div>
         )}
         {loading ? (
-          <p role="status" className="p-10 text-center text-sm text-gray-500">
-            Memuat daftar mitra...
-          </p>
+          <SkeletonTable rows={5} cols={5} />
         ) : error ? (
           <div
             role="alert"

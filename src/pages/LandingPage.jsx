@@ -570,8 +570,14 @@ export default function LandingPage({ onNavigate }) {
         )}
 
         {heroLoading && (
-          <div className="relative z-10 text-white/80 text-lg">
-            Memuat slider...
+          <div className="relative z-10 w-full max-w-4xl px-6 flex flex-col items-center text-center animate-pulse">
+            <div className="h-4 w-36 bg-white/20 rounded-full mb-4" />
+            <div className="h-10 sm:h-14 w-3/4 max-w-2xl bg-white/30 rounded-2xl mb-4" />
+            <div className="h-4 sm:h-5 w-1/2 max-w-lg bg-white/20 rounded-full mb-8" />
+            <div className="flex gap-4">
+              <div className="h-11 w-36 bg-white/30 rounded-xl" />
+              <div className="h-11 w-32 bg-white/20 rounded-xl" />
+            </div>
           </div>
         )}
 
@@ -620,8 +626,19 @@ export default function LandingPage({ onNavigate }) {
           </div>
 
           {eventsLoading && (
-            <div className="flex items-center justify-center py-6 md:py-8">
-              <p className="text-gray-400">Memuat event...</p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5">
+              {[...Array(3)].map((_, i) => (
+                <div
+                  key={i}
+                  className="h-[400px] sm:h-[440px] rounded-3xl bg-slate-100 animate-pulse p-6 flex flex-col justify-between border border-slate-200/60"
+                >
+                  <div className="h-7 w-4/5 bg-slate-200 rounded-lg" />
+                  <div className="space-y-3">
+                    <div className="h-4 w-2/3 bg-slate-200 rounded" />
+                    <div className="h-4 w-1/2 bg-slate-200 rounded" />
+                  </div>
+                </div>
+              ))}
             </div>
           )}
 
@@ -727,8 +744,21 @@ export default function LandingPage({ onNavigate }) {
           </div>
 
           {articlesLoading && (
-            <div className="flex items-center justify-center py-6 md:py-8">
-              <p className="text-gray-400">Memuat artikel...</p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5">
+              {[...Array(3)].map((_, i) => (
+                <div
+                  key={i}
+                  className="rounded-2xl bg-white border border-gray-100 shadow-sm overflow-hidden animate-pulse flex flex-col"
+                >
+                  <div className="aspect-[16/10] bg-slate-200" />
+                  <div className="p-5 flex flex-col flex-1 space-y-3">
+                    <div className="h-3 w-20 bg-slate-200 rounded" />
+                    <div className="h-5 w-full bg-slate-200 rounded" />
+                    <div className="h-4 w-5/6 bg-slate-200 rounded" />
+                    <div className="h-3 w-24 bg-slate-200 rounded mt-auto pt-2" />
+                  </div>
+                </div>
+              ))}
             </div>
           )}
 
@@ -807,8 +837,22 @@ export default function LandingPage({ onNavigate }) {
           </div>
 
           {testiLoading && (
-            <div className="flex items-center justify-center py-6 md:py-8">
-              <p className="text-gray-400">Memuat testimoni...</p>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 py-2">
+              {[...Array(2)].map((_, i) => (
+                <div
+                  key={i}
+                  className="flex flex-col sm:flex-row items-center sm:items-start gap-5 sm:gap-6 bg-slate-50/60 p-6 rounded-2xl border border-slate-100 animate-pulse"
+                >
+                  <div className="w-24 h-24 sm:w-[110px] sm:h-[110px] shrink-0 rounded-[1.25rem] bg-slate-200" />
+                  <div className="flex-1 w-full space-y-3 text-center sm:text-left">
+                    <div className="h-4 w-full bg-slate-200 rounded" />
+                    <div className="h-4 w-5/6 bg-slate-200 rounded" />
+                    <div className="h-4 w-2/3 bg-slate-200 rounded" />
+                    <div className="h-4 w-32 bg-slate-300 rounded pt-2" />
+                    <div className="h-3 w-40 bg-slate-200 rounded" />
+                  </div>
+                </div>
+              ))}
             </div>
           )}
 
@@ -1018,10 +1062,27 @@ export default function LandingPage({ onNavigate }) {
           </div>
 
           {newsLoading && (
-            <div className="flex items-center justify-center py-6 md:py-8">
-              <p className="text-gray-400">
-                Memuat berita...
-              </p>
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 animate-pulse">
+              <div className="lg:col-span-7">
+                <div className="w-full aspect-[4/3] md:aspect-[16/9] lg:aspect-[4/3] bg-slate-200 rounded-xl mb-5" />
+                <div className="h-3.5 w-24 bg-slate-200 rounded mb-3" />
+                <div className="h-7 w-4/5 bg-slate-200 rounded mb-3" />
+                <div className="h-4 w-full bg-slate-200 rounded mb-2" />
+                <div className="h-4 w-2/3 bg-slate-200 rounded mb-3" />
+                <div className="h-3 w-28 bg-slate-200 rounded" />
+              </div>
+              <div className="lg:col-span-5 flex flex-col gap-6">
+                {[...Array(3)].map((_, i) => (
+                  <div key={i} className="flex gap-4 items-center">
+                    <div className="w-28 h-20 sm:w-32 sm:h-24 bg-slate-200 rounded-lg shrink-0" />
+                    <div className="flex-1 space-y-2">
+                      <div className="h-3 w-16 bg-slate-200 rounded" />
+                      <div className="h-4 w-full bg-slate-200 rounded" />
+                      <div className="h-3 w-20 bg-slate-200 rounded" />
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
           )}
 
