@@ -1,7 +1,10 @@
 import { useId } from 'react'
 import { Eye, EyeOff, Lock } from 'lucide-react'
 
-export default function PasswordField({ label, value, onChange, placeholder, visible, onToggle }) {
+export default function PasswordField({
+  label, value, onChange, placeholder, visible, onToggle,
+  inputClassName = 'w-full pl-10 pr-10 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 sm:text-sm',
+}) {
   const id = useId()
   return (
     <div className="space-y-1">
@@ -17,7 +20,7 @@ export default function PasswordField({ label, value, onChange, placeholder, vis
           onChange={onChange}
           placeholder={placeholder}
           required
-          className="w-full pl-10 pr-10 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+          className={inputClassName}
         />
         <button
           type="button"
