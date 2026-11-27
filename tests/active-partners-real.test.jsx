@@ -35,7 +35,7 @@ test('kartu menampilkan perusahaan dari API, bukan contoh, dengan proyek dan kol
     ),
   )
 
-  render(<ActivePartnersList />)
+  render(<ActivePartnersList role="admin" />)
 
   expect(await screen.findByText('PT Andi Nusantara')).not.toBeNull()
   expect(screen.getByText('CV Budi Sejahtera')).not.toBeNull()
@@ -55,7 +55,7 @@ test('perusahaan aktif diurutkan lebih dulu walau API mengirim terbalik', async 
     ),
   )
 
-  render(<ActivePartnersList />)
+  render(<ActivePartnersList role="admin" />)
   await screen.findByText('PT Andi Nusantara')
 
   const names = screen
@@ -71,7 +71,7 @@ test('daftar kosong menampilkan ajakan melengkapi profil tanpa angka palsu', asy
     ),
   )
 
-  render(<ActivePartnersList />)
+  render(<ActivePartnersList role="admin" />)
 
   expect(await screen.findByText(/Belum ada perusahaan terdaftar/)).not.toBeNull()
   expect(screen.getByText('0 total')).not.toBeNull()
@@ -89,7 +89,7 @@ test('kegagalan API ditampilkan apa adanya dan Coba Lagi memuat ulang', async ()
     }),
   )
 
-  render(<ActivePartnersList />)
+  render(<ActivePartnersList role="admin" />)
 
   const alert = await screen.findByRole('alert')
   expect(within(alert).getByText('Gagal mengambil daftar perusahaan')).not.toBeNull()
@@ -113,8 +113,50 @@ test('respons dengan bentuk tidak sesuai kontrak tidak dirender sebagai data', a
     ),
   )
 
-  render(<ActivePartnersList />)
+  render(<ActivePartnersList role="admin" />)
 
   const alert = await screen.findByRole('alert')
   expect(alert.textContent).toMatch(/tidak sesuai kontrak/)
+})
+
+test('akun company tidak melihat kartu admin sama sekali, tanpa memanggil API', async () => {
+  let calls = 0
+  server.use(
+    http.get('*/api/companies', () => {
+      calls += 1
+      return HttpResponse.json({ success: false, message: 'Akses ditolak' }, { status: 403 })
+    }),
+  )
+
+  render(<ActivePartnersList role={{ name: 'company' }} />)
+
+  expect(screen.queryByText('Collaborating Companies')).toBeNull()
+  expect(screen.queryByRole('alert')).toBeNull()
+  expect(calls).toBe(0)
+})
+
+test('operator tetap boleh melihat daftar perusahaan', async () => {
+  server.use(
+    http.get('*/api/companies', () =>
+      HttpResponse.json({ success: true, message: 'ok', data: rows }),
+    ),
+  )
+
+  render(<ActivePartnersList role="operator" />)
+
+  expect(await screen.findByText('PT Andi Nusantara')).not.toBeNull()
+})
+
+test('403 dari backend dijelaskan sebagai akses admin, bukan pesan mentah', async () => {
+  server.use(
+    http.get('*/api/companies', () =>
+      HttpResponse.json({ success: false, message: 'Akses ditolak: hak akses tidak mencukupi' }, { status: 403 }),
+    ),
+  )
+
+  render(<ActivePartnersList role="admin" />)
+
+  const alert = await screen.findByRole('alert')
+  expect(alert.textContent).toMatch(/hanya dapat dilihat oleh admin/)
+  expect(alert.textContent).not.toMatch(/hak akses tidak mencukupi/)
 })

@@ -146,7 +146,7 @@ export default function DashboardPage({ onNavigate, initialSubPage = null }) {
             </div>
 
             <div className="grid grid-cols-1 xl:grid-cols-5 gap-5">
-              <ActivePartnersList />
+              <ActivePartnersList role={user?.role} />
               <CollaborationProjectsList />
             </div>
           </>

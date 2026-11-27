@@ -11,6 +11,10 @@ const statusLabel = {
   'on-hold': 'On Hold',
 }
 
+// Kartu ini menampilkan data lintas perusahaan; akun company/guest tidak berhak
+// melihatnya, jadi kartu tidak dirender sama sekali (bukan menampilkan error 403).
+const ACTIVE_PARTNERS_ROLES = ['super_admin', 'admin', 'operator']
+
 const monthYear = (value) => {
   const date = new Date(value)
   if (Number.isNaN(date.getTime())) return 'tanggal tidak diketahui'
@@ -26,7 +30,13 @@ const initials = (name) =>
     .join('')
     .toUpperCase() || '??'
 
-export default function ActivePartnersList() {
+export default function ActivePartnersList({ role }) {
+  const currentRole = typeof role === 'object' ? role?.name : role
+  if (!ACTIVE_PARTNERS_ROLES.includes(currentRole)) return null
+  return <ActivePartnersCard />
+}
+
+function ActivePartnersCard() {
   const [state, setState] = useState({ status: 'loading', rows: [], message: '' })
   const [refresh, setRefresh] = useState(0)
 
@@ -46,13 +56,15 @@ export default function ActivePartnersList() {
       })
       .catch((error) => {
         if (!active) return
+        const forbidden = error?.response?.status === 403
         setState({
           status: 'error',
           rows: [],
-          message:
-            error?.response?.data?.message ||
-            error?.message ||
-            'Gagal memuat daftar perusahaan.',
+          message: forbidden
+            ? 'Daftar perusahaan hanya dapat dilihat oleh admin.'
+            : error?.response?.data?.message ||
+              error?.message ||
+              'Gagal memuat daftar perusahaan.',
         })
       })
 
