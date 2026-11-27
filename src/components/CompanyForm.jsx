@@ -8,8 +8,12 @@ import {
   MapPin,
   RotateCcw,
   X,
+  Clock,
+  Send,
+  AlertTriangle,
 } from 'lucide-react'
 import CompanyIcon from './CompanyIcon'
+import PartnerDialog from './PartnerDialog'
 import { formatCompanyValue, validateCompanyDraft } from '../utils/companyInputs'
 
 function CompanyField({ field, menuKey, value, error, onChange }) {
@@ -173,12 +177,20 @@ export default function CompanyForm({
   menu,
   initialDraft,
   editing,
+  status = 'draft',
+  saving = false,
+  submitting = false,
   onSave,
+  onSubmit,
   onCancel,
 }) {
   const [draft, setDraft] = useState(initialDraft)
   const [errors, setErrors] = useState({})
   const [submitted, setSubmitted] = useState(false)
+  const [confirmSubmitOpen, setConfirmSubmitOpen] = useState(false)
+
+  const isPending = status === 'pending'
+  const isSupportedModule = ['companyCollaborations', 'companyProjects'].includes(menu.key)
 
   const fields = menu.sections.flatMap((section) => section.fields)
   const completed = fields.filter(
@@ -227,14 +239,40 @@ export default function CompanyForm({
           <p className="mb-1 text-[10px] font-bold uppercase tracking-widest text-sky-600">
             Peluang perusahaan
           </p>
-          <h1 className="text-xl font-extrabold tracking-tight text-gray-900">
-            {editing ? 'Ubah' : 'Tambah'} {menu.label}
-          </h1>
+          <div className="flex items-center gap-2">
+            <h1 className="text-xl font-extrabold tracking-tight text-gray-900">
+              {isPending ? 'Detail' : editing ? 'Ubah' : 'Tambah'} {menu.label}
+            </h1>
+            {isSupportedModule && (
+              isPending ? (
+                <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2.5 py-1 text-xs font-semibold text-amber-700 border border-amber-200">
+                  <Clock size={12} />
+                  Menunggu Pemeriksaan
+                </span>
+              ) : (
+                <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-600 border border-slate-200">
+                  Draf
+                </span>
+              )
+            )}
+          </div>
           <p className="mt-1 text-sm leading-relaxed text-gray-500">
             {menu.description}
           </p>
         </div>
       </header>
+
+      {isPending && (
+        <div className="flex items-start gap-3 rounded-2xl border border-amber-200 bg-amber-50/70 p-4 text-xs leading-relaxed text-amber-800">
+          <Clock size={18} className="mt-0.5 shrink-0 text-amber-600" aria-hidden="true" />
+          <div>
+            <p className="font-bold text-amber-900">Pengajuan Ini Sedang Menunggu Pemeriksaan Admin</p>
+            <p className="mt-0.5">
+              Data pengajuan ini telah berhasil dikirim ke Admin dan saat ini terkunci dari perubahan atau penghapusan. Anda tetap dapat meninjau rincian isian di bawah ini.
+            </p>
+          </div>
+        </div>
+      )}
 
       <div className="grid min-w-0 grid-cols-1 items-start gap-5 xl:grid-cols-[minmax(0,1fr)_340px]">
         <form
@@ -305,36 +343,131 @@ export default function CompanyForm({
               </div>
             ))}
           <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-sky-100 bg-white p-4 shadow-sm">
-            <button
-              type="submit"
-              className="flex items-center gap-2 rounded-xl bg-sky-600 px-4 py-2.5 text-xs font-bold text-white transition hover:bg-sky-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600"
-            >
-              <CircleCheck size={16} aria-hidden="true" />
-              Simpan draf
-            </button>
-            <button
-              type="button"
-              onClick={resetDraft}
-              className="flex items-center gap-2 rounded-xl border border-gray-200 px-4 py-2.5 text-xs font-semibold text-gray-600 transition hover:bg-gray-50"
-            >
-              <RotateCcw size={14} aria-hidden="true" />
-              Kosongkan Form
-            </button>
+            {!isPending && (
+              <>
+                <button
+                  type="submit"
+                  disabled={saving || submitting}
+                  className="flex items-center gap-2 rounded-xl bg-sky-600 px-4 py-2.5 text-xs font-bold text-white transition hover:bg-sky-700 disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600"
+                >
+                  {saving ? (
+                    <>
+                      <span className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-white border-t-transparent" />
+                      Menyimpan...
+                    </>
+                  ) : (
+                    <>
+                      <CircleCheck size={16} aria-hidden="true" />
+                      Simpan draf
+                    </>
+                  )}
+                </button>
+                {isSupportedModule && editing && onSubmit && (
+                  <button
+                    type="button"
+                    disabled={saving || submitting}
+                    onClick={() => {
+                      const nextErrors = validateCompanyDraft(menu, draft)
+                      setSubmitted(true)
+                      setErrors(nextErrors)
+                      if (Object.keys(nextErrors).length) {
+                        const firstError = fields.find((field) => nextErrors[field.key])
+                        if (firstError) document.getElementById(`company-${menu.key}-${firstError.key}`)?.focus()
+                        return
+                      }
+                      setConfirmSubmitOpen(true)
+                    }}
+                    className="flex items-center gap-2 rounded-xl bg-amber-600 px-4 py-2.5 text-xs font-bold text-white transition hover:bg-amber-700 disabled:cursor-not-allowed disabled:opacity-50"
+                  >
+                    {submitting ? (
+                      <>
+                        <span className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-white border-t-transparent" />
+                        Mengirim...
+                      </>
+                    ) : (
+                      <>
+                        <Send size={15} aria-hidden="true" />
+                        Kirim Pengajuan
+                      </>
+                    )}
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={resetDraft}
+                  disabled={saving || submitting}
+                  className="flex items-center gap-2 rounded-xl border border-gray-200 px-4 py-2.5 text-xs font-semibold text-gray-600 transition hover:bg-gray-50 disabled:opacity-50"
+                >
+                  <RotateCcw size={14} aria-hidden="true" />
+                  Kosongkan Form
+                </button>
+              </>
+            )}
             <button
               type="button"
               onClick={onCancel}
-              className="flex items-center gap-2 rounded-xl border border-gray-200 px-4 py-2.5 text-xs font-semibold text-gray-600 transition hover:bg-gray-50"
+              disabled={saving || submitting}
+              className="flex items-center gap-2 rounded-xl border border-gray-200 px-4 py-2.5 text-xs font-semibold text-gray-600 transition hover:bg-gray-50 disabled:opacity-50"
             >
-              Batal
+              {isPending ? 'Kembali ke Daftar' : 'Batal'}
             </button>
-            <p className="w-full text-xs text-gray-500">
-              Draf hanya tersimpan di halaman ini; penyimpanan ke backend belum
-              tersedia.
-            </p>
+            {!['companyCollaborations', 'companyProjects'].includes(menu.key) && (
+              <p className="w-full text-xs text-gray-500">
+                Draf hanya tersimpan di halaman ini; penyimpanan ke backend belum
+                tersedia.
+              </p>
+            )}
           </div>
         </form>
         <CompanyPreview menu={menu} draft={draft} />
       </div>
+
+      {confirmSubmitOpen && (
+        <PartnerDialog
+          role="alertdialog"
+          labelledBy="company-form-submit-title"
+          describedBy="company-form-submit-desc"
+          onClose={() => setConfirmSubmitOpen(false)}
+          maxWidth="max-w-md"
+        >
+          <div className="p-6">
+            <span className="mb-4 grid h-11 w-11 place-items-center rounded-full bg-amber-50 text-amber-600">
+              <Send size={22} aria-hidden="true" />
+            </span>
+            <h2
+              id="company-form-submit-title"
+              className="text-lg font-extrabold text-gray-900"
+            >
+              Kirim Pengajuan ke Admin?
+            </h2>
+            <p
+              id="company-form-submit-desc"
+              className="mt-2 break-words text-sm leading-relaxed text-gray-600"
+            >
+              Pengajuan ini akan dikirim kepada Admin untuk diperiksa. Setelah dikirim, pengajuan <strong>tidak dapat diedit atau dihapus</strong> sementara menunggu proses pemeriksaan.
+            </p>
+            <div className="mt-6 flex flex-wrap justify-end gap-3">
+              <button
+                type="button"
+                onClick={() => setConfirmSubmitOpen(false)}
+                className="rounded-xl border border-gray-200 px-4 py-2.5 text-sm font-semibold text-gray-600 hover:bg-gray-50"
+              >
+                Batal
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setConfirmSubmitOpen(false)
+                  onSubmit(draft)
+                }}
+                className="rounded-xl bg-amber-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-amber-700"
+              >
+                Ya, Kirim Pengajuan
+              </button>
+            </div>
+          </div>
+        </PartnerDialog>
+      )}
     </div>
   )
 }

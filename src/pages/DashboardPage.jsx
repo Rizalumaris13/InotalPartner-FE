@@ -36,6 +36,7 @@ import FormAboutCardPage from './FormAboutCardPage'
 import AboutEmpoweringPage from './AboutEmpoweringPage'
 import AboutIntroPage from './AboutIntroPage'
 import AboutManagementPage from './AboutManagementPage'
+import HomepageManagementPage from './HomepageManagementPage'
 import PageBannerPage from './PageBannerPage'
 import HomepageJoinImagesPage from './HomepageJoinImagesPage'
 import HomepageJoinCardsPage from './HomepageJoinCardsPage'
@@ -170,6 +171,16 @@ export default function DashboardPage({ onNavigate, initialSubPage = null }) {
       case 'partners':
         return <KemitraanPage role={user?.role} />
 
+      case 'home':
+      case 'slider':
+        return (
+          <HomepageManagementPage
+            onNavigate={onNavigate}
+            onSelectNav={handleNav}
+            role={user?.role}
+          />
+        )
+
       case 'about':
         return (
           <AboutManagementPage
@@ -265,6 +276,7 @@ export default function DashboardPage({ onNavigate, initialSubPage = null }) {
       case 'listSlider':
         return (
           <ListSliderPage
+            onAddNew={() => beginEdit('slider', null)}
             onEdit={(slider) => beginEdit('slider', slider)}
           />
         )

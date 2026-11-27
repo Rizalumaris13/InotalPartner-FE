@@ -1,11 +1,30 @@
 import { useState } from 'react'
-import { Eye, LayoutList, Pencil, Plus, Search, Trash2 } from 'lucide-react'
+import { Eye, LayoutList, Pencil, Plus, Search, Trash2, Clock, Send, AlertCircle } from 'lucide-react'
 import CompanyIcon from './CompanyIcon'
 import PartnerDialog from './PartnerDialog'
 import { formatCompanyValue } from '../utils/companyInputs'
 
-function OpportunityRow({ entry, menu, factFields, onEdit, onRequestDelete }) {
-  const { draft } = entry
+function StatusBadge({ status }) {
+  if (status === 'pending') {
+    return (
+      <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2.5 py-1 text-[11px] font-semibold text-amber-700 border border-amber-200">
+        <Clock size={12} aria-hidden="true" />
+        Menunggu Pemeriksaan
+      </span>
+    )
+  }
+  return (
+    <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-semibold text-slate-600 border border-slate-200">
+      Draf
+    </span>
+  )
+}
+
+function OpportunityRow({ entry, menu, factFields, onEdit, onRequestDelete, onRequestSubmit }) {
+  const { draft, status = 'draft' } = entry
+  const isPending = status === 'pending'
+  const isSupportedModule = ['companyCollaborations', 'companyProjects'].includes(menu.key)
+
   return (
     <tr className="align-top hover:bg-sky-50/30">
       <th scope="row" className="px-5 py-4 text-left font-semibold text-gray-900">
@@ -14,10 +33,19 @@ function OpportunityRow({ entry, menu, factFields, onEdit, onRequestDelete }) {
             <CompanyIcon kind={menu.icon} size={18} />
           </span>
           <div className="min-w-0">
-            <p className="break-words">{draft.title || menu.previewTitle}</p>
+            <div className="flex items-center gap-2 flex-wrap">
+              <p className="break-words">{draft.title || menu.previewTitle}</p>
+              {isSupportedModule && <StatusBadge status={status} />}
+            </div>
             <p className="mt-1 break-words text-xs font-normal text-gray-500">
               {[draft.company, draft.location].filter(Boolean).join(' · ') || 'Perusahaan belum diisi'}
             </p>
+            {isPending && (
+              <p className="mt-1 text-[11px] text-amber-700 flex items-center gap-1 font-normal">
+                <Clock size={12} className="shrink-0" />
+                Sedang menunggu pemeriksaan Admin. Pengajuan terkunci dari pengubahan.
+              </p>
+            )}
           </div>
         </div>
       </th>
@@ -34,23 +62,38 @@ function OpportunityRow({ entry, menu, factFields, onEdit, onRequestDelete }) {
         </dl>
       </td>
       <td className="px-5 py-4">
-        <div className="flex justify-end gap-1">
+        <div className="flex justify-end items-center gap-1">
+          {isSupportedModule && !isPending && onRequestSubmit && (
+            <button
+              type="button"
+              aria-label={`Kirim pengajuan ${draft.title || menu.label}`}
+              onClick={() => onRequestSubmit(entry)}
+              title="Kirim pengajuan ke Admin"
+              className="rounded-lg p-2.5 text-amber-600 transition hover:bg-amber-50"
+            >
+              <Send size={16} aria-hidden="true" />
+            </button>
+          )}
           <button
             type="button"
-            aria-label={`Edit ${draft.title || menu.label}`}
+            aria-label={isPending ? `Lihat ${draft.title || menu.label}` : `Edit ${draft.title || menu.label}`}
             onClick={() => onEdit(entry.id)}
-            className="rounded-lg p-3 text-sky-600 transition hover:bg-sky-50"
+            title={isPending ? 'Lihat Detail (Read-Only)' : 'Edit Pengajuan'}
+            className="rounded-lg p-2.5 text-sky-600 transition hover:bg-sky-50"
           >
-            <Pencil size={16} aria-hidden="true" />
+            {isPending ? <Eye size={16} aria-hidden="true" /> : <Pencil size={16} aria-hidden="true" />}
           </button>
-          <button
-            type="button"
-            aria-label={`Hapus ${draft.title || menu.label}`}
-            onClick={() => onRequestDelete(entry)}
-            className="rounded-lg p-3 text-red-500 transition hover:bg-red-50"
-          >
-            <Trash2 size={16} aria-hidden="true" />
-          </button>
+          {!isPending && (
+            <button
+              type="button"
+              aria-label={`Hapus ${draft.title || menu.label}`}
+              onClick={() => onRequestDelete(entry)}
+              title="Hapus Draf"
+              className="rounded-lg p-2.5 text-red-500 transition hover:bg-red-50"
+            >
+              <Trash2 size={16} aria-hidden="true" />
+            </button>
+          )}
         </div>
       </td>
     </tr>
@@ -61,12 +104,16 @@ export default function CompanyOpportunityList({
   menu,
   entries,
   notice,
+  loading = false,
+  error = '',
   onAdd,
   onEdit,
   onDelete,
+  onSubmit,
 }) {
   const [search, setSearch] = useState('')
   const [deleteTarget, setDeleteTarget] = useState(null)
+  const [submitTarget, setSubmitTarget] = useState(null)
   const keyword = search.trim().toLowerCase()
   const fields = menu.sections.flatMap((section) => section.fields)
   const factFields = menu.previewFacts
@@ -102,13 +149,15 @@ export default function CompanyOpportunityList({
         </button>
       </div>
 
-      <div className="flex items-start gap-3 rounded-xl border border-sky-100 bg-sky-50/60 px-4 py-3 text-xs leading-relaxed text-sky-800">
-        <Eye size={16} className="mt-0.5 shrink-0" aria-hidden="true" />
-        <p>
-          Tahap tampilan: daftar dan form belum terhubung ke backend. Draf hanya
-          tersimpan di halaman ini dan hilang saat dimuat ulang.
-        </p>
-      </div>
+      {!['companyCollaborations', 'companyProjects'].includes(menu.key) && (
+        <div className="flex items-start gap-3 rounded-xl border border-sky-100 bg-sky-50/60 px-4 py-3 text-xs leading-relaxed text-sky-800">
+          <Eye size={16} className="mt-0.5 shrink-0" aria-hidden="true" />
+          <p>
+            Tahap tampilan: daftar dan form belum terhubung ke backend. Draf hanya
+            tersimpan di halaman ini dan hilang saat dimuat ulang.
+          </p>
+        </div>
+      )}
 
       {notice && (
         <p
@@ -141,7 +190,16 @@ export default function CompanyOpportunityList({
           </p>
         </div>
 
-        {entries.length === 0 ? (
+        {loading ? (
+          <div className="p-12 text-center">
+            <div className="mx-auto mb-3 h-8 w-8 animate-spin rounded-full border-2 border-sky-500 border-t-transparent" />
+            <p className="text-sm text-gray-500">Memuat daftar draf...</p>
+          </div>
+        ) : error ? (
+          <div className="p-12 text-center text-red-600">
+            <p className="text-sm font-semibold">{error}</p>
+          </div>
+        ) : entries.length === 0 ? (
           <div className="p-12 text-center">
             <LayoutList
               size={32}
@@ -183,6 +241,7 @@ export default function CompanyOpportunityList({
                     factFields={factFields}
                     onEdit={onEdit}
                     onRequestDelete={setDeleteTarget}
+                    onRequestSubmit={setSubmitTarget}
                   />
                 ))}
               </tbody>
@@ -232,6 +291,52 @@ export default function CompanyOpportunityList({
                 className="rounded-xl bg-red-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-red-700"
               >
                 Ya, Hapus Draf
+              </button>
+            </div>
+          </div>
+        </PartnerDialog>
+      )}
+      {submitTarget && (
+        <PartnerDialog
+          role="alertdialog"
+          labelledBy="company-submit-title"
+          describedBy="company-submit-description"
+          onClose={() => setSubmitTarget(null)}
+          maxWidth="max-w-md"
+        >
+          <div className="p-6">
+            <span className="mb-4 grid h-11 w-11 place-items-center rounded-full bg-amber-50 text-amber-600">
+              <Send size={22} aria-hidden="true" />
+            </span>
+            <h2
+              id="company-submit-title"
+              className="text-lg font-extrabold text-gray-900"
+            >
+              Kirim Pengajuan ke Admin?
+            </h2>
+            <p
+              id="company-submit-description"
+              className="mt-2 break-words text-sm leading-relaxed text-gray-600"
+            >
+              Pengajuan “{submitTarget.draft.title || menu.label}” akan dikirim kepada Admin untuk diperiksa. Setelah dikirim, pengajuan <strong>tidak dapat diedit atau dihapus</strong> sementara menunggu proses pemeriksaan.
+            </p>
+            <div className="mt-6 flex flex-wrap justify-end gap-3">
+              <button
+                type="button"
+                onClick={() => setSubmitTarget(null)}
+                className="rounded-xl border border-gray-200 px-4 py-2.5 text-sm font-semibold text-gray-600 hover:bg-gray-50"
+              >
+                Batal
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  onSubmit(submitTarget.id)
+                  setSubmitTarget(null)
+                }}
+                className="rounded-xl bg-amber-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-amber-700"
+              >
+                Ya, Kirim Pengajuan
               </button>
             </div>
           </div>

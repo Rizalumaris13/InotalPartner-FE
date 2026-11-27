@@ -11,6 +11,7 @@ import {
   X,
   Image as ImageIcon,
   Trash2,
+  Plus,
 } from 'lucide-react';
 
 import {
@@ -39,7 +40,7 @@ const StatusBadge = ({ active }) => (
   </span>
 );
 
-export default function ListSliderPage({ onEdit }) {
+export default function ListSliderPage({ onAddNew, onEdit }) {
   const { notify, confirmAction, feedback } = useFeedback();
   const { role } = useAuth();
 
@@ -198,11 +199,19 @@ export default function ListSliderPage({ onEdit }) {
     <div className="flex h-full flex-col">
       {feedback}
 
-      <div className="mb-6">
+      <div className="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <h1 className="text-xl font-extrabold tracking-tight text-gray-900">
           List Slider
         </h1>
 
+        <button
+          type="button"
+          onClick={onAddNew}
+          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-sky-500 text-white font-semibold text-sm shadow-sm hover:bg-sky-600 transition-colors self-start sm:self-auto"
+        >
+          <Plus size={18} />
+          Tambah Slider
+        </button>
       </div>
 
       <div className="flex flex-1 flex-col overflow-hidden rounded-xl border border-gray-100 bg-white shadow-sm">

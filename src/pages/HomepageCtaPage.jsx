@@ -67,8 +67,15 @@ function HomepageCtaEditor() {
       })
       .catch((err) => {
         if (controller.signal.aborted) return
-        const message = err?.response?.status === 404
-          ? `Pengaturan belum tersedia di backend. Endpoint GET /api${HOMEPAGE_CTA_PATH} perlu disediakan; simpan belum diaktifkan.`
+        const status = err?.response?.status
+        const message = status === 404
+          ? `Pengaturan belum tersedia di backend (404 Not Found). Endpoint GET /api${HOMEPAGE_CTA_PATH} tidak ditemukan.`
+          : status === 401
+          ? 'Sesi Anda telah berakhir (401 Unauthorized). Silakan masuk kembali.'
+          : status === 403
+          ? 'Anda tidak memiliki hak akses (403 Forbidden) untuk mengelola CTA beranda.'
+          : status >= 500
+          ? `Terjadi kesalahan pada server (${status}). Coba lagi nanti atau Muat Ulang.`
           : getApiErrorMessage(err, 'Gagal memuat pengaturan CTA beranda. Periksa koneksi lalu Muat Ulang.')
         setLoad({ status: 'error', record: null, message })
       })
@@ -103,14 +110,21 @@ function HomepageCtaEditor() {
       document.getElementById(`cta-${first}`)?.focus()
       return
     }
-    const change = { kind: load.record ? 'update' : 'create', payload: toHomepageCtaPayload(form) }
+    const currentId = load.record?.id
+    const change = {
+      kind: currentId ? 'update' : 'create',
+      payload: { ...toHomepageCtaPayload(form), ...(load.record?.section_label ? { section_label: load.record.section_label } : {}) },
+    }
     const controller = new AbortController()
     action.current = controller
     setBusy(true)
     let accepted = false
     try {
-      const write = load.record ? updateHomepageCtaApi : createHomepageCtaApi
-      await write(change.payload, { signal: controller.signal })
+      if (currentId) {
+        await updateHomepageCtaApi(currentId, change.payload, { signal: controller.signal })
+      } else {
+        await createHomepageCtaApi(change.payload, { signal: controller.signal })
+      }
       if (!alive.current || controller.signal.aborted) return
       accepted = true
       setPending(change)
@@ -131,7 +145,8 @@ function HomepageCtaEditor() {
   }
 
   const remove = async () => {
-    if (action.current || locked || load.status !== 'ready' || !load.record) return
+    const currentId = load.record?.id
+    if (action.current || locked || load.status !== 'ready' || !currentId) return
     const change = { kind: 'delete', payload: null }
     const controller = new AbortController()
     action.current = controller
@@ -144,7 +159,7 @@ function HomepageCtaEditor() {
         title: 'Hapus Pengaturan CTA?', confirmLabel: 'Ya, Hapus Pengaturan', danger: true,
       })
       if (!confirmed || !alive.current || controller.signal.aborted) return
-      await deleteHomepageCtaApi({ signal: controller.signal })
+      await deleteHomepageCtaApi(currentId, { signal: controller.signal })
       if (!alive.current || controller.signal.aborted) return
       accepted = true
       setPending(change)
@@ -287,7 +302,7 @@ function HomepageCtaEditor() {
                   className={inputClass} />
                 <p id="cta-logo_url-help" className="mt-1 text-xs text-gray-400">{HOMEPAGE_CTA_HELP.logo_url}</p>
                 {errors.logo_url && <p id="cta-logo_url-error" role="alert" className="mt-1 text-xs text-red-600">{errors.logo_url}</p>}
-                <div className="relative mt-3">
+                <div className="relative mt-3 flex flex-wrap items-center gap-2">
                   <input id="cta-logo-file" type="file" accept="image/jpeg,image/png,image/webp"
                     onChange={uploadLogo} aria-label="Unggah Logo CTA"
                     aria-describedby="cta-logo-upload-help"
@@ -297,11 +312,18 @@ function HomepageCtaEditor() {
                     <Upload size={15} aria-hidden="true" />
                     Unggah Logo
                   </label>
-                  <p id="cta-logo-upload-help" className="mt-2 text-xs text-gray-500">
+                  {form.logo_url && (
+                    <button type="button" onClick={() => setField('logo_url', '')} disabled={editingDisabled}
+                      className="inline-flex items-center gap-1.5 rounded-xl border border-red-100 bg-red-50 px-3.5 py-2.5 text-xs font-semibold text-red-600 hover:bg-red-100 disabled:opacity-50">
+                      <Trash2 size={14} aria-hidden="true" />
+                      Hapus Logo
+                    </button>
+                  )}
+                  <p id="cta-logo-upload-help" className="w-full mt-2 text-xs text-gray-500">
                     JPG, PNG, atau WEBP. Maksimal 5 MB. File langsung diunggah, lalu URL-nya dipakai saat Simpan.
                   </p>
-                  {upload.uploading && <p role="status" className="mt-2 text-xs text-sky-700">Mengunggah logo...</p>}
-                  {upload.message && <p role="alert" className="mt-2 text-xs text-red-600">{upload.message}</p>}
+                  {upload.uploading && <p role="status" className="w-full mt-2 text-xs text-sky-700">Mengunggah logo...</p>}
+                  {upload.message && <p role="alert" className="w-full mt-2 text-xs text-red-600">{upload.message}</p>}
                 </div>
               </div>
 

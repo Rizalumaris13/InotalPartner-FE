@@ -17,7 +17,7 @@ export const navItems = [
     key: 'dashboard',
     label: 'Dashboard',
     icon: LayoutDashboard,
-    roles: ['super_admin', 'admin', 'operator', 'guest'],
+    roles: ['super_admin', 'admin', 'operator', 'company', 'guest'],
   },
   {
     key: 'company',
@@ -83,6 +83,6 @@ export const navItems = [
     key: 'settings',
     label: 'Settings',
     icon: Settings,
-    roles: ['super_admin', 'admin', 'operator', 'guest'],
+    roles: ['super_admin', 'admin', 'operator', 'company', 'guest'],
   },
 ]

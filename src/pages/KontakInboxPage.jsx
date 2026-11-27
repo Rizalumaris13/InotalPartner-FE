@@ -57,17 +57,29 @@ const isUnread = (c) => c.status === 'unread'
 
 export default function KontakInboxPage() {
   const [contacts, setContacts] = useState([])
+  const [counts, setCounts] = useState({ total: 0, unread: 0, read: 0 })
+  const [totalCount, setTotalCount] = useState(0)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const [refreshKey, setRefreshKey] = useState(0)
 
   const [filter, setFilter] = useState('all')
   const [search, setSearch] = useState('')
+  const [debouncedSearch, setDebouncedSearch] = useState('')
   const [page, setPage] = useState(1)
 
   const [selected, setSelected] = useState(null) // pesan yang dibuka di modal
   const [deleteConfirm, setDeleteConfirm] = useState(null) // id yang mau dihapus → popup konfirmasi
   const [busyId, setBusyId] = useState(null) // id yang lagi diproses (read)
+
+  // Debounce search input (400ms)
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedSearch(search)
+      setPage(1)
+    }, 400)
+    return () => clearTimeout(timer)
+  }, [search])
 
   useEffect(() => {
     let isMounted = true
@@ -76,10 +88,19 @@ export default function KontakInboxPage() {
       setLoading(true)
       setError('')
       try {
-        // Kontrak BE: GET /api/contacts → { data: Contact[] } urut created_at DESC
-        const data = await listContactsApi({ page: 1, limit: 100 })
-        const list = Array.isArray(data) ? data : data?.items || []
-        if (isMounted) setContacts(sortNewestFirst(list))
+        const response = await listContactsApi({
+          page,
+          limit: PAGE_SIZE,
+          search: debouncedSearch,
+          status: filter,
+        })
+        if (isMounted) {
+          setContacts(response.data || [])
+          if (response.stats) {
+            setCounts(response.stats)
+          }
+          setTotalCount(response.meta?.total || 0)
+        }
       } catch (err) {
         if (isMounted) {
           setError(
@@ -94,7 +115,7 @@ export default function KontakInboxPage() {
 
     load()
     return () => { isMounted = false }
-  }, [refreshKey])
+  }, [page, debouncedSearch, filter, refreshKey])
 
   function changeFilter(value) {
     if (value === filter) return
@@ -103,46 +124,28 @@ export default function KontakInboxPage() {
   }
 
   function changeSearch(value) {
-    if (value === search) return
     setSearch(value)
-    setPage(1)
   }
 
-  const counts = useMemo(() => ({
-    total: contacts.length,
-    unread: contacts.filter(isUnread).length,
-    read: contacts.filter((c) => !isUnread(c)).length,
-  }), [contacts])
-
-  const filtered = useMemo(() => {
-    const keyword = search.trim().toLowerCase()
-    return contacts.filter((c) => {
-      const matchStatus =
-        filter === 'all' || (filter === 'unread' ? isUnread(c) : !isUnread(c))
-      const matchSearch =
-        !keyword ||
-        c.name?.toLowerCase().includes(keyword) ||
-        c.email?.toLowerCase().includes(keyword) ||
-        c.profession?.toLowerCase().includes(keyword) ||
-        c.subject?.toLowerCase().includes(keyword) ||
-        c.message?.toLowerCase().includes(keyword)
-      return matchStatus && matchSearch
-    })
-  }, [contacts, filter, search])
-
-  const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE))
-  const pageItems = filtered.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE)
+  const totalPages = Math.max(1, Math.ceil(totalCount / PAGE_SIZE))
 
   // ── Actions ────────────────────────────────────────────────────────
-  const updateLocal = (id, patch) =>
-    setContacts((prev) => prev.map((c) => (c.id === id ? { ...c, ...patch } : c)))
-
   const setRead = async (id) => {
+    const target = contacts.find((c) => c.id === id)
+    if (!target || !isUnread(target) || busyId === id) return
+
     setBusyId(id)
     try {
       await markContactReadApi(id, true)
-      updateLocal(id, { status: 'read' })
-      setSelected((prev) => (prev?.id === id ? { ...prev, status: 'read' } : prev))
+      setContacts((prev) =>
+        prev.map((c) => (c.id === id ? { ...c, status: 'read', read_at: new Date().toISOString() } : c))
+      )
+      setSelected((prev) => (prev?.id === id ? { ...prev, status: 'read', read_at: new Date().toISOString() } : prev))
+      setCounts((prev) => ({
+        ...prev,
+        unread: Math.max(0, prev.unread - 1),
+        read: prev.read + 1,
+      }))
     } catch (err) {
       alert(err.response?.data?.message || 'Gagal menandai pesan sudah dibaca')
     } finally {
@@ -150,10 +153,12 @@ export default function KontakInboxPage() {
     }
   }
 
-  // Buka detail: klik satu kali langsung buka modal + tandai read
+  // Buka detail: klik satu kali langsung buka modal + tandai read jika belum
   const openDetail = (contact) => {
     const { id } = contact
-    if (isUnread(contact)) setRead(id)
+    if (isUnread(contact)) {
+      setRead(id)
+    }
     setSelected(contact)
   }
 
@@ -163,16 +168,32 @@ export default function KontakInboxPage() {
   }
 
   const deleteNow = async () => {
-    setBusyId(deleteConfirm.id)
+    if (!deleteConfirm) return
+    const id = deleteConfirm.id
+    const targetIsUnread = isUnread(deleteConfirm)
+    setBusyId(id)
     try {
-      await deleteContactApi(deleteConfirm.id)
-      setContacts((prev) => prev.filter((c) => c.id !== deleteConfirm.id))
-      setSelected((prev) => (prev?.id === deleteConfirm.id ? null : prev))
+      await deleteContactApi(id)
+      setContacts((prev) => prev.filter((c) => c.id !== id))
+      setSelected((prev) => (prev?.id === id ? null : prev))
+      setCounts((prev) => ({
+        total: Math.max(0, prev.total - 1),
+        unread: targetIsUnread ? Math.max(0, prev.unread - 1) : prev.unread,
+        read: !targetIsUnread ? Math.max(0, prev.read - 1) : prev.read,
+      }))
+      setTotalCount((prev) => Math.max(0, prev - 1))
+      setDeleteConfirm(null)
+
+      // Jika data di halaman aktif sekarang habis dan masih ada halaman sebelumnya, mundur ke halaman sebelumnya
+      if (contacts.length <= 1 && page > 1) {
+        setPage((p) => p - 1)
+      } else {
+        setRefreshKey((k) => k + 1)
+      }
     } catch (err) {
       alert(err.response?.data?.message || 'Gagal menghapus pesan')
     } finally {
       setBusyId(null)
-      setDeleteConfirm(null)
     }
   }
 
@@ -260,18 +281,18 @@ export default function KontakInboxPage() {
               <AlertCircle size={32} />
               <p className="text-sm font-medium">{error}</p>
             </div>
-          ) : pageItems.length === 0 ? (
+          ) : contacts.length === 0 ? (
             <div className="flex flex-col items-center justify-center h-40 text-gray-400 gap-2 px-6 text-center">
               <Inbox size={32} />
               <p className="text-sm">
-                {contacts.length === 0
+                {counts.total === 0
                   ? 'Belum ada pesan masuk. Pesan dari formulir Hubungi Kami akan muncul di sini.'
                   : 'Tidak ada pesan yang cocok dengan filter atau pencarian.'}
               </p>
             </div>
           ) : (
             <ul className="divide-y divide-gray-50">
-              {pageItems.map((c) => (
+              {contacts.map((c) => (
                 <li
                   key={c.id}
                   onClick={() => openDetail(c)}
@@ -285,7 +306,7 @@ export default function KontakInboxPage() {
                       isUnread(c) ? 'bg-sky-500 text-white' : 'bg-gray-100 text-gray-500'
                     }`}
                   >
-                    {initialsOf(c.name)}
+                    {initialsOf(c.name || c.full_name)}
                   </span>
 
                   {/* Isi */}
@@ -293,12 +314,12 @@ export default function KontakInboxPage() {
                     <div className="flex items-center gap-2">
                       {isUnread(c) && <span className="w-2 h-2 rounded-full bg-sky-500 shrink-0" title="Belum dibaca" />}
                       <p className={`text-sm truncate ${isUnread(c) ? 'font-bold text-gray-900' : 'font-medium text-gray-700'}`}>
-                        {c.name}
+                        {c.name || c.full_name}
                       </p>
                       <span className="text-xs text-gray-400 truncate hidden sm:inline">{c.email}</span>
                     </div>
                     <p className={`text-[13px] mt-0.5 truncate ${isUnread(c) ? 'font-semibold text-gray-800' : 'text-gray-600'}`}>
-                      {c.subject}
+                      {c.subject || c.topic}
                     </p>
                     <p className="text-xs text-gray-400 mt-0.5 truncate">{c.message}</p>
                   </div>
@@ -316,10 +337,10 @@ export default function KontakInboxPage() {
         </div>
 
         {/* Pagination */}
-        {!loading && !error && filtered.length > PAGE_SIZE && (
+        {!loading && !error && totalCount > PAGE_SIZE && (
           <div className="px-4 py-3 border-t border-gray-100 flex items-center justify-between">
             <p className="text-xs text-gray-400">
-              Menampilkan {(page - 1) * PAGE_SIZE + 1}–{Math.min(page * PAGE_SIZE, filtered.length)} dari {filtered.length} pesan
+              Menampilkan {(page - 1) * PAGE_SIZE + 1}–{Math.min(page * PAGE_SIZE, totalCount)} dari {totalCount} pesan
             </p>
             <div className="flex items-center gap-1.5">
               <button
@@ -355,10 +376,10 @@ export default function KontakInboxPage() {
             {/* Header modal */}
             <div className="px-6 py-5 border-b border-gray-100 flex items-start gap-3.5">
               <span className="inline-flex w-11 h-11 rounded-full items-center justify-center text-sm font-bold bg-sky-500 text-white shrink-0">
-                {initialsOf(selected.name)}
+                {initialsOf(selected.name || selected.full_name)}
               </span>
               <div className="min-w-0 flex-1">
-                <p className="text-sm font-bold text-gray-900 truncate">{selected.name}</p>
+                <p className="text-sm font-bold text-gray-900 truncate">{selected.name || selected.full_name}</p>
                 <p className="text-xs text-gray-400 truncate">{selected.email}</p>
               </div>
               <button
@@ -392,7 +413,7 @@ export default function KontakInboxPage() {
                 </span>
               </div>
 
-              <p className="text-[13px] font-semibold text-gray-900 mb-1">{selected.subject}</p>
+              <p className="text-[13px] font-semibold text-gray-900 mb-1">{selected.subject || selected.topic}</p>
               <div className="rounded-xl bg-slate-50 border border-gray-100 px-4 py-3.5">
                 <p className="text-sm text-gray-600 leading-relaxed whitespace-pre-wrap">{selected.message}</p>
               </div>

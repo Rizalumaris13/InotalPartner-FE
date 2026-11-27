@@ -61,7 +61,7 @@ const SHORTCUT_ITEMS = [
   },
   {
     key: 'aboutIntro',
-    title: 'Intro Tentang (Visi & Misi)',
+    title: 'Visi & Misi',
     description: 'Informasi pengenalan, visi & misi.',
     icon: FileText,
   },

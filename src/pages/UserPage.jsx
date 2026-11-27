@@ -149,6 +149,8 @@ export default function UserPage() {
         return <span className="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-sky-700 bg-sky-100 rounded-full">Admin</span>;
       case 'operator':
         return <span className="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-amber-700 bg-amber-100 rounded-full">Operator</span>;
+      case 'company':
+        return <span className="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100 rounded-full">Company</span>;
       default:
         return <span className="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-gray-700 bg-gray-100 rounded-full">Guest</span>;
     }
@@ -325,6 +327,7 @@ export default function UserPage() {
                     )}
                     <option value="admin">Admin</option>
                     <option value="operator">Operator</option>
+                    <option value="company">Company</option>
                     <option value="guest">Guest</option>
                   </select>
                 </div>
