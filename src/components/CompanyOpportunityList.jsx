@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Eye, LayoutList, Pencil, Plus, Search, Trash2, Clock, Send, AlertCircle } from 'lucide-react'
+import { Eye, LayoutList, Pencil, Plus, Search, Trash2, Clock, Send } from 'lucide-react'
 import CompanyIcon from './CompanyIcon'
 import PartnerDialog from './PartnerDialog'
 import { formatCompanyValue } from '../utils/companyInputs'
@@ -100,6 +100,149 @@ function OpportunityRow({ entry, menu, factFields, onEdit, onRequestDelete, onRe
   )
 }
 
+function ProjectCard({ entry, menu, onOpen, onRequestSubmit }) {
+  const { draft, status = 'draft' } = entry
+  const isPending = status === 'pending'
+  const open = () => onOpen(entry)
+
+  return (
+    <div
+      role="button"
+      tabIndex={0}
+      onClick={open}
+      onKeyDown={(event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault()
+          open()
+        }
+      }}
+      aria-label={`Lihat detail ${draft.title || menu.previewTitle}`}
+      className="group cursor-pointer rounded-2xl border border-sky-100 bg-white p-5 text-left shadow-sm transition hover:border-sky-300 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600"
+    >
+      <p className="break-words text-sm font-bold text-gray-900">{draft.title || menu.previewTitle}</p>
+      <p className="mt-1 break-words text-xs text-gray-500">
+        {draft.company || 'Perusahaan belum diisi'}
+      </p>
+      <div className="mt-4 flex items-center justify-between gap-2">
+        {isPending ? (
+          <StatusBadge status={status} />
+        ) : (
+          <span className="text-[11px] font-medium text-gray-400">Draf</span>
+        )}
+        {!isPending && onRequestSubmit && (
+          <button
+            type="button"
+            onClick={(event) => {
+              event.stopPropagation()
+              onRequestSubmit(entry)
+            }}
+            className="inline-flex items-center gap-1.5 rounded-lg bg-amber-600 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-amber-700"
+          >
+            <Send size={13} aria-hidden="true" />
+            Kirim
+          </button>
+        )}
+      </div>
+    </div>
+  )
+}
+
+function ProjectDetailDialog({ entry, menu, onClose, onEdit, onRequestDelete }) {
+  const { draft, status = 'draft' } = entry
+  const isPending = status === 'pending'
+
+  return (
+    <PartnerDialog
+      labelledBy="project-detail-title"
+      onClose={onClose}
+      maxWidth="max-w-2xl"
+    >
+      <div className="p-6">
+        <div className="flex items-start justify-between gap-4">
+          <div className="min-w-0">
+            <p className="mb-1 text-[10px] font-bold uppercase tracking-widest text-sky-600">
+              Detail {menu.label}
+            </p>
+            <h2 id="project-detail-title" className="break-words text-lg font-extrabold text-gray-900">
+              {draft.title || menu.previewTitle}
+            </h2>
+            <p className="mt-1 break-words text-sm text-gray-500">
+              {draft.company || 'Perusahaan belum diisi'}
+            </p>
+          </div>
+          <StatusBadge status={status} />
+        </div>
+
+        <div className="mt-5 max-h-[55vh] space-y-5 overflow-y-auto pr-1">
+          {menu.sections.map((section) => (
+            <div key={section.title}>
+              <h3 className="text-xs font-bold uppercase tracking-wider text-gray-400">
+                {section.title}
+              </h3>
+              <dl className="mt-2 grid gap-2 text-sm sm:grid-cols-2">
+                {section.fields.map((field) => {
+                  // Judul dan perusahaan sudah tampil di header dialog, jangan diulang.
+                  if (field.key === 'title' || field.key === 'company') return null
+                  const value = formatCompanyValue(field, draft[field.key] || '')
+                  if (!value) return null
+                  return (
+                    <div key={field.key} className="min-w-0">
+                      <dt className="text-xs text-gray-500">{field.label}</dt>
+                      <dd className="break-words font-medium text-gray-800">{value}</dd>
+                    </div>
+                  )
+                })}
+              </dl>
+            </div>
+          ))}
+        </div>
+
+        {isPending && (
+          <p className="mt-4 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs text-amber-800">
+            Pengajuan sedang menunggu pemeriksaan Admin, jadi belum bisa diubah atau dihapus.
+          </p>
+        )}
+
+        <div className="mt-6 flex flex-wrap justify-end gap-3">
+          <button
+            type="button"
+            onClick={onClose}
+            className="rounded-xl border border-gray-200 px-4 py-2.5 text-sm font-semibold text-gray-600 hover:bg-gray-50"
+          >
+            Tutup
+          </button>
+          {!isPending && (
+            <>
+              <button
+                type="button"
+                onClick={() => {
+                  onRequestDelete(entry)
+                  onClose()
+                }}
+                className="inline-flex items-center gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-2.5 text-sm font-semibold text-red-700 hover:bg-red-100"
+              >
+                <Trash2 size={15} aria-hidden="true" />
+                Hapus
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  onEdit(entry.id)
+                  onClose()
+                }}
+                className="inline-flex items-center gap-2 rounded-xl bg-sky-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-sky-700"
+              >
+                <Pencil size={15} aria-hidden="true" />
+                Edit
+              </button>
+            </>
+          )}
+        </div>
+      </div>
+    </PartnerDialog>
+  )
+}
+
 export default function CompanyOpportunityList({
   menu,
   entries,
@@ -114,6 +257,8 @@ export default function CompanyOpportunityList({
   const [search, setSearch] = useState('')
   const [deleteTarget, setDeleteTarget] = useState(null)
   const [submitTarget, setSubmitTarget] = useState(null)
+  const [detailTarget, setDetailTarget] = useState(null)
+  const isProjectModule = menu.key === 'companyProjects'
   const keyword = search.trim().toLowerCase()
   const fields = menu.sections.flatMap((section) => section.fields)
   const factFields = menu.previewFacts
@@ -222,6 +367,18 @@ export default function CompanyOpportunityList({
               Tidak ada draf yang cocok dengan pencarian.
             </p>
           </div>
+        ) : isProjectModule ? (
+          <div className="grid gap-4 p-5 sm:grid-cols-2">
+            {filtered.map((entry) => (
+              <ProjectCard
+                key={entry.id}
+                entry={entry}
+                menu={menu}
+                onOpen={setDetailTarget}
+                onRequestSubmit={setSubmitTarget}
+              />
+            ))}
+          </div>
         ) : (
           <div className="overflow-x-auto">
             <table aria-label={`Daftar ${menu.label}`} className="w-full text-left text-sm">
@@ -249,6 +406,15 @@ export default function CompanyOpportunityList({
           </div>
         )}
       </section>
+      {detailTarget && (
+        <ProjectDetailDialog
+          entry={detailTarget}
+          menu={menu}
+          onClose={() => setDetailTarget(null)}
+          onEdit={onEdit}
+          onRequestDelete={setDeleteTarget}
+        />
+      )}
       {deleteTarget && (
         <PartnerDialog
           role="alertdialog"
