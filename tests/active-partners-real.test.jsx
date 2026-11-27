@@ -119,20 +119,52 @@ test('respons dengan bentuk tidak sesuai kontrak tidak dirender sebagai data', a
   expect(alert.textContent).toMatch(/tidak sesuai kontrak/)
 })
 
-test('akun company tidak melihat kartu admin sama sekali, tanpa memanggil API', async () => {
-  let calls = 0
+test('akun company melihat ringkasan perusahaannya sendiri, bukan daftar semua perusahaan', async () => {
+  let staffCalls = 0
   server.use(
+    http.get('*/api/companies/me', () =>
+      HttpResponse.json({
+        success: true,
+        data: {
+          id: 9,
+          company_name: 'PT Naufal Digital',
+          email: 'naufal@example.test',
+          created_at: '2026-11-08T10:00:00+07:00',
+        },
+      }),
+    ),
+    http.get('*/api/company/projects', () =>
+      HttpResponse.json({ success: true, data: [{ id: 1, status: 'pending' }, { id: 2, status: 'draft' }] }),
+    ),
+    http.get('*/api/company/collaborations', () =>
+      HttpResponse.json({ success: true, data: [{ id: 3, status: 'pending' }] }),
+    ),
     http.get('*/api/companies', () => {
-      calls += 1
+      staffCalls += 1
       return HttpResponse.json({ success: false, message: 'Akses ditolak' }, { status: 403 })
     }),
   )
 
   render(<ActivePartnersList role={{ name: 'company' }} />)
 
-  expect(screen.queryByText('Collaborating Companies')).toBeNull()
+  expect(await screen.findByText('PT Naufal Digital')).not.toBeNull()
+  expect(screen.getByText('Perusahaan Anda')).not.toBeNull()
+  expect(screen.getByText('1 proyek · 1 kolaborasi')).not.toBeNull()
+  expect(screen.getByText('Active')).not.toBeNull()
+  expect(staffCalls).toBe(0)
+})
+
+test('akun company tanpa profil perusahaan diminta melengkapi, bukan melihat error', async () => {
+  server.use(
+    http.get('*/api/companies/me', () => HttpResponse.json({ success: true, data: null })),
+    http.get('*/api/company/projects', () => HttpResponse.json({ success: true, data: [] })),
+    http.get('*/api/company/collaborations', () => HttpResponse.json({ success: true, data: [] })),
+  )
+
+  render(<ActivePartnersList role="company" />)
+
+  expect(await screen.findByText(/Profil perusahaan belum diisi/)).not.toBeNull()
   expect(screen.queryByRole('alert')).toBeNull()
-  expect(calls).toBe(0)
 })
 
 test('operator tetap boleh melihat daftar perusahaan', async () => {
