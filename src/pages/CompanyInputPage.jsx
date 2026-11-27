@@ -314,6 +314,7 @@ export default function CompanyInputPage({ activeNav, role }) {
           onEdit={openForm}
           onDelete={deleteEntry}
           onSubmit={submitEntry}
+          submitting={isSubmitting}
         />
       )}
     </>

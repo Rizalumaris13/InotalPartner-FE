@@ -57,7 +57,7 @@ test('kartu hanya menampilkan nama proyek, perusahaan, dan tombol Kirim', () => 
   const card = screen.getByRole('button', { name: 'Lihat detail Aplikasi Kasir' })
   expect(within(card).getByText('Aplikasi Kasir')).not.toBeNull()
   expect(within(card).getByText('PT Sumber Makmur')).not.toBeNull()
-  expect(within(card).getByRole('button', { name: 'Kirim' })).not.toBeNull()
+  expect(within(card).getByRole('button', { name: /Kirim pengajuan/ })).not.toBeNull()
   // Rincian panjang tidak boleh muncul di kartu.
   expect(within(card).queryByText(/Membangun aplikasi kasir/)).toBeNull()
   expect(within(card).queryByText(/Rp/)).toBeNull()
@@ -101,26 +101,44 @@ test('tombol Hapus membuka konfirmasi hapus', async () => {
   expect(screen.getByText(/akan dihapus dari/)).not.toBeNull()
 })
 
-test('pengajuan pending tidak menampilkan tombol Kirim, Edit, atau Hapus', async () => {
+test('pengajuan yang sudah terkirim menampilkan tombol Kirim abu-abu dan tidak bisa ditekan lagi', async () => {
   const user = userEvent.setup()
-  renderList([pendingEntry])
+  const handlers = renderList([pendingEntry])
 
   const card = screen.getByRole('button', { name: 'Lihat detail Migrasi Server' })
-  expect(within(card).queryByRole('button', { name: 'Kirim' })).toBeNull()
+  const kirim = within(card).getByRole('button', { name: /sudah dikirim/ })
+  expect(kirim.disabled).toBe(true)
+  expect(kirim.className).toContain('bg-gray-200')
+  expect(kirim.className).toContain('cursor-not-allowed')
   expect(within(card).getByText('Menunggu Pemeriksaan')).not.toBeNull()
+
+  await user.click(kirim)
+  expect(screen.queryByRole('alertdialog')).toBeNull()
+  expect(screen.queryByRole('dialog')).toBeNull()
 
   await user.click(card)
   const dialog = screen.getByRole('dialog')
   expect(within(dialog).queryByRole('button', { name: 'Edit' })).toBeNull()
   expect(within(dialog).queryByRole('button', { name: 'Hapus' })).toBeNull()
   expect(within(dialog).getByText(/menunggu pemeriksaan Admin/)).not.toBeNull()
+  expect(handlers.onSubmit).not.toHaveBeenCalled()
+})
+
+test('saat pengiriman berlangsung tombol Kirim nonaktif dan berlabel Mengirim', () => {
+  render(<CompanyOpportunityList menu={projectMenu} entries={[draftEntry]} submitting />)
+
+  const card = screen.getByRole('button', { name: 'Lihat detail Aplikasi Kasir' })
+  const kirim = within(card).getByRole('button', { name: /Kirim pengajuan/ })
+  expect(kirim.disabled).toBe(true)
+  expect(kirim.className).toContain('bg-gray-200')
+  expect(kirim.textContent).toContain('Mengirim...')
 })
 
 test('tombol Kirim di kartu meminta konfirmasi tanpa membuka detail', async () => {
   const user = userEvent.setup()
   renderList([draftEntry])
 
-  await user.click(screen.getByRole('button', { name: 'Kirim' }))
+  await user.click(screen.getByRole('button', { name: /Kirim pengajuan Aplikasi Kasir/ }))
 
   expect(screen.getByRole('alertdialog')).toBeTruthy()
   expect(screen.getByText(/Kirim Pengajuan ke Admin/)).not.toBeNull()

@@ -100,9 +100,10 @@ function OpportunityRow({ entry, menu, factFields, onEdit, onRequestDelete, onRe
   )
 }
 
-function ProjectCard({ entry, menu, onOpen, onRequestSubmit }) {
+function ProjectCard({ entry, menu, onOpen, onRequestSubmit, submitting = false }) {
   const { draft, status = 'draft' } = entry
   const isPending = status === 'pending'
+  const locked = isPending || submitting
   const open = () => onOpen(entry)
 
   return (
@@ -129,19 +130,30 @@ function ProjectCard({ entry, menu, onOpen, onRequestSubmit }) {
         ) : (
           <span className="text-[11px] font-medium text-gray-400">Draf</span>
         )}
-        {!isPending && onRequestSubmit && (
-          <button
-            type="button"
-            onClick={(event) => {
-              event.stopPropagation()
-              onRequestSubmit(entry)
-            }}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-amber-600 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-amber-700"
-          >
-            <Send size={13} aria-hidden="true" />
-            Kirim
-          </button>
-        )}
+        <button
+          type="button"
+          disabled={locked}
+          aria-disabled={locked}
+          aria-label={
+            isPending
+              ? `Pengajuan ${draft.title || menu.label} sudah dikirim`
+              : `Kirim pengajuan ${draft.title || menu.label}`
+          }
+          title={isPending ? 'Sudah dikirim, menunggu pemeriksaan Admin' : 'Kirim pengajuan ke Admin'}
+          onClick={(event) => {
+            event.stopPropagation()
+            if (locked) return
+            onRequestSubmit(entry)
+          }}
+          className={
+            locked
+              ? 'inline-flex cursor-not-allowed items-center gap-1.5 rounded-lg bg-gray-200 px-3 py-1.5 text-xs font-semibold text-gray-500'
+              : 'inline-flex items-center gap-1.5 rounded-lg bg-amber-600 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-amber-700'
+          }
+        >
+          <Send size={13} aria-hidden="true" />
+          {submitting && !isPending ? 'Mengirim...' : 'Kirim'}
+        </button>
       </div>
     </div>
   )
@@ -253,6 +265,7 @@ export default function CompanyOpportunityList({
   onEdit,
   onDelete,
   onSubmit,
+  submitting = false,
 }) {
   const [search, setSearch] = useState('')
   const [deleteTarget, setDeleteTarget] = useState(null)
@@ -376,6 +389,7 @@ export default function CompanyOpportunityList({
                 menu={menu}
                 onOpen={setDetailTarget}
                 onRequestSubmit={setSubmitTarget}
+                submitting={submitting}
               />
             ))}
           </div>
