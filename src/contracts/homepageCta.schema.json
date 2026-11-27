@@ -65,16 +65,16 @@
   },
   "x-http": {
     "base_path": "/api",
-    "admin_path": "/homepage/cta",
-    "public_path": "/public/homepage/cta",
+    "admin_path": "/home/cta",
+    "public_path": "/public/home/cta",
     "admin_methods": ["GET", "POST", "PUT", "DELETE"],
     "public_methods": ["GET"],
     "roles": ["admin", "super_admin"],
-    "get_empty": "success:true,data:null means no configuration. 404 means the endpoint is unavailable.",
-    "post": "Create one configuration; return 201 and success:true. Do not create a duplicate singleton.",
-    "put": "Replace the five configuration fields atomically; return 200 and success:true.",
-    "delete": "Return 204 or 200 with success:true. GET must then return data:null.",
+    "get_empty": "success:true,data:[] means no configuration. 404 means the endpoint is unavailable.",
+    "post": "Create one configuration; return 201 and success:true.",
+    "put": "Update configuration by ID; return 200 and success:true.",
+    "delete": "Return 200 with success:true.",
     "normalization": "Trim leading/trailing whitespace; reject control characters. logo_url may be an explicit empty string. Length is measured in Unicode code points.",
-    "provider_status": "Backend implemented on branch fitur-kontak (model HomepageCTA, /api/homepage/cta, /api/public/homepage/cta)."
+    "provider_status": "Backend implemented with model HomeCTA, /api/home/cta, /api/public/home/cta."
   }
 }

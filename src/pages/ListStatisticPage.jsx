@@ -18,6 +18,7 @@ import {
   updateStatisticApi,
 } from '../api/statistics'
 import { DynamicStatisticIcon } from '../components/StatisticIconHelper'
+import { SkeletonTable } from '../components/SkeletonLoaders'
 import { useAuth } from '../hooks/useAuth'
 
 const STATUS_FILTERS = [
@@ -304,11 +305,8 @@ export default function ListStatisticPage({ onAddNew, onEdit }) {
             <tbody className="divide-y divide-gray-100 text-sm">
               {loading ? (
                 <tr>
-                  <td colSpan={7} className="py-12 text-center text-gray-400">
-                    <div className="flex flex-col items-center justify-center gap-2">
-                      <RefreshCw size={24} className="animate-spin text-sky-500" />
-                      <span>Memuat data statistik...</span>
-                    </div>
+                  <td colSpan={7} className="p-4">
+                    <SkeletonTable rows={4} cols={5} />
                   </td>
                 </tr>
               ) : filteredList.length === 0 ? (

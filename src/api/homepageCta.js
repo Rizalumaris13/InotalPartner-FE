@@ -1,36 +1,90 @@
 import api from './axios'
-import { readNullableContent, requireContentAcknowledgement } from './contentResponse'
+import { requireContentAcknowledgement } from './contentResponse'
 import schema from '../contracts/homepageCta.schema.json'
 import { isHomepageCtaRecord, toHomepageCtaPayload } from '../utils/homepageCta'
+import { positiveResourceId } from '../utils/resourceId'
 
 export const HOMEPAGE_CTA_PATH = schema['x-http'].admin_path
+export const PUBLIC_HOMEPAGE_CTA_PATH = schema['x-http'].public_path
 
-const readResponse = ({ data: body }) => {
-  const record = readNullableContent(body, isHomepageCtaRecord, 'Format pengaturan CTA beranda tidak sesuai kontrak.')
-  return record === null ? null : toHomepageCtaPayload(record)
+// Normalisasi item backend HomeCTA { id, section_label, title, button_text, button_url, logo_url, is_active }
+// ke bentuk form homepageCta { id, title, description, button_label, button_target, logo_url, is_active, section_label }
+export const normalizeBackendCta = (item) => {
+  if (!item || typeof item !== 'object') return null
+  return {
+    id: item.id,
+    section_label: item.section_label || '',
+    title: item.title || '',
+    description: item.description || '',
+    button_label: item.button_text || item.button_label || '',
+    button_target: item.button_url || item.button_target || '',
+    logo_url: item.logo_url || '',
+    is_active: item.is_active !== false,
+  }
 }
 
-export const getPublicHomepageCtaApi = (options = {}) =>
-  api.get(schema['x-http'].public_path, options).then(readResponse)
+// Konversi form homepageCta ke payload backend HomeCTA
+export const toBackendCtaPayload = (record) => {
+  const payload = toHomepageCtaPayload(record)
+  return {
+    section_label: record.section_label?.trim() || 'SIAP BERKOLABORASI?',
+    title: payload.title,
+    button_text: payload.button_label,
+    button_url: payload.button_target,
+    logo_url: payload.logo_url,
+    is_active: record.is_active !== false,
+  }
+}
 
-export const getHomepageCtaApi = (options = {}) =>
-  api.get(HOMEPAGE_CTA_PATH, options).then(readResponse)
+export const getPublicHomepageCtaApi = async (options = {}) => {
+  const { data: body } = await api.get(PUBLIC_HOMEPAGE_CTA_PATH, options)
+  if (body?.success === false && typeof body.message === 'string' && body.message.trim()) {
+    throw new Error(body.message)
+  }
+  const item = body?.data
+  if (!item) return null
+  const normalized = normalizeBackendCta(item)
+  return isHomepageCtaRecord(normalized) ? toHomepageCtaPayload(normalized) : null
+}
 
-export const createHomepageCtaApi = (record, options = {}) => {
+export const getHomepageCtaApi = async (options = {}) => {
+  const { data: body } = await api.get(HOMEPAGE_CTA_PATH, options)
+  if (body?.success === false && typeof body.message === 'string' && body.message.trim()) {
+    throw new Error(body.message)
+  }
+  const list = Array.isArray(body?.data) ? body.data : body?.data ? [body.data] : []
+  // Aturan backend aktivasi tunggal: cari record yang is_active === true, atau ambil record pertama jika ada
+  const activeRecord = list.find((item) => item.is_active) || list[0]
+  if (!activeRecord) return null
+
+  const normalized = normalizeBackendCta(activeRecord)
+  if (!isHomepageCtaRecord(normalized)) {
+    throw new Error('Format pengaturan CTA beranda tidak sesuai kontrak.')
+  }
+  return normalized
+}
+
+export const createHomepageCtaApi = async (record, options = {}) => {
   if (!isHomepageCtaRecord(record)) throw new Error('Isian CTA beranda belum valid.')
-  return api.post(HOMEPAGE_CTA_PATH, toHomepageCtaPayload(record), options)
-    .then(({ data: body }) => requireContentAcknowledgement(body, 'Backend belum mengonfirmasi penerimaan pengaturan CTA.'))
+  const payload = toBackendCtaPayload(record)
+  const { data: body } = await api.post(HOMEPAGE_CTA_PATH, payload, options)
+  requireContentAcknowledgement(body, 'Backend belum mengonfirmasi penerimaan pengaturan CTA.')
+  return body?.data ? normalizeBackendCta(body.data) : body
 }
 
-export const updateHomepageCtaApi = (record, options = {}) => {
+export const updateHomepageCtaApi = async (id, record, options = {}) => {
   if (!isHomepageCtaRecord(record)) throw new Error('Isian CTA beranda belum valid.')
-  return api.put(HOMEPAGE_CTA_PATH, toHomepageCtaPayload(record), options)
-    .then(({ data: body }) => requireContentAcknowledgement(body, 'Backend belum mengonfirmasi penerimaan pengaturan CTA.'))
+  const validId = positiveResourceId(id)
+  const payload = toBackendCtaPayload(record)
+  const { data: body } = await api.put(`${HOMEPAGE_CTA_PATH}/${validId}`, payload, options)
+  requireContentAcknowledgement(body, 'Backend belum mengonfirmasi penerimaan pengaturan CTA.')
+  return body?.data ? normalizeBackendCta(body.data) : body
 }
 
-export const deleteHomepageCtaApi = (options = {}) =>
-  api.delete(HOMEPAGE_CTA_PATH, options).then((response) => {
-    if (response.status !== 204) {
-      requireContentAcknowledgement(response.data, 'Backend belum mengonfirmasi penghapusan pengaturan CTA.')
-    }
-  })
+export const deleteHomepageCtaApi = async (id, options = {}) => {
+  const validId = positiveResourceId(id)
+  const response = await api.delete(`${HOMEPAGE_CTA_PATH}/${validId}`, options)
+  if (response.status !== 204) {
+    requireContentAcknowledgement(response.data, 'Backend belum mengonfirmasi penghapusan pengaturan CTA.')
+  }
+}

@@ -54,7 +54,7 @@ export default function ProfilePage() {
   const [photoError, setPhotoError] = useState('')
   const photoInputRef = useRef(null)
 
-  // State Company (Khusus Guest)
+  // State Company (Company & Guest)
   const [companyData, setCompanyData] = useState(null)
   const [formCompanyName, setFormCompanyName] = useState('')
   const [formCompanyEmail, setFormCompanyEmail] = useState('')
@@ -75,7 +75,7 @@ export default function ProfilePage() {
     (typeof authUser?.role === 'object' ? authUser?.role?.name : authUser?.role) ||
     authRole ||
     'guest'
-  const isGuest = roleName === 'guest'
+  const isGuest = roleName === 'guest' || roleName === 'company'
 
   // Badge role mapping
   const getRoleBadge = (r) => {
@@ -94,6 +94,11 @@ export default function ProfilePage() {
         return {
           label: 'Operator',
           bg: 'bg-amber-50 text-amber-700 border-amber-200/80',
+        }
+      case 'company':
+        return {
+          label: 'Company',
+          bg: 'bg-emerald-50 text-emerald-700 border-emerald-200/80',
         }
       case 'guest':
       default:
@@ -165,11 +170,11 @@ export default function ProfilePage() {
         setPersonalErrorMessage(`Personal Profile: ${uMsg}`)
       }
 
-      // 2. Ambil data company jika user adalah guest
+      // 2. Ambil data company jika user adalah guest atau company
       const currentRole = (typeof userData?.role === 'object' ? userData?.role?.name : userData?.role) ||
         (typeof authUser?.role === 'object' ? authUser?.role?.name : authUser?.role) ||
         authRole
-      if (currentRole === 'guest') {
+      if (currentRole === 'guest' || currentRole === 'company') {
         try {
           const compData = await getMyCompanyApi()
           if (compData) {
@@ -197,7 +202,7 @@ export default function ProfilePage() {
           console.error('Failed to load company profile:', compErr)
           const compMsg = compErr.response?.data?.message || compErr.message || 'Failed to load company profile.'
           if (compErr.response?.status === 403) {
-            setCompanyErrorMessage('Company Profile (403): Akses ditolak: hak akses tidak mencukupi. Pastikan token sesi memiliki role guest (coba logout dan login kembali).')
+            setCompanyErrorMessage('Company Profile (403): Akses ditolak: hak akses tidak mencukupi. Pastikan token sesi memiliki role company atau guest (coba logout dan login kembali).')
           } else {
             setCompanyErrorMessage(`Company Profile (${compErr.response?.status || 'Error'}): ${compMsg}`)
           }

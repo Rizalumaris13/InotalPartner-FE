@@ -22,6 +22,7 @@ import {
 import { useAuth } from '../hooks/useAuth'
 
 import { STATUS_FILTERS } from '../data/statusFilters'
+import { SkeletonTable } from '../components/SkeletonLoaders'
 import { getYouTubeThumbnail } from '../utils/youtube'
 
 export default function ListVideoPage({ onAddNew, onEdit }) {
@@ -281,10 +282,7 @@ export default function ListVideoPage({ onAddNew, onEdit }) {
         {/* Tabel Konten */}
         <div className="overflow-x-auto">
           {loading ? (
-            <div className="py-16 text-center text-gray-400">
-              <div className="w-8 h-8 border-2 border-sky-500 border-t-transparent rounded-full animate-spin mx-auto mb-3" />
-              <p className="text-xs font-medium">Memuat daftar video profil...</p>
-            </div>
+            <SkeletonTable rows={5} cols={5} />
           ) : error ? (
             <div className="py-16 text-center text-red-500 space-y-2">
               <AlertCircle size={28} className="mx-auto" />

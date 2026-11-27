@@ -2,7 +2,8 @@ import { useFeedback } from '../hooks/useFeedback';
 import { useState, useEffect } from 'react';
 import { Search, Edit, Trash2, AlertCircle, ShieldAlert } from 'lucide-react';
 import { getUsersApi, deleteUserApi, updateUserApi } from '../api/users';
-import { useAuth } from '../hooks/useAuth';
+import { useAuth } from '../hooks/useAuth'
+import { SkeletonTable } from '../components/SkeletonLoaders';
 
 export default function UserPage() {
   const { notify, confirmAction, feedback } = useFeedback();
@@ -148,6 +149,8 @@ export default function UserPage() {
         return <span className="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-sky-700 bg-sky-100 rounded-full">Admin</span>;
       case 'operator':
         return <span className="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-amber-700 bg-amber-100 rounded-full">Operator</span>;
+      case 'company':
+        return <span className="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100 rounded-full">Company</span>;
       default:
         return <span className="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-gray-700 bg-gray-100 rounded-full">Guest</span>;
     }
@@ -185,9 +188,7 @@ export default function UserPage() {
         {/* Table */}
         <div className="flex-1 overflow-auto">
           {loading ? (
-            <div className="flex items-center justify-center h-40">
-              <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-sky-500"></div>
-            </div>
+            <SkeletonTable rows={6} cols={4} />
           ) : error ? (
             <div className="flex flex-col items-center justify-center h-40 text-red-500 gap-2">
               <ShieldAlert size={32} />
@@ -326,6 +327,7 @@ export default function UserPage() {
                     )}
                     <option value="admin">Admin</option>
                     <option value="operator">Operator</option>
+                    <option value="company">Company</option>
                     <option value="guest">Guest</option>
                   </select>
                 </div>

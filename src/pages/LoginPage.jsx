@@ -18,7 +18,7 @@ export default function LoginPage({ onNavigate }) {
     }
     try {
       await login(email, password)
-      onNavigate?.('dashboard')
+      onNavigate?.('dashboard', { replace: true })
     } catch {
       // error sudah di-set oleh hook, tidak perlu apa-apa di sini
     }

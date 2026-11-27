@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from 'react'
+import { useState, useRef, useEffect, useCallback } from 'react'
 import {
   Menu,
   ChevronRight,
@@ -9,6 +9,8 @@ import {
   LogOut,
   Bell,
   CheckCheck,
+  Handshake,
+  Briefcase,
 } from 'lucide-react'
 import { navItems } from '../data/sidebarNavItems'
 import { JOIN_SECTION_NAV_GROUP } from '../data/homepageJoinSection'
@@ -16,6 +18,13 @@ import { ABOUT_INTRO_NAV } from '../data/aboutIntro'
 import { HOMEPAGE_SERVICES_NAV } from '../data/homepageServices'
 import { ABOUT_EMPOWERING_NAV } from '../data/aboutEmpowering'
 import { useAuth } from '../hooks/useAuth'
+import { useNotificationSSE } from '../hooks/useNotificationSSE'
+import {
+  getMyNotificationsApi,
+  getMyUnreadCountApi,
+  markNotificationAsReadApi,
+  markAllNotificationsAsReadApi,
+} from '../api/notifications'
 
 // Data dummy awal notifikasi (aktivitas akun & kemitraan)
 const INITIAL_NOTIFICATIONS = [
@@ -69,23 +78,94 @@ export default function Topbar({
     (typeof user?.role === 'object' ? user?.role?.name : user?.role) ||
     authRole ||
     'guest'
-  const isGuest = currentRole === 'guest'
+  const isGuestRole = currentRole === 'guest'
+  const isCompany = currentRole === 'company'
+  const isAdminOrSuperAdmin = currentRole === 'admin' || currentRole === 'super_admin'
+  const isServerNotificationRole = isCompany || isAdminOrSuperAdmin
 
   // State notifikasi
   const [notifications, setNotifications] = useState(INITIAL_NOTIFICATIONS)
+  const [serverNotifications, setServerNotifications] = useState([])
+  const [serverUnreadCount, setServerUnreadCount] = useState(0)
   const [notifOpen, setNotifOpen] = useState(false)
   const notifRef = useRef(null)
 
-  const unreadCount = notifications.filter((n) => n.unread).length
+  const fetchServerNotifications = useCallback(async () => {
+    if (!isServerNotificationRole) return
+    try {
+      const [listRes, countRes] = await Promise.all([
+        getMyNotificationsApi({ page: 1, limit: 20 }),
+        getMyUnreadCountApi(),
+      ])
+      if (listRes?.data) {
+        setServerNotifications(listRes.data)
+      }
+      if (countRes?.data?.count !== undefined) {
+        setServerUnreadCount(Number(countRes.data.count))
+      }
+    } catch {
+      // Abaikan error background fetch jika session belum siap
+    }
+  }, [isServerNotificationRole])
 
-  const handleMarkAllAsRead = () => {
-    setNotifications((prev) => prev.map((item) => ({ ...item, unread: false })))
+  // Fetch awal saat komponen dimuat atau role berubah
+  useEffect(() => {
+    if (isServerNotificationRole) {
+      fetchServerNotifications()
+    }
+  }, [isServerNotificationRole, fetchServerNotifications])
+
+  // Real-time SSE listener: dengarkan notifikasi baru dan update data secara instan
+  useNotificationSSE({
+    enabled: isServerNotificationRole && !!localStorage.getItem('inotal_token'),
+    onNotification: useCallback(() => {
+      fetchServerNotifications()
+    }, [fetchServerNotifications]),
+  })
+
+  const unreadCount = isServerNotificationRole
+    ? serverUnreadCount
+    : notifications.filter((n) => n.unread).length
+
+  const handleMarkAllAsRead = async () => {
+    if (isServerNotificationRole) {
+      try {
+        await markAllNotificationsAsReadApi()
+        setServerNotifications((prev) =>
+          prev.map((item) => ({ ...item, read_at: item.read_at || new Date().toISOString() }))
+        )
+        setServerUnreadCount(0)
+      } catch (err) {
+        console.error('Gagal menandai semua notifikasi:', err)
+      }
+    } else {
+      setNotifications((prev) => prev.map((item) => ({ ...item, unread: false })))
+    }
   }
 
-  const handleNotificationClick = (id) => {
-    setNotifications((prev) =>
-      prev.map((item) => (item.id === id ? { ...item, unread: false } : item))
-    )
+  const handleNotificationClick = async (item) => {
+    if (isServerNotificationRole) {
+      if (!item.read_at) {
+        try {
+          await markNotificationAsReadApi(item.id)
+          setServerNotifications((prev) =>
+            prev.map((n) => (n.id === item.id ? { ...n, read_at: new Date().toISOString() } : n))
+          )
+          setServerUnreadCount((prev) => Math.max(0, prev - 1))
+        } catch (err) {
+          console.error('Gagal menandai notifikasi sebagai dibaca:', err)
+        }
+      }
+      // Arahkan ke halaman pengelolaan pengajuan jika relevan
+      if (item.target_key) {
+        setActiveNav?.(item.target_key)
+        setNotifOpen(false)
+      }
+    } else {
+      setNotifications((prev) =>
+        prev.map((n) => (n.id === item.id ? { ...n, unread: false } : n))
+      )
+    }
   }
 
   // Profile dropdown state
@@ -128,10 +208,28 @@ export default function Topbar({
     if (activeNav === 'profile') return 'Profil'
     if (activeNav === 'changePassword') return 'Change Password'
     if (activeNav === 'settings') return 'Pengaturan Aplikasi'
+    if (activeNav === 'about') return 'About'
     if (activeNav === 'formAboutMember') return 'About / Form Member'
+    if (activeNav === 'listAbout') return 'About / Tim Kami'
+    if (activeNav === 'createAbout') return 'About / Tambah Tim Kami'
+    if (activeNav === 'listVideo') return 'About / Video Profil'
+    if (activeNav === 'createVideo') return 'About / Tambah Video'
+    if (activeNav === 'videoSetting') return 'About / Deskripsi Video'
+    if (activeNav === 'listVideoHighlight') return 'About / Poin Video'
+    if (activeNav === 'createVideoHighlight') return 'About / Tambah Poin Video'
+    if (activeNav === 'listStatistic') return 'About / Statistik'
+    if (activeNav === 'createStatistic') return 'About / Tambah Statistik'
+    if (activeNav === 'listFAQ') return 'About / FAQ'
+    if (activeNav === 'createFAQ') return 'About / Tambah FAQ'
+    if (activeNav === 'listJoinInvitation') return 'About / Ajakan Bergabung'
+    if (activeNav === 'createJoinInvitation') return 'About / Tambah Ajakan Bergabung'
+
+    if (activeNav === 'aboutEmpowering') return 'About / Memberdayakan Bisnis'
+    if (activeNav === 'aboutCards') return 'About / Memberdayakan Bisnis'
+    if (activeNav === 'createAboutCard') return 'About / Memberdayakan Bisnis / Form Kartu'
 
     const empoweringItem = ABOUT_EMPOWERING_NAV.subItems.find((item) => item.key === activeNav)
-    if (empoweringItem) return `${ABOUT_EMPOWERING_NAV.label} / ${empoweringItem.label}`
+    if (empoweringItem) return `About / ${empoweringItem.label}`
 
     const joinItem = JOIN_SECTION_NAV_GROUP.items.find((item) => item.key === activeNav)
     if (joinItem) return `Home Page / ${JOIN_SECTION_NAV_GROUP.label} / ${joinItem.label}`
@@ -187,8 +285,8 @@ export default function Topbar({
       </div>
 
       <div className="flex items-center gap-2">
-        {/* Notification Dropdown (hanya untuk role guest) */}
-        {isGuest && (
+        {/* Notification Dropdown (untuk role guest, company, admin, super_admin) */}
+        {(isGuestRole || isServerNotificationRole) && (
           <div className="relative" ref={notifRef}>
             <button
               type="button"
@@ -233,7 +331,68 @@ export default function Topbar({
 
                 {/* List Notifikasi */}
                 <div className="max-h-80 overflow-y-auto divide-y divide-gray-50">
-                  {notifications.length === 0 ? (
+                  {isServerNotificationRole ? (
+                    serverNotifications.length === 0 ? (
+                      <div className="py-8 text-center text-gray-400 text-xs">
+                        Tidak ada notifikasi saat ini
+                      </div>
+                    ) : (
+                      serverNotifications.map((item) => {
+                        const isUnread = !item.read_at
+                        const isCollab = item.type === 'company_collaboration_submitted'
+                        const isProj = item.type === 'company_project_submitted'
+                        return (
+                          <div
+                            key={item.id}
+                            onClick={() => handleNotificationClick(item)}
+                            className={`p-3.5 flex items-start gap-3 hover:bg-slate-50 transition-colors cursor-pointer ${
+                              isUnread ? 'bg-sky-50/40' : ''
+                            }`}
+                          >
+                            <div className="mt-1 shrink-0">
+                              {isCollab ? (
+                                <span className="grid h-7 w-7 place-items-center rounded-lg bg-emerald-50 text-emerald-600">
+                                  <Handshake size={14} />
+                                </span>
+                              ) : isProj ? (
+                                <span className="grid h-7 w-7 place-items-center rounded-lg bg-sky-50 text-sky-600">
+                                  <Briefcase size={14} />
+                                </span>
+                              ) : (
+                                <div
+                                  className={`w-2 h-2 rounded-full mt-2.5 ${
+                                    isUnread ? 'bg-sky-500' : 'bg-transparent'
+                                  }`}
+                                />
+                              )}
+                            </div>
+                            <div className="flex-1 min-w-0">
+                              <div className="flex items-center justify-between gap-2">
+                                <p
+                                  className={`text-xs ${
+                                    isUnread
+                                      ? 'font-bold text-gray-900'
+                                      : 'font-medium text-gray-700'
+                                  }`}
+                                >
+                                  {item.title}
+                                </p>
+                                {isUnread && (
+                                  <span className="w-1.5 h-1.5 rounded-full bg-sky-500 shrink-0" />
+                                )}
+                              </div>
+                              <p className="text-[11.5px] leading-relaxed text-gray-500 mt-1 line-clamp-2 break-words">
+                                {item.message}
+                              </p>
+                              <span className="inline-block text-[10px] font-medium text-gray-400 mt-1.5">
+                                {item.created_at ? new Date(item.created_at).toLocaleString('id-ID', { dateStyle: 'short', timeStyle: 'short' }) : ''}
+                              </span>
+                            </div>
+                          </div>
+                        )
+                      })
+                    )
+                  ) : notifications.length === 0 ? (
                     <div className="py-8 text-center text-gray-400 text-xs">
                       Tidak ada notifikasi saat ini
                     </div>
@@ -241,7 +400,7 @@ export default function Topbar({
                     notifications.map((item) => (
                       <div
                         key={item.id}
-                        onClick={() => handleNotificationClick(item.id)}
+                        onClick={() => handleNotificationClick(item)}
                         className={`p-3.5 flex items-start gap-3 hover:bg-slate-50 transition-colors cursor-pointer ${
                           item.unread ? 'bg-sky-50/40' : ''
                         }`}
@@ -276,7 +435,11 @@ export default function Topbar({
                 {/* Footer Dropdown Notifikasi */}
                 <div className="px-4 py-2 border-t border-gray-100 bg-gray-50/50 text-center">
                   <span className="text-[11px] text-gray-400">
-                    Aktivitas Akun & Kemitraan
+                    {isAdminOrSuperAdmin
+                      ? 'Pemberitahuan Sistem & Pengajuan'
+                      : isCompany
+                      ? 'Status Pengajuan & Aktivitas Kemitraan'
+                      : 'Aktivitas Akun & Kemitraan'}
                   </span>
                 </div>
               </div>
