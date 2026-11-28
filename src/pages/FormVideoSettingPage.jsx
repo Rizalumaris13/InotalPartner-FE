@@ -109,7 +109,7 @@ export default function FormVideoSettingPage() {
       {/* Breadcrumb & Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-black text-gray-900 tracking-tight flex items-center gap-2">
+          <h1 className="text-2xl font-black text-gray-900 dark:text-white tracking-tight flex items-center gap-2">
             Pengaturan Video Tentang
           </h1>
         </div>
@@ -117,7 +117,7 @@ export default function FormVideoSettingPage() {
 
       {/* Role Warning jika bukan Admin */}
       {!isAdmin && (
-        <div className="p-4 bg-amber-50 border border-amber-200 rounded-2xl flex items-start gap-3">
+        <div className="p-4 bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900/50 rounded-2xl flex items-start gap-3">
           <ShieldAlert className="text-amber-500 shrink-0 mt-0.5" size={20} />
           <div>
             <h4 className="text-sm font-bold text-amber-900">Akses Dibatasi</h4>
@@ -146,7 +146,7 @@ export default function FormVideoSettingPage() {
 
       {/* Alert Success */}
       {success && (
-        <div className="p-4 bg-emerald-50 border border-emerald-200 rounded-2xl flex items-start justify-between gap-3 text-emerald-800 animate-in fade-in">
+        <div className="p-4 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900/50 rounded-2xl flex items-start justify-between gap-3 text-emerald-800 dark:text-emerald-300 animate-in fade-in">
           <div className="flex items-start gap-3">
             <CheckCircle2 className="shrink-0 mt-0.5 text-emerald-600" size={19} />
             <p className="text-sm font-medium">{success}</p>
@@ -161,18 +161,18 @@ export default function FormVideoSettingPage() {
       )}
 
       {/* Form Card */}
-      <div className="bg-white border border-gray-100 shadow-sm rounded-3xl p-6 sm:p-8">
+      <div className="bg-white dark:bg-slate-900 border border-gray-100 dark:border-slate-800 shadow-sm rounded-3xl p-6 sm:p-8">
         {loading ? (
           <div className="py-12 flex flex-col items-center justify-center text-center">
             <div className="w-8 h-8 border-3 border-sky-500 border-t-transparent rounded-full animate-spin mb-3"></div>
-            <p className="text-sm font-medium text-gray-500">Memuat pengaturan section video profil...</p>
+            <p className="text-sm font-medium text-gray-500 dark:text-slate-400">Memuat pengaturan section video profil...</p>
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="space-y-6">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {/* Label Section */}
               <div>
-                <label className="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">
+                <label className="block text-xs font-bold text-gray-700 dark:text-slate-200 uppercase tracking-wider mb-2">
                   Label Section
                 </label>
                 <input
@@ -181,16 +181,16 @@ export default function FormVideoSettingPage() {
                   onChange={(e) => setSectionLabel(e.target.value)}
                   disabled={!isAdmin || saving}
                   placeholder="Contoh: VIDEO PROFIL"
-                  className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50/50 text-gray-800 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500 transition disabled:opacity-60"
+                  className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-slate-700 bg-gray-50 dark:bg-slate-800/50 text-gray-800 dark:text-slate-100 text-sm focus:bg-white dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500 transition disabled:opacity-60"
                 />
               </div>
 
               {/* Status Publikasi */}
               <div>
-                <label className="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">
+                <label className="block text-xs font-bold text-gray-700 dark:text-slate-200 uppercase tracking-wider mb-2">
                   Status Publikasi
                 </label>
-                <div className="flex items-center gap-3 h-[46px] px-4 rounded-xl border border-gray-200 bg-gray-50/50">
+                <div className="flex items-center gap-3 h-[46px] px-4 rounded-xl border border-gray-200 dark:border-slate-700 bg-gray-50 dark:bg-slate-800/50">
                   <label className="relative inline-flex items-center cursor-pointer">
                     <input
                       type="checkbox"
@@ -199,13 +199,13 @@ export default function FormVideoSettingPage() {
                       disabled={!isAdmin || saving}
                       className="sr-only peer"
                     />
-                    <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-sky-500"></div>
+                    <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white dark:bg-slate-900 after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-sky-500"></div>
                   </label>
-                  <span className="text-xs font-bold text-gray-700">
+                  <span className="text-xs font-bold text-gray-700 dark:text-slate-200">
                     {isActive ? (
                       <span className="text-emerald-600">Aktif (Ditampilkan)</span>
                     ) : (
-                      <span className="text-gray-400">Nonaktif (Disembunyikan)</span>
+                      <span className="text-gray-400 dark:text-slate-500">Nonaktif (Disembunyikan)</span>
                     )}
                   </span>
                 </div>
@@ -214,7 +214,7 @@ export default function FormVideoSettingPage() {
 
             {/* Judul Section */}
             <div>
-              <label className="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">
+              <label className="block text-xs font-bold text-gray-700 dark:text-slate-200 uppercase tracking-wider mb-2">
                 Judul Utama Section <span className="text-rose-500">*</span>
               </label>
               <input
@@ -224,13 +224,13 @@ export default function FormVideoSettingPage() {
                 disabled={!isAdmin || saving}
                 placeholder="Contoh: Lihat sendiri bagaimana kolaborasi bekerja."
                 required
-                className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50/50 text-gray-800 text-sm font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500 transition disabled:opacity-60"
+                className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-slate-700 bg-gray-50 dark:bg-slate-800/50 text-gray-800 dark:text-slate-100 text-sm font-medium focus:bg-white dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500 transition disabled:opacity-60"
               />
             </div>
 
             {/* Deskripsi Section */}
             <div>
-              <label className="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">
+              <label className="block text-xs font-bold text-gray-700 dark:text-slate-200 uppercase tracking-wider mb-2">
                 Deskripsi Pengantar
               </label>
               <textarea
@@ -239,13 +239,13 @@ export default function FormVideoSettingPage() {
                 disabled={!isAdmin || saving}
                 rows={4}
                 placeholder="Tuliskan deskripsi pengantar video profil..."
-                className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50/50 text-gray-800 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500 transition disabled:opacity-60 resize-y"
+                className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-slate-700 bg-gray-50 dark:bg-slate-800/50 text-gray-800 dark:text-slate-100 text-sm focus:bg-white dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500 transition disabled:opacity-60 resize-y"
               />
             </div>
 
             {/* Action Buttons */}
             {isAdmin && (
-              <div className="pt-4 border-t border-gray-100 flex items-center justify-end">
+              <div className="pt-4 border-t border-gray-100 dark:border-slate-800 flex items-center justify-end">
                 <button
                   type="submit"
                   disabled={saving}

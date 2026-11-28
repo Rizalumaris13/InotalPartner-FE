@@ -19,7 +19,7 @@ import {
 
 const emptyForm = { label: '', title: '', description: '', image_url: '' }
 const inputClass =
-  'mt-2 w-full rounded-xl border border-gray-200 bg-white px-3.5 py-2.5 text-sm text-gray-800 outline-none transition focus:border-sky-400 focus:ring-2 focus:ring-sky-100'
+  'mt-2 w-full rounded-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3.5 py-2.5 text-sm text-gray-800 dark:text-slate-100 outline-none transition focus:border-sky-400 focus:ring-2 focus:ring-sky-100'
 const fieldIds = {
   label: 'banner-label',
   title: 'banner-title',
@@ -246,8 +246,8 @@ export default function PageBannerPage({ pageKey, role }) {
     <div className="space-y-5">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h1 className="text-xl font-extrabold tracking-tight text-gray-900">Banner {pageName}</h1>
-          <p className="mt-1 max-w-xl text-sm leading-relaxed text-gray-500">
+          <h1 className="text-xl font-extrabold tracking-tight text-gray-900 dark:text-white">Banner {pageName}</h1>
+          <p className="mt-1 max-w-xl text-sm leading-relaxed text-gray-500 dark:text-slate-400">
             Atur label, judul, deskripsi, dan gambar banner paling atas halaman {pageName}. Perubahan
             hanya berlaku untuk halaman ini.
           </p>
@@ -271,7 +271,7 @@ export default function PageBannerPage({ pageKey, role }) {
                 setConfirmDelete(true)
               }}
               disabled={editingDisabled}
-              className="inline-flex items-center gap-2 rounded-xl bg-red-50 px-4 py-2.5 text-sm font-semibold text-red-600 hover:bg-red-100 disabled:opacity-50"
+              className="inline-flex items-center gap-2 rounded-xl bg-red-50 dark:bg-red-950/40 px-4 py-2.5 text-sm font-semibold text-red-600 hover:bg-red-100 disabled:opacity-50"
             >
               <Trash2 size={16} aria-hidden="true" />
               Hapus Banner
@@ -281,19 +281,19 @@ export default function PageBannerPage({ pageKey, role }) {
       </div>
 
       {notice && (
-        <p role="status" className="rounded-xl border border-sky-100 bg-sky-50 px-4 py-3 text-sm text-sky-800">
+        <p role="status" className="rounded-xl border border-sky-100 dark:border-slate-800 bg-sky-50 px-4 py-3 text-sm text-sky-800">
           {notice}
         </p>
       )}
 
       {result.status === 'loading' ? (
-        <p role="status" className="rounded-2xl border border-sky-100 bg-white p-10 text-center text-sm text-gray-500">
+        <p role="status" className="rounded-2xl border border-sky-100 dark:border-slate-800 bg-white dark:bg-slate-900 p-10 text-center text-sm text-gray-500 dark:text-slate-400">
           Memuat banner {pageName}...
         </p>
       ) : (
         <>
           {result.status === 'ready' && !savedRecord && (
-            <p className="rounded-xl border border-amber-100 bg-amber-50 px-4 py-3 text-sm text-amber-800">
+            <p className="rounded-xl border border-amber-100 bg-amber-50 dark:bg-amber-950/40 px-4 py-3 text-sm text-amber-800 dark:text-amber-300">
               Banner halaman ini belum diatur. Halaman publik masih memakai teks bawaan.
             </p>
           )}
@@ -303,20 +303,20 @@ export default function PageBannerPage({ pageKey, role }) {
             noValidate
             className="grid items-start gap-5 xl:grid-cols-[minmax(0,1fr)_minmax(0,0.95fr)]"
           >
-            <section className="rounded-2xl border border-sky-100 bg-white p-5 shadow-sm sm:p-6">
+            <section className="rounded-2xl border border-sky-100 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-sm sm:p-6">
               <fieldset disabled={editingDisabled} className="space-y-5">
                 {result.status === 'error' && (
-                  <p role="alert" className="rounded-xl border border-red-100 bg-red-50 px-4 py-3 text-sm leading-relaxed text-red-700">
+                  <p role="alert" className="rounded-xl border border-red-100 bg-red-50 dark:bg-red-950/40 px-4 py-3 text-sm leading-relaxed text-red-700 dark:text-red-300">
                     {result.message}
                   </p>
                 )}
                 {error && (
-                  <p role="alert" className="rounded-xl border border-red-100 bg-red-50 px-4 py-3 text-sm text-red-700">
+                  <p role="alert" className="rounded-xl border border-red-100 bg-red-50 dark:bg-red-950/40 px-4 py-3 text-sm text-red-700 dark:text-red-300">
                     {error}
                   </p>
                 )}
                 <div>
-                  <label htmlFor="banner-label" className="text-sm font-semibold text-gray-700">
+                  <label htmlFor="banner-label" className="text-sm font-semibold text-gray-700 dark:text-slate-200">
                     Label
                   </label>
                   <input
@@ -329,13 +329,13 @@ export default function PageBannerPage({ pageKey, role }) {
                     aria-describedby={`banner-label-help${errors.label ? ' banner-label-error' : ''}`}
                     className={inputClass}
                   />
-                  <p id="banner-label-help" className="mt-2 text-xs text-gray-500">
+                  <p id="banner-label-help" className="mt-2 text-xs text-gray-500 dark:text-slate-400">
                     Teks kecil di atas judul, misalnya “Siapa Kami — Sejak 2019”.
                   </p>
                   <FieldError id="banner-label-error" message={errors.label} />
                 </div>
                 <div>
-                  <label htmlFor="banner-title" className="text-sm font-semibold text-gray-700">
+                  <label htmlFor="banner-title" className="text-sm font-semibold text-gray-700 dark:text-slate-200">
                     Judul
                   </label>
                   <input
@@ -347,13 +347,13 @@ export default function PageBannerPage({ pageKey, role }) {
                     aria-describedby={`banner-title-help${errors.title ? ' banner-title-error' : ''}`}
                     className={inputClass}
                   />
-                  <p id="banner-title-help" className="mt-2 text-xs text-gray-500">
+                  <p id="banner-title-help" className="mt-2 text-xs text-gray-500 dark:text-slate-400">
                     Judul utama banner. Navbar dan breadcrumb mengikuti nama halaman, bukan judul ini.
                   </p>
                   <FieldError id="banner-title-error" message={errors.title} />
                 </div>
                 <div>
-                  <label htmlFor="banner-description" className="text-sm font-semibold text-gray-700">
+                  <label htmlFor="banner-description" className="text-sm font-semibold text-gray-700 dark:text-slate-200">
                     Deskripsi
                   </label>
                   <textarea
@@ -366,13 +366,13 @@ export default function PageBannerPage({ pageKey, role }) {
                     aria-describedby={`banner-description-help${errors.description ? ' banner-description-error' : ''}`}
                     className={`${inputClass} resize-y`}
                   />
-                  <p id="banner-description-help" className="mt-2 text-xs text-gray-500">
+                  <p id="banner-description-help" className="mt-2 text-xs text-gray-500 dark:text-slate-400">
                     Tampil di kolom kanan banner. Maksimal 600 karakter.
                   </p>
                   <FieldError id="banner-description-error" message={errors.description} />
                 </div>
                 <div>
-                  <label htmlFor="banner-image-url" className="text-sm font-semibold text-gray-700">
+                  <label htmlFor="banner-image-url" className="text-sm font-semibold text-gray-700 dark:text-slate-200">
                     URL Gambar
                   </label>
                   <input
@@ -384,7 +384,7 @@ export default function PageBannerPage({ pageKey, role }) {
                     aria-describedby={`banner-image-help${errors.image_url ? ' banner-image-error' : ''}`}
                     className={inputClass}
                   />
-                  <p id="banner-image-help" className="mt-2 text-xs text-gray-500">
+                  <p id="banner-image-help" className="mt-2 text-xs text-gray-500 dark:text-slate-400">
                     JPG, PNG, atau WEBP. Maksimal 5 MB. Rasio lebar disarankan sekitar 1600 × 500.
                   </p>
                   <FieldError id="banner-image-error" message={errors.image_url} />
@@ -401,12 +401,12 @@ export default function PageBannerPage({ pageKey, role }) {
                     />
                     <label
                       htmlFor="banner-image-file"
-                      className={`inline-flex items-center gap-2 rounded-xl border border-sky-100 bg-sky-50 px-3.5 py-2.5 text-xs font-semibold text-sky-700 peer-focus:ring-2 peer-focus:ring-sky-400 ${editingDisabled ? 'opacity-50' : 'cursor-pointer hover:bg-sky-100'}`}
+                      className={`inline-flex items-center gap-2 rounded-xl border border-sky-100 dark:border-slate-800 bg-sky-50 px-3.5 py-2.5 text-xs font-semibold text-sky-700 peer-focus:ring-2 peer-focus:ring-sky-400 ${editingDisabled ? 'opacity-50' : 'cursor-pointer hover:bg-sky-100'}`}
                     >
                       <Upload size={15} aria-hidden="true" />
                       Unggah Gambar
                     </label>
-                    <p id="banner-upload-help" className="mt-2 text-xs text-gray-500">
+                    <p id="banner-upload-help" className="mt-2 text-xs text-gray-500 dark:text-slate-400">
                       File langsung diunggah, lalu URL-nya dipakai saat Simpan.
                     </p>
                     {uploading && (
@@ -418,7 +418,7 @@ export default function PageBannerPage({ pageKey, role }) {
                   </div>
                 </div>
               </fieldset>
-              <div className="mt-5 flex flex-wrap justify-between gap-3 border-t border-sky-100 pt-4">
+              <div className="mt-5 flex flex-wrap justify-between gap-3 border-t border-sky-100 dark:border-slate-800 pt-4">
                 <button
                   type="button"
                   onClick={() => {
@@ -429,7 +429,7 @@ export default function PageBannerPage({ pageKey, role }) {
                     setForm((current) => ({ ...defaults, image_url: current.image_url || defaults.image_url }))
                   }}
                   disabled={editingDisabled}
-                  className="rounded-xl border border-gray-200 px-4 py-2.5 text-sm font-semibold text-gray-600 hover:bg-gray-50 disabled:opacity-50"
+                  className="rounded-xl border border-gray-200 dark:border-slate-700 px-4 py-2.5 text-sm font-semibold text-gray-600 dark:text-slate-300 hover:bg-gray-50 dark:hover:bg-slate-800 dark:bg-slate-800 disabled:opacity-50"
                 >
                   Isi Teks Bawaan
                 </button>
@@ -445,7 +445,7 @@ export default function PageBannerPage({ pageKey, role }) {
             </section>
 
             <section className="editor-preview min-w-0 space-y-3">
-              <div className="flex items-center gap-2 text-sm font-semibold text-gray-700">
+              <div className="flex items-center gap-2 text-sm font-semibold text-gray-700 dark:text-slate-200">
                 <ImagePlus size={16} aria-hidden="true" className="text-sky-500" />
                 Pratinjau
               </div>
@@ -475,7 +475,7 @@ export default function PageBannerPage({ pageKey, role }) {
                   </div>
                 </div>
               </div>
-              <p className="text-xs leading-relaxed text-gray-500">
+              <p className="text-xs leading-relaxed text-gray-500 dark:text-slate-400">
                 Pratinjau memakai data formulir, termasuk teks bawaan saat kolom masih kosong.
               </p>
             </section>
@@ -493,10 +493,10 @@ export default function PageBannerPage({ pageKey, role }) {
           maxWidth="max-w-md"
         >
           <div className="p-6">
-            <h2 id="banner-delete-title" className="text-lg font-extrabold text-gray-900">
+            <h2 id="banner-delete-title" className="text-lg font-extrabold text-gray-900 dark:text-white">
               Hapus Banner?
             </h2>
-            <p id="banner-delete-desc" className="mt-2 text-sm leading-relaxed text-gray-600">
+            <p id="banner-delete-desc" className="mt-2 text-sm leading-relaxed text-gray-600 dark:text-slate-300">
               Konfigurasi banner {pageName} akan dihapus dan halaman publik kembali memakai teks
               bawaan. Gambar yang sudah diunggah tidak otomatis dihapus.
             </p>
@@ -505,7 +505,7 @@ export default function PageBannerPage({ pageKey, role }) {
                 type="button"
                 onClick={() => setConfirmDelete(false)}
                 disabled={deleting}
-                className="rounded-xl border border-gray-200 px-4 py-2.5 text-sm font-semibold text-gray-600 hover:bg-gray-50 disabled:opacity-50"
+                className="rounded-xl border border-gray-200 dark:border-slate-700 px-4 py-2.5 text-sm font-semibold text-gray-600 dark:text-slate-300 hover:bg-gray-50 dark:hover:bg-slate-800 dark:bg-slate-800 disabled:opacity-50"
               >
                 Batal
               </button>

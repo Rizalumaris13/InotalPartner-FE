@@ -24,7 +24,7 @@ const SUCCESS_MESSAGES = {
 }
 
 const inputClass =
-  'mt-2 w-full rounded-xl border border-gray-200 bg-white px-3.5 py-2.5 text-sm text-gray-800 outline-none transition focus:border-sky-400 focus:ring-2 focus:ring-sky-100'
+  'mt-2 w-full rounded-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3.5 py-2.5 text-sm text-gray-800 dark:text-slate-100 outline-none transition focus:border-sky-400 focus:ring-2 focus:ring-sky-100'
 
 export default function HomepageCtaPage({ role }) {
   const currentRole = typeof role === 'object' ? role?.name : role
@@ -241,8 +241,8 @@ function HomepageCtaEditor() {
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <p className="mb-1 text-xs font-semibold uppercase tracking-wider text-sky-600">Beranda · CTA Beranda</p>
-          <h1 className="text-xl font-extrabold tracking-tight text-gray-900">Ajakan Bergabung</h1>
-          <p className="mt-1 max-w-2xl text-sm leading-relaxed text-gray-500">
+          <h1 className="text-xl font-extrabold tracking-tight text-gray-900 dark:text-white">Ajakan Bergabung</h1>
+          <p className="mt-1 max-w-2xl text-sm leading-relaxed text-gray-500 dark:text-slate-400">
             Atur kartu ajakan bergabung di bagian bawah beranda: judul, deskripsi, teks tombol, tujuan tombol, dan logo.
             {' '}Muat Ulang mengambil data server dan membuang draf yang belum disimpan.
           </p>
@@ -253,24 +253,24 @@ function HomepageCtaEditor() {
             <RefreshCw size={16} aria-hidden="true" />{pending ? 'Verifikasi Ulang' : 'Muat Ulang'}
           </button>
           {load.record && <button type="button" onClick={remove} disabled={locked || load.status !== 'ready'}
-            className="inline-flex items-center gap-2 rounded-xl bg-red-50 px-4 py-2.5 text-sm font-semibold text-red-700 hover:bg-red-100 disabled:opacity-50">
+            className="inline-flex items-center gap-2 rounded-xl bg-red-50 dark:bg-red-950/40 px-4 py-2.5 text-sm font-semibold text-red-700 dark:text-red-300 hover:bg-red-100 disabled:opacity-50">
             <Trash2 size={16} aria-hidden="true" />Hapus Pengaturan
           </button>}
         </div>
       </div>
 
-      {notice && <p role="status" className="rounded-xl border border-sky-100 bg-sky-50 px-4 py-3 text-sm text-sky-800">{notice}</p>}
-      {error && <p role="alert" className="rounded-xl border border-red-100 bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>}
+      {notice && <p role="status" className="rounded-xl border border-sky-100 dark:border-slate-800 bg-sky-50 px-4 py-3 text-sm text-sky-800">{notice}</p>}
+      {error && <p role="alert" className="rounded-xl border border-red-100 bg-red-50 dark:bg-red-950/40 px-4 py-3 text-sm text-red-700 dark:text-red-300">{error}</p>}
       {load.status === 'loading' ? (
-        <p role="status" className="rounded-2xl border border-sky-100 bg-white p-8 text-sm text-gray-500">Memuat pengaturan...</p>
+        <p role="status" className="rounded-2xl border border-sky-100 dark:border-slate-800 bg-white dark:bg-slate-900 p-8 text-sm text-gray-500 dark:text-slate-400">Memuat pengaturan...</p>
       ) : (
         <>
-          {load.status === 'error' && <p role="alert" className="rounded-xl border border-red-100 bg-red-50 px-4 py-3 text-sm text-red-700">{load.message}</p>}
+          {load.status === 'error' && <p role="alert" className="rounded-xl border border-red-100 bg-red-50 dark:bg-red-950/40 px-4 py-3 text-sm text-red-700 dark:text-red-300">{load.message}</p>}
           {load.status === 'ready' && !load.record && <p className="rounded-xl bg-sky-50 px-4 py-3 text-sm text-sky-800">CTA beranda belum diatur. Tampilan bawaan tetap muncul sampai pengaturan dibuat.</p>}
           <form aria-label="Pengaturan CTA Beranda" onSubmit={save} noValidate className="grid items-start gap-5 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-            <fieldset disabled={locked} className="min-w-0 space-y-4 rounded-2xl border border-sky-100 bg-white p-5 shadow-sm">
+            <fieldset disabled={locked} className="min-w-0 space-y-4 rounded-2xl border border-sky-100 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-sm">
               <legend className="sr-only">Isi CTA Beranda</legend>
-              <h2 className="text-sm font-bold text-gray-800">Teks dan tombol</h2>
+              <h2 className="text-sm font-bold text-gray-800 dark:text-slate-100">Teks dan tombol</h2>
               {HOMEPAGE_CTA_TEXT_FIELDS.map((key) => (
                 <EditorTextField key={key} id={`cta-${key}`} label={HOMEPAGE_CTA_LABELS[key]}
                   value={form[key]} onChange={(value) => setField(key, value)}
@@ -280,7 +280,7 @@ function HomepageCtaEditor() {
               ))}
 
               <div>
-                <label htmlFor="cta-button_target" className="text-xs font-semibold text-gray-600">{HOMEPAGE_CTA_LABELS.button_target}</label>
+                <label htmlFor="cta-button_target" className="text-xs font-semibold text-gray-600 dark:text-slate-300">{HOMEPAGE_CTA_LABELS.button_target}</label>
                 <select id="cta-button_target" value={form.button_target}
                   onChange={(event) => setField('button_target', event.target.value)}
                   aria-invalid={Boolean(errors.button_target)}
@@ -290,17 +290,17 @@ function HomepageCtaEditor() {
                     <option key={target.value} value={target.value}>{target.label}</option>
                   ))}
                 </select>
-                <p id="cta-button_target-help" className="mt-1 text-xs text-gray-400">{HOMEPAGE_CTA_HELP.button_target}</p>
+                <p id="cta-button_target-help" className="mt-1 text-xs text-gray-400 dark:text-slate-500">{HOMEPAGE_CTA_HELP.button_target}</p>
                 {errors.button_target && <p id="cta-button_target-error" role="alert" className="mt-1 text-xs text-red-600">{errors.button_target}</p>}
               </div>
 
               <div>
-                <label htmlFor="cta-logo_url" className="text-xs font-semibold text-gray-600">{HOMEPAGE_CTA_LABELS.logo_url}</label>
+                <label htmlFor="cta-logo_url" className="text-xs font-semibold text-gray-600 dark:text-slate-300">{HOMEPAGE_CTA_LABELS.logo_url}</label>
                 <input id="cta-logo_url" value={form.logo_url} onChange={(event) => setField('logo_url', event.target.value)}
                   aria-invalid={Boolean(errors.logo_url)}
                   aria-describedby={`cta-logo_url-help${errors.logo_url ? ' cta-logo_url-error' : ''}`}
                   className={inputClass} />
-                <p id="cta-logo_url-help" className="mt-1 text-xs text-gray-400">{HOMEPAGE_CTA_HELP.logo_url}</p>
+                <p id="cta-logo_url-help" className="mt-1 text-xs text-gray-400 dark:text-slate-500">{HOMEPAGE_CTA_HELP.logo_url}</p>
                 {errors.logo_url && <p id="cta-logo_url-error" role="alert" className="mt-1 text-xs text-red-600">{errors.logo_url}</p>}
                 <div className="relative mt-3 flex flex-wrap items-center gap-2">
                   <input id="cta-logo-file" type="file" accept="image/jpeg,image/png,image/webp"
@@ -308,18 +308,18 @@ function HomepageCtaEditor() {
                     aria-describedby="cta-logo-upload-help"
                     className="peer sr-only" />
                   <label htmlFor="cta-logo-file"
-                    className={`inline-flex items-center gap-2 rounded-xl border border-sky-100 bg-sky-50 px-3.5 py-2.5 text-xs font-semibold text-sky-700 peer-focus:ring-2 peer-focus:ring-sky-400 ${editingDisabled ? 'opacity-50' : 'cursor-pointer hover:bg-sky-100'}`}>
+                    className={`inline-flex items-center gap-2 rounded-xl border border-sky-100 dark:border-slate-800 bg-sky-50 px-3.5 py-2.5 text-xs font-semibold text-sky-700 peer-focus:ring-2 peer-focus:ring-sky-400 ${editingDisabled ? 'opacity-50' : 'cursor-pointer hover:bg-sky-100'}`}>
                     <Upload size={15} aria-hidden="true" />
                     Unggah Logo
                   </label>
                   {form.logo_url && (
                     <button type="button" onClick={() => setField('logo_url', '')} disabled={editingDisabled}
-                      className="inline-flex items-center gap-1.5 rounded-xl border border-red-100 bg-red-50 px-3.5 py-2.5 text-xs font-semibold text-red-600 hover:bg-red-100 disabled:opacity-50">
+                      className="inline-flex items-center gap-1.5 rounded-xl border border-red-100 bg-red-50 dark:bg-red-950/40 px-3.5 py-2.5 text-xs font-semibold text-red-600 hover:bg-red-100 disabled:opacity-50">
                       <Trash2 size={14} aria-hidden="true" />
                       Hapus Logo
                     </button>
                   )}
-                  <p id="cta-logo-upload-help" className="w-full mt-2 text-xs text-gray-500">
+                  <p id="cta-logo-upload-help" className="w-full mt-2 text-xs text-gray-500 dark:text-slate-400">
                     JPG, PNG, atau WEBP. Maksimal 5 MB. File langsung diunggah, lalu URL-nya dipakai saat Simpan.
                   </p>
                   {upload.uploading && <p role="status" className="w-full mt-2 text-xs text-sky-700">Mengunggah logo...</p>}
@@ -331,14 +331,14 @@ function HomepageCtaEditor() {
                 <Save size={16} aria-hidden="true" />{busy ? 'Memproses...' : load.record ? 'Simpan Perubahan' : 'Buat Pengaturan'}
               </button>
             </fieldset>
-            <section aria-label="Pratinjau CTA Beranda" className="editor-preview min-w-0 overflow-x-hidden rounded-2xl border border-sky-100 bg-white shadow-sm">
+            <section aria-label="Pratinjau CTA Beranda" className="editor-preview min-w-0 overflow-x-hidden rounded-2xl border border-sky-100 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm">
               <div className="flex items-center gap-2 border-b border-sky-50 px-5 py-4">
                 <Eye size={16} aria-hidden="true" className="text-sky-500" />
-                <h2 className="text-sm font-bold text-gray-800">Pratinjau bagian</h2>
+                <h2 className="text-sm font-bold text-gray-800 dark:text-slate-100">Pratinjau bagian</h2>
               </div>
-              <p className="px-5 pt-3 text-xs leading-relaxed text-gray-500">Pratinjau mengikuti formulir dan diskalakan dari lebar desktop. Tombol tidak aktif di pratinjau.</p>
+              <p className="px-5 pt-3 text-xs leading-relaxed text-gray-500 dark:text-slate-400">Pratinjau mengikuti formulir dan diskalakan dari lebar desktop. Tombol tidak aktif di pratinjau.</p>
               <ScaledPreview>
-                <div className="bg-gray-50 py-8">
+                <div className="bg-gray-50 dark:bg-slate-800 py-8">
                   <HomepageCtaSection configuration={toHomepageCtaPayload(form)} preview />
                 </div>
               </ScaledPreview>

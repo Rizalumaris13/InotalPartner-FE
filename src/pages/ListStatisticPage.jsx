@@ -168,7 +168,7 @@ export default function ListStatisticPage({ onAddNew, onEdit }) {
       {/* Header Halaman */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-xl font-extrabold text-gray-900 tracking-tight">
+          <h1 className="text-xl font-extrabold text-gray-900 dark:text-white tracking-tight">
             Statistik Beranda
           </h1>
         </div>
@@ -178,7 +178,7 @@ export default function ListStatisticPage({ onAddNew, onEdit }) {
             type="button"
             onClick={() => setRefreshKey((k) => k + 1)}
             disabled={loading}
-            className="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl border border-gray-200 bg-white text-gray-700 text-sm font-semibold hover:bg-gray-50 transition shadow-sm"
+            className="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-gray-700 dark:text-slate-200 text-sm font-semibold hover:bg-gray-50 dark:hover:bg-slate-800 dark:bg-slate-800 transition shadow-sm"
             title="Muat ulang data"
           >
             <RefreshCw size={16} className={loading ? 'animate-spin' : ''} />
@@ -200,7 +200,7 @@ export default function ListStatisticPage({ onAddNew, onEdit }) {
 
       {/* Role Notice */}
       {!isAdmin && (
-        <div className="p-4 rounded-xl bg-amber-50 border border-amber-200 flex items-start gap-3 text-amber-800 text-sm">
+        <div className="p-4 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900/50 flex items-start gap-3 text-amber-800 dark:text-amber-300 text-sm">
           <ShieldAlert size={18} className="shrink-0 mt-0.5 text-amber-600" />
           <div>
             <p className="font-semibold">Mode Baca (Read-Only)</p>
@@ -213,7 +213,7 @@ export default function ListStatisticPage({ onAddNew, onEdit }) {
 
       {/* Feedback Success Message */}
       {feedbackMessage && (
-        <div className="p-3.5 bg-emerald-50 border border-emerald-200 rounded-xl text-emerald-800 text-sm flex items-start justify-between gap-3 animate-in fade-in duration-200">
+        <div className="p-3.5 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900/50 rounded-xl text-emerald-800 dark:text-emerald-300 text-sm flex items-start justify-between gap-3 animate-in fade-in duration-200">
           <div className="flex items-center gap-2">
             <CheckCircle2 size={16} className="shrink-0 text-emerald-600" />
             <span>{feedbackMessage}</span>
@@ -230,18 +230,18 @@ export default function ListStatisticPage({ onAddNew, onEdit }) {
 
       {/* Error Message */}
       {error && (
-        <div className="p-3.5 bg-red-50 border border-red-200 rounded-xl text-red-800 text-sm flex items-start justify-between gap-3">
+        <div className="p-3.5 bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900/50 rounded-xl text-red-800 text-sm flex items-start justify-between gap-3">
           <div className="flex items-start gap-3">
             <AlertCircle size={16} className="shrink-0 mt-0.5 text-red-600" />
             <div>
               <p className="font-semibold text-xs">Terjadi Kesalahan</p>
-              <p className="text-xs text-red-700 mt-0.5">{error}</p>
+              <p className="text-xs text-red-700 dark:text-red-300 mt-0.5">{error}</p>
             </div>
           </div>
           <button
             type="button"
             onClick={() => setError('')}
-            className="text-red-400 hover:text-red-700"
+            className="text-red-400 hover:text-red-700 dark:text-red-300"
           >
             <X size={16} />
           </button>
@@ -249,27 +249,27 @@ export default function ListStatisticPage({ onAddNew, onEdit }) {
       )}
 
       {/* Filter and Search Bar */}
-      <div className="bg-white p-4 rounded-2xl border border-sky-100 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div className="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-sky-100 dark:border-slate-800 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
         <div className="relative w-full sm:w-80">
-          <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400" />
+          <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 dark:text-slate-500" />
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Cari label, angka, atau deskripsi..."
-            className="w-full pl-9 pr-4 py-2 bg-gray-50/70 border border-gray-200 rounded-xl text-sm focus:outline-none focus:border-sky-400 focus:bg-white transition-all placeholder:text-gray-400"
+            className="w-full pl-9 pr-4 py-2 bg-gray-50 dark:bg-slate-800/70 border border-gray-200 dark:border-slate-700 rounded-xl text-sm focus:outline-none focus:border-sky-400 focus:bg-white dark:bg-slate-900 transition-all placeholder:text-gray-400 dark:text-slate-500"
           />
           {search && (
             <button
               onClick={() => setSearch('')}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 dark:text-slate-500 hover:text-gray-600 dark:text-slate-300"
             >
               <X size={14} />
             </button>
           )}
         </div>
 
-        <div className="flex items-center gap-1.5 p-1 bg-gray-50 border border-gray-200 rounded-xl self-stretch sm:self-auto overflow-x-auto">
+        <div className="flex items-center gap-1.5 p-1 bg-gray-50 dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-xl self-stretch sm:self-auto overflow-x-auto">
           {STATUS_FILTERS.map((f) => (
             <button
               key={f.key}
@@ -277,8 +277,8 @@ export default function ListStatisticPage({ onAddNew, onEdit }) {
               onClick={() => setStatusFilter(f.key)}
               className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-all whitespace-nowrap ${
                 statusFilter === f.key
-                  ? 'bg-white text-sky-600 shadow-sm'
-                  : 'text-gray-500 hover:text-gray-800'
+                  ? 'bg-white dark:bg-slate-900 text-sky-600 shadow-sm'
+                  : 'text-gray-500 dark:text-slate-400 hover:text-gray-800 dark:text-slate-100'
               }`}
             >
               {f.label}
@@ -288,11 +288,11 @@ export default function ListStatisticPage({ onAddNew, onEdit }) {
       </div>
 
       {/* Tabel Data Statistik */}
-      <div className="bg-white rounded-2xl border border-sky-100 shadow-sm overflow-hidden flex flex-col flex-1">
+      <div className="bg-white dark:bg-slate-900 rounded-2xl border border-sky-100 dark:border-slate-800 shadow-sm overflow-hidden flex flex-col flex-1">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-gray-100 bg-gray-50/60 text-xs font-semibold text-gray-500 uppercase tracking-wider">
+              <tr className="border-b border-gray-100 dark:border-slate-800 bg-gray-50 dark:bg-slate-800/60 text-xs font-semibold text-gray-500 dark:text-slate-400 uppercase tracking-wider">
                 <th className="px-5 py-3.5 w-16 text-center">Urutan</th>
                 <th className="px-4 py-3.5 w-16 text-center">Ikon</th>
                 <th className="px-5 py-3.5 w-44">Nilai / Angka</th>
@@ -311,10 +311,10 @@ export default function ListStatisticPage({ onAddNew, onEdit }) {
                 </tr>
               ) : filteredList.length === 0 ? (
                 <tr>
-                  <td colSpan={7} className="py-12 text-center text-gray-400">
+                  <td colSpan={7} className="py-12 text-center text-gray-400 dark:text-slate-500">
                     <div className="flex flex-col items-center justify-center gap-2">
                       <BarChart3 size={32} className="text-gray-300" />
-                      <span className="font-medium text-gray-600">
+                      <span className="font-medium text-gray-600 dark:text-slate-300">
                         {search || statusFilter !== 'all'
                           ? 'Tidak ada statistik yang sesuai filter.'
                           : 'Belum ada data statistik.'}
@@ -335,16 +335,16 @@ export default function ListStatisticPage({ onAddNew, onEdit }) {
                 filteredList.map((item) => (
                   <tr
                     key={item.id}
-                    className="hover:bg-slate-50/80 transition group"
+                    className="hover:bg-slate-50 dark:hover:bg-slate-800 dark:bg-slate-800/80 transition group"
                   >
-                    <td className="px-5 py-3.5 text-center font-bold text-gray-400">
-                      <span className="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-gray-100 text-gray-700 text-xs font-semibold">
+                    <td className="px-5 py-3.5 text-center font-bold text-gray-400 dark:text-slate-500">
+                      <span className="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-gray-100 dark:bg-slate-800 text-gray-700 dark:text-slate-200 text-xs font-semibold">
                         {item.display_order ?? 0}
                       </span>
                     </td>
 
                     <td className="px-4 py-3.5 text-center">
-                      <div className="w-9 h-9 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center mx-auto border border-sky-100">
+                      <div className="w-9 h-9 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center mx-auto border border-sky-100 dark:border-slate-800">
                         <DynamicStatisticIcon name={item.icon} size={18} />
                       </div>
                     </td>
@@ -359,15 +359,15 @@ export default function ListStatisticPage({ onAddNew, onEdit }) {
                     </td>
 
                     <td className="px-5 py-3.5">
-                      <span className="font-bold text-gray-900 block tracking-wide">
+                      <span className="font-bold text-gray-900 dark:text-white block tracking-wide">
                         {item.title}
                       </span>
-                      <span className="text-[11px] text-gray-400 font-mono">
+                      <span className="text-[11px] text-gray-400 dark:text-slate-500 font-mono">
                         {item.icon}
                       </span>
                     </td>
 
-                    <td className="px-5 py-3.5 hidden md:table-cell text-gray-500 text-xs max-w-xs truncate">
+                    <td className="px-5 py-3.5 hidden md:table-cell text-gray-500 dark:text-slate-400 text-xs max-w-xs truncate">
                       {item.description || (
                         <span className="text-gray-300 italic">Tidak ada catatan</span>
                       )}
@@ -381,7 +381,7 @@ export default function ListStatisticPage({ onAddNew, onEdit }) {
                         className={`inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold transition ${
                           item.is_active
                             ? 'bg-emerald-100 text-emerald-700 hover:bg-emerald-200'
-                            : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                            : 'bg-gray-100 dark:bg-slate-800 text-gray-600 dark:text-slate-300 hover:bg-gray-200'
                         } ${!isAdmin ? 'cursor-default' : 'cursor-pointer'}`}
                         title={isAdmin ? 'Klik untuk mengubah status' : 'Status publikasi'}
                       >
@@ -402,7 +402,7 @@ export default function ListStatisticPage({ onAddNew, onEdit }) {
                       <button
                         type="button"
                         onClick={() => setPreviewTarget(item)}
-                        className="p-1.5 rounded-lg text-gray-400 hover:text-gray-600 hover:bg-gray-100 transition"
+                        className="p-1.5 rounded-lg text-gray-400 dark:text-slate-500 hover:text-gray-600 dark:text-slate-300 hover:bg-gray-100 dark:bg-slate-800 transition"
                         title="Pratinjau detail"
                       >
                         <Eye size={16} />
@@ -413,7 +413,7 @@ export default function ListStatisticPage({ onAddNew, onEdit }) {
                           <button
                             type="button"
                             onClick={() => onEdit(item)}
-                            className="p-1.5 rounded-lg text-gray-400 hover:text-sky-600 hover:bg-sky-50 transition"
+                            className="p-1.5 rounded-lg text-gray-400 dark:text-slate-500 hover:text-sky-600 hover:bg-sky-50 transition"
                             title="Edit statistik"
                           >
                             <Edit size={16} />
@@ -422,7 +422,7 @@ export default function ListStatisticPage({ onAddNew, onEdit }) {
                           <button
                             type="button"
                             onClick={() => setDeleteTarget(item)}
-                            className="p-1.5 rounded-lg text-gray-400 hover:text-red-600 hover:bg-red-50 transition"
+                            className="p-1.5 rounded-lg text-gray-400 dark:text-slate-500 hover:text-red-600 hover:bg-red-50 dark:bg-red-950/40 transition"
                             title="Hapus statistik"
                           >
                             <Trash2 size={16} />
@@ -438,11 +438,11 @@ export default function ListStatisticPage({ onAddNew, onEdit }) {
         </div>
 
         {/* Footer info data */}
-        <div className="px-5 py-3 bg-gray-50/50 border-t border-gray-100 text-xs text-gray-500 flex flex-col sm:flex-row justify-between items-center gap-2">
+        <div className="px-5 py-3 bg-gray-50 dark:bg-slate-800/50 border-t border-gray-100 dark:border-slate-800 text-xs text-gray-500 dark:text-slate-400 flex flex-col sm:flex-row justify-between items-center gap-2">
           <span>
             Menampilkan <strong>{filteredList.length}</strong> dari total <strong>{statistics.length}</strong> statistik
           </span>
-          <span className="text-[11px] text-gray-400">
+          <span className="text-[11px] text-gray-400 dark:text-slate-500">
             Halaman publik mengambil 4 statistik aktif teratas berdasarkan <strong>Urutan Tampilan (display_order)</strong>.
           </span>
         </div>
@@ -451,16 +451,16 @@ export default function ListStatisticPage({ onAddNew, onEdit }) {
       {/* Modal Preview Detail */}
       {previewTarget && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm animate-fade-in">
-          <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-gray-100 space-y-5">
-            <div className="flex items-center justify-between border-b border-gray-100 pb-3">
-              <h3 className="font-extrabold text-gray-900 text-base flex items-center gap-2">
+          <div className="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full p-6 shadow-xl border border-gray-100 dark:border-slate-800 space-y-5">
+            <div className="flex items-center justify-between border-b border-gray-100 dark:border-slate-800 pb-3">
+              <h3 className="font-extrabold text-gray-900 dark:text-white text-base flex items-center gap-2">
                 <BarChart3 size={18} className="text-sky-500" />
                 Detail Statistik
               </h3>
               <button
                 type="button"
                 onClick={() => setPreviewTarget(null)}
-                className="text-gray-400 hover:text-gray-600"
+                className="text-gray-400 dark:text-slate-500 hover:text-gray-600 dark:text-slate-300"
               >
                 <X size={18} />
               </button>
@@ -468,7 +468,7 @@ export default function ListStatisticPage({ onAddNew, onEdit }) {
 
             {/* Kartu Pratinjau Tampilan Beranda */}
             <div className="p-6 rounded-2xl bg-slate-900 flex flex-col items-center justify-center text-center">
-              <div className="bg-white rounded-2xl shadow-xl px-6 py-4 min-w-[140px] border border-white/20">
+              <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-xl px-6 py-4 min-w-[140px] border border-white/20">
                 <span className="text-sky-500 text-3xl font-extrabold leading-none flex items-baseline justify-center">
                   {previewTarget.statistic_value}
                   {previewTarget.statistic_suffix && (
@@ -477,7 +477,7 @@ export default function ListStatisticPage({ onAddNew, onEdit }) {
                     </span>
                   )}
                 </span>
-                <span className="text-gray-600 text-xs font-semibold tracking-wide mt-2 text-center flex items-center justify-center gap-1.5">
+                <span className="text-gray-600 dark:text-slate-300 text-xs font-semibold tracking-wide mt-2 text-center flex items-center justify-center gap-1.5">
                   <DynamicStatisticIcon name={previewTarget.icon} size={14} className="text-sky-500" />
                   {previewTarget.title}
                 </span>
@@ -485,19 +485,19 @@ export default function ListStatisticPage({ onAddNew, onEdit }) {
             </div>
 
             <div className="space-y-3 text-xs">
-              <div className="flex justify-between py-1 border-b border-gray-100">
-                <span className="text-gray-400 font-semibold">Ikon Lucide</span>
-                <span className="font-mono text-gray-700">{previewTarget.icon}</span>
+              <div className="flex justify-between py-1 border-b border-gray-100 dark:border-slate-800">
+                <span className="text-gray-400 dark:text-slate-500 font-semibold">Ikon Lucide</span>
+                <span className="font-mono text-gray-700 dark:text-slate-200">{previewTarget.icon}</span>
               </div>
-              <div className="flex justify-between py-1 border-b border-gray-100">
-                <span className="text-gray-400 font-semibold">Urutan Tampilan</span>
-                <span className="font-bold text-gray-700">{previewTarget.display_order}</span>
+              <div className="flex justify-between py-1 border-b border-gray-100 dark:border-slate-800">
+                <span className="text-gray-400 dark:text-slate-500 font-semibold">Urutan Tampilan</span>
+                <span className="font-bold text-gray-700 dark:text-slate-200">{previewTarget.display_order}</span>
               </div>
-              <div className="flex justify-between py-1 border-b border-gray-100">
-                <span className="text-gray-400 font-semibold">Status</span>
+              <div className="flex justify-between py-1 border-b border-gray-100 dark:border-slate-800">
+                <span className="text-gray-400 dark:text-slate-500 font-semibold">Status</span>
                 <span
                   className={`font-bold ${
-                    previewTarget.is_active ? 'text-emerald-600' : 'text-gray-400'
+                    previewTarget.is_active ? 'text-emerald-600' : 'text-gray-400 dark:text-slate-500'
                   }`}
                 >
                   {previewTarget.is_active ? 'Aktif (Tampil di Landing Page)' : 'Nonaktif'}
@@ -505,8 +505,8 @@ export default function ListStatisticPage({ onAddNew, onEdit }) {
               </div>
               {previewTarget.description && (
                 <div className="py-1">
-                  <span className="text-gray-400 font-semibold block mb-1">Keterangan:</span>
-                  <p className="text-gray-600 bg-gray-50 p-2.5 rounded-lg leading-relaxed">
+                  <span className="text-gray-400 dark:text-slate-500 font-semibold block mb-1">Keterangan:</span>
+                  <p className="text-gray-600 dark:text-slate-300 bg-gray-50 dark:bg-slate-800 p-2.5 rounded-lg leading-relaxed">
                     {previewTarget.description}
                   </p>
                 </div>
@@ -517,7 +517,7 @@ export default function ListStatisticPage({ onAddNew, onEdit }) {
               <button
                 type="button"
                 onClick={() => setPreviewTarget(null)}
-                className="px-5 py-2 rounded-xl bg-gray-100 text-gray-700 text-xs font-bold hover:bg-gray-200 transition"
+                className="px-5 py-2 rounded-xl bg-gray-100 dark:bg-slate-800 text-gray-700 dark:text-slate-200 text-xs font-bold hover:bg-gray-200 transition"
               >
                 Tutup
               </button>
@@ -529,14 +529,14 @@ export default function ListStatisticPage({ onAddNew, onEdit }) {
       {/* Modal Konfirmasi Hapus */}
       {deleteTarget && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm animate-fade-in">
-          <div className="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl border border-gray-100 space-y-4">
+          <div className="bg-white dark:bg-slate-900 rounded-2xl max-w-sm w-full p-6 shadow-xl border border-gray-100 dark:border-slate-800 space-y-4">
             <div className="w-12 h-12 rounded-2xl bg-red-100 text-red-600 flex items-center justify-center mx-auto">
               <Trash2 size={24} />
             </div>
 
             <div className="text-center">
-              <h3 className="font-extrabold text-gray-900 text-base">Hapus Statistik?</h3>
-              <p className="text-xs text-gray-500 mt-1">
+              <h3 className="font-extrabold text-gray-900 dark:text-white text-base">Hapus Statistik?</h3>
+              <p className="text-xs text-gray-500 dark:text-slate-400 mt-1">
                 Apakah Anda yakin ingin menghapus data statistik{' '}
                 <strong>"{deleteTarget.title}"</strong> ({deleteTarget.statistic_value}{deleteTarget.statistic_suffix})?
                 Tindakan ini tidak dapat dibatalkan.
@@ -548,7 +548,7 @@ export default function ListStatisticPage({ onAddNew, onEdit }) {
                 type="button"
                 onClick={() => setDeleteTarget(null)}
                 disabled={deleting}
-                className="flex-1 py-2.5 rounded-xl border border-gray-200 text-gray-700 text-xs font-bold hover:bg-gray-50 transition"
+                className="flex-1 py-2.5 rounded-xl border border-gray-200 dark:border-slate-700 text-gray-700 dark:text-slate-200 text-xs font-bold hover:bg-gray-50 dark:hover:bg-slate-800 dark:bg-slate-800 transition"
               >
                 Batal
               </button>

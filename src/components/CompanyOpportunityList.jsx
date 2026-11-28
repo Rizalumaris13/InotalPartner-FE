@@ -7,14 +7,14 @@ import { formatCompanyValue } from '../utils/companyInputs'
 function StatusBadge({ status }) {
   if (status === 'pending') {
     return (
-      <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2.5 py-1 text-[11px] font-semibold text-amber-700 border border-amber-200">
+      <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 dark:bg-amber-950/60 px-2.5 py-1 text-[11px] font-semibold text-amber-700 dark:text-amber-400 border border-amber-200 dark:border-amber-800">
         <Clock size={12} aria-hidden="true" />
         Menunggu Pemeriksaan
       </span>
     )
   }
   return (
-    <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-semibold text-slate-600 border border-slate-200">
+    <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 dark:bg-slate-800 px-2.5 py-1 text-[11px] font-semibold text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-700">
       Draf
     </span>
   )
@@ -26,10 +26,10 @@ function OpportunityRow({ entry, menu, factFields, onEdit, onRequestDelete, onRe
   const isSupportedModule = ['companyCollaborations', 'companyProjects'].includes(menu.key)
 
   return (
-    <tr className="align-top hover:bg-sky-50/30">
-      <th scope="row" className="px-5 py-4 text-left font-semibold text-gray-900">
+    <tr className="align-top hover:bg-sky-50/30 dark:hover:bg-slate-800/40">
+      <th scope="row" className="px-5 py-4 text-left font-semibold text-gray-900 dark:text-slate-100">
         <div className="flex items-start gap-3">
-          <span className="mt-0.5 grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-sky-50 text-sky-600">
+          <span className="mt-0.5 grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-sky-50 dark:bg-sky-950/60 text-sky-600 dark:text-sky-400">
             <CompanyIcon kind={menu.icon} size={18} />
           </span>
           <div className="min-w-0">
@@ -37,11 +37,11 @@ function OpportunityRow({ entry, menu, factFields, onEdit, onRequestDelete, onRe
               <p className="break-words">{draft.title || menu.previewTitle}</p>
               {isSupportedModule && <StatusBadge status={status} />}
             </div>
-            <p className="mt-1 break-words text-xs font-normal text-gray-500">
+            <p className="mt-1 break-words text-xs font-normal text-gray-500 dark:text-slate-400">
               {[draft.company, draft.location].filter(Boolean).join(' · ') || 'Perusahaan belum diisi'}
             </p>
             {isPending && (
-              <p className="mt-1 text-[11px] text-amber-700 flex items-center gap-1 font-normal">
+              <p className="mt-1 text-[11px] text-amber-700 dark:text-amber-400 flex items-center gap-1 font-normal">
                 <Clock size={12} className="shrink-0" />
                 Sedang menunggu pemeriksaan Admin. Pengajuan terkunci dari pengubahan.
               </p>
@@ -50,11 +50,11 @@ function OpportunityRow({ entry, menu, factFields, onEdit, onRequestDelete, onRe
         </div>
       </th>
       <td className="px-5 py-4">
-        <dl className="grid gap-1 text-xs text-gray-600">
+        <dl className="grid gap-1 text-xs text-gray-600 dark:text-slate-400">
           {factFields.map((field) => (
             <div key={field.key} className="flex min-w-0 flex-wrap gap-x-1.5">
-              <dt className="text-gray-500">{field.label}:</dt>
-              <dd className="min-w-0 break-words font-semibold text-gray-700">
+              <dt className="text-gray-500 dark:text-slate-400">{field.label}:</dt>
+              <dd className="min-w-0 break-words font-semibold text-gray-700 dark:text-slate-200">
                 {formatCompanyValue(field, draft[field.key] || '')}
               </dd>
             </div>
@@ -69,7 +69,7 @@ function OpportunityRow({ entry, menu, factFields, onEdit, onRequestDelete, onRe
               aria-label={`Kirim pengajuan ${draft.title || menu.label}`}
               onClick={() => onRequestSubmit(entry)}
               title="Kirim pengajuan ke Admin"
-              className="rounded-lg p-2.5 text-amber-600 transition hover:bg-amber-50"
+              className="rounded-lg p-2.5 text-amber-600 dark:text-amber-400 transition hover:bg-amber-50 dark:hover:bg-amber-950/40"
             >
               <Send size={16} aria-hidden="true" />
             </button>
@@ -79,7 +79,7 @@ function OpportunityRow({ entry, menu, factFields, onEdit, onRequestDelete, onRe
             aria-label={isPending ? `Lihat ${draft.title || menu.label}` : `Edit ${draft.title || menu.label}`}
             onClick={() => onEdit(entry.id)}
             title={isPending ? 'Lihat Detail (Read-Only)' : 'Edit Pengajuan'}
-            className="rounded-lg p-2.5 text-sky-600 transition hover:bg-sky-50"
+            className="rounded-lg p-2.5 text-sky-600 dark:text-sky-400 transition hover:bg-sky-50 dark:hover:bg-slate-800"
           >
             {isPending ? <Eye size={16} aria-hidden="true" /> : <Pencil size={16} aria-hidden="true" />}
           </button>
@@ -89,7 +89,7 @@ function OpportunityRow({ entry, menu, factFields, onEdit, onRequestDelete, onRe
               aria-label={`Hapus ${draft.title || menu.label}`}
               onClick={() => onRequestDelete(entry)}
               title="Hapus Draf"
-              className="rounded-lg p-2.5 text-red-500 transition hover:bg-red-50"
+              className="rounded-lg p-2.5 text-red-500 dark:text-red-400 transition hover:bg-red-50 dark:hover:bg-red-950/40"
             >
               <Trash2 size={16} aria-hidden="true" />
             </button>
@@ -129,20 +129,20 @@ export default function CompanyOpportunityList({
     <div className="mx-auto max-w-7xl space-y-5">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <p className="mb-1 text-[10px] font-bold uppercase tracking-widest text-sky-600">
+          <p className="mb-1 text-[10px] font-bold uppercase tracking-widest text-sky-600 dark:text-sky-400">
             Peluang perusahaan
           </p>
-          <h1 className="text-xl font-extrabold tracking-tight text-gray-900">
+          <h1 className="text-xl font-extrabold tracking-tight text-gray-900 dark:text-white">
             {menu.label}
           </h1>
-          <p className="mt-1 max-w-xl text-sm leading-relaxed text-gray-500">
+          <p className="mt-1 max-w-xl text-sm leading-relaxed text-gray-500 dark:text-slate-400">
             {menu.description}
           </p>
         </div>
         <button
           type="button"
           onClick={onAdd}
-          className="inline-flex items-center gap-2 rounded-xl bg-sky-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-sky-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600"
+          className="inline-flex items-center gap-2 rounded-xl bg-sky-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-sky-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600 cursor-pointer"
         >
           <Plus size={16} aria-hidden="true" />
           Tambah
@@ -150,7 +150,7 @@ export default function CompanyOpportunityList({
       </div>
 
       {!['companyCollaborations', 'companyProjects'].includes(menu.key) && (
-        <div className="flex items-start gap-3 rounded-xl border border-sky-100 bg-sky-50/60 px-4 py-3 text-xs leading-relaxed text-sky-800">
+        <div className="flex items-start gap-3 rounded-xl border border-sky-100 dark:border-sky-900/50 bg-sky-50/60 dark:bg-sky-950/40 px-4 py-3 text-xs leading-relaxed text-sky-800 dark:text-sky-300">
           <Eye size={16} className="mt-0.5 shrink-0" aria-hidden="true" />
           <p>
             Tahap tampilan: daftar dan form belum terhubung ke backend. Draf hanya
@@ -162,19 +162,19 @@ export default function CompanyOpportunityList({
       {notice && (
         <p
           role="status"
-          className="rounded-xl border border-sky-100 bg-sky-50 px-4 py-3 text-sm text-sky-800"
+          className="rounded-xl border border-sky-100 dark:border-sky-900/50 bg-sky-50 dark:bg-sky-950/40 px-4 py-3 text-sm text-sky-800 dark:text-sky-300"
         >
           {notice}
         </p>
       )}
 
-      <section className="overflow-hidden rounded-2xl border border-sky-100 bg-white shadow-sm">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-sky-100 p-4">
+      <section className="overflow-hidden rounded-2xl border border-sky-100 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-sky-100 dark:border-slate-800 p-4">
           <div className="relative w-full sm:max-w-xs">
             <Search
               size={16}
               aria-hidden="true"
-              className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
+              className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 dark:text-slate-500"
             />
             <input
               type="search"
@@ -182,10 +182,10 @@ export default function CompanyOpportunityList({
               value={search}
               onChange={(event) => setSearch(event.target.value)}
               placeholder="Cari judul, perusahaan, atau lokasi..."
-              className="w-full rounded-xl border border-gray-200 bg-gray-50 py-2.5 pl-9 pr-3 text-sm outline-none focus:border-sky-400 focus:ring-2 focus:ring-sky-100"
+              className="w-full rounded-xl border border-gray-200 dark:border-slate-700 bg-gray-50 dark:bg-slate-800 py-2.5 pl-9 pr-3 text-sm text-gray-900 dark:text-slate-100 placeholder:text-gray-400 dark:placeholder:text-slate-500 outline-none focus:border-sky-400 focus:ring-2 focus:ring-sky-100 dark:focus:ring-sky-950/40"
             />
           </div>
-          <p className="text-xs text-gray-500">
+          <p className="text-xs text-gray-500 dark:text-slate-400">
             {filtered.length} dari {entries.length} draf
           </p>
         </div>
@@ -193,10 +193,10 @@ export default function CompanyOpportunityList({
         {loading ? (
           <div className="p-12 text-center">
             <div className="mx-auto mb-3 h-8 w-8 animate-spin rounded-full border-2 border-sky-500 border-t-transparent" />
-            <p className="text-sm text-gray-500">Memuat daftar draf...</p>
+            <p className="text-sm text-gray-500 dark:text-slate-400">Memuat daftar draf...</p>
           </div>
         ) : error ? (
-          <div className="p-12 text-center text-red-600">
+          <div className="p-12 text-center text-red-600 dark:text-red-400">
             <p className="text-sm font-semibold">{error}</p>
           </div>
         ) : entries.length === 0 ? (
@@ -206,7 +206,7 @@ export default function CompanyOpportunityList({
               aria-hidden="true"
               className="mx-auto mb-3 text-sky-400"
             />
-            <p className="text-sm text-gray-500">
+            <p className="text-sm text-gray-500 dark:text-slate-400">
               Belum ada {menu.label.toLowerCase()}. Klik Tambah untuk membuat
               draf pertama.
             </p>
@@ -218,21 +218,21 @@ export default function CompanyOpportunityList({
               aria-hidden="true"
               className="mx-auto mb-3 text-sky-400"
             />
-            <p className="text-sm text-gray-500">
+            <p className="text-sm text-gray-500 dark:text-slate-400">
               Tidak ada draf yang cocok dengan pencarian.
             </p>
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table aria-label={`Daftar ${menu.label}`} className="w-full text-left text-sm">
-              <thead className="border-b border-sky-100 bg-sky-50/50 text-xs text-gray-500">
+              <thead className="border-b border-sky-100 dark:border-slate-800 bg-sky-50/50 dark:bg-slate-800/80 text-xs text-gray-500 dark:text-slate-400">
                 <tr>
                   <th scope="col" className="px-5 py-4">Peluang</th>
                   <th scope="col" className="px-5 py-4">Rincian</th>
                   <th scope="col" className="px-5 py-4 text-right">Aksi</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-gray-100">
+              <tbody className="divide-y divide-gray-100 dark:divide-slate-800">
                 {filtered.map((entry) => (
                   <OpportunityRow
                     key={entry.id}
@@ -258,18 +258,18 @@ export default function CompanyOpportunityList({
           maxWidth="max-w-md"
         >
           <div className="p-6">
-            <span className="mb-4 grid h-11 w-11 place-items-center rounded-full bg-red-50 text-red-600">
+            <span className="mb-4 grid h-11 w-11 place-items-center rounded-full bg-red-50 dark:bg-red-950/60 text-red-600 dark:text-red-400">
               <Trash2 size={22} aria-hidden="true" />
             </span>
             <h2
               id="company-delete-title"
-              className="text-lg font-extrabold text-gray-900"
+              className="text-lg font-extrabold text-gray-900 dark:text-white"
             >
               Hapus Draf?
             </h2>
             <p
               id="company-delete-description"
-              className="mt-2 break-words text-sm leading-relaxed text-gray-600"
+              className="mt-2 break-words text-sm leading-relaxed text-gray-600 dark:text-slate-400"
             >
               Draf “{deleteTarget.draft.title || menu.label}” akan dihapus dari
               daftar. Tindakan ini tidak bisa dibatalkan.
@@ -278,7 +278,7 @@ export default function CompanyOpportunityList({
               <button
                 type="button"
                 onClick={() => setDeleteTarget(null)}
-                className="rounded-xl border border-gray-200 px-4 py-2.5 text-sm font-semibold text-gray-600 hover:bg-gray-50"
+                className="rounded-xl border border-gray-200 dark:border-slate-700 px-4 py-2.5 text-sm font-semibold text-gray-600 dark:text-slate-300 hover:bg-gray-50 dark:hover:bg-slate-800"
               >
                 Batal
               </button>
@@ -305,18 +305,18 @@ export default function CompanyOpportunityList({
           maxWidth="max-w-md"
         >
           <div className="p-6">
-            <span className="mb-4 grid h-11 w-11 place-items-center rounded-full bg-amber-50 text-amber-600">
+            <span className="mb-4 grid h-11 w-11 place-items-center rounded-full bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400">
               <Send size={22} aria-hidden="true" />
             </span>
             <h2
               id="company-submit-title"
-              className="text-lg font-extrabold text-gray-900"
+              className="text-lg font-extrabold text-gray-900 dark:text-white"
             >
               Kirim Pengajuan ke Admin?
             </h2>
             <p
               id="company-submit-description"
-              className="mt-2 break-words text-sm leading-relaxed text-gray-600"
+              className="mt-2 break-words text-sm leading-relaxed text-gray-600 dark:text-slate-400"
             >
               Pengajuan “{submitTarget.draft.title || menu.label}” akan dikirim kepada Admin untuk diperiksa. Setelah dikirim, pengajuan <strong>tidak dapat diedit atau dihapus</strong> sementara menunggu proses pemeriksaan.
             </p>
@@ -324,7 +324,7 @@ export default function CompanyOpportunityList({
               <button
                 type="button"
                 onClick={() => setSubmitTarget(null)}
-                className="rounded-xl border border-gray-200 px-4 py-2.5 text-sm font-semibold text-gray-600 hover:bg-gray-50"
+                className="rounded-xl border border-gray-200 dark:border-slate-700 px-4 py-2.5 text-sm font-semibold text-gray-600 dark:text-slate-300 hover:bg-gray-50 dark:hover:bg-slate-800"
               >
                 Batal
               </button>

@@ -92,19 +92,19 @@ export default function Sidebar({ user, activeNav, setActiveNav, sidebarOpen, se
 
       <aside
         className={`
-          fixed lg:static inset-y-0 left-0 z-30 w-60 bg-white border-r border-sky-100
-          flex flex-col transition-transform duration-300
+          fixed lg:static inset-y-0 left-0 z-30 w-60 bg-white dark:bg-slate-900 border-r border-sky-100 dark:border-slate-800
+          flex flex-col transition-all duration-300
           ${sidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}
         `}
       >
         <div
-          className="flex items-center gap-2.5 px-5 py-5 border-b border-sky-100 cursor-pointer shrink-0"
+          className="flex items-center gap-2.5 px-5 py-5 border-b border-sky-100 dark:border-slate-800 cursor-pointer shrink-0"
           onClick={() => onNavigate?.('landing')}
         >
           <div className="w-8 h-8 rounded-lg bg-sky-500 flex items-center justify-center">
             <span className="text-white font-extrabold text-xs">IN</span>
           </div>
-          <span className="font-extrabold text-base text-gray-900 tracking-tight">
+          <span className="font-extrabold text-base text-gray-900 dark:text-white tracking-tight">
             INOTAL <span className="text-sky-400">PARTNER</span>
           </span>
         </div>
@@ -146,18 +146,18 @@ export default function Sidebar({ user, activeNav, setActiveNav, sidebarOpen, se
                   }}
                   className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all text-left
                     ${isActive
-                      ? 'bg-sky-50 text-sky-600'
-                      : 'text-gray-500 hover:bg-gray-50 hover:text-gray-800'}`}
+                      ? 'bg-sky-50 dark:bg-sky-950/50 text-sky-600 dark:text-sky-400 font-semibold'
+                      : 'text-gray-500 dark:text-slate-400 hover:bg-gray-50 dark:hover:bg-slate-800/60 hover:text-gray-800 dark:hover:text-slate-200'}`}
                 >
                   <div className="flex items-center gap-3">
-                    <item.icon size={17} className={isActive ? 'text-sky-500' : 'text-gray-400'} />
+                    <item.icon size={17} className={isActive ? 'text-sky-500 dark:text-sky-400' : 'text-gray-400 dark:text-slate-500'} />
                     {item.label}
                   </div>
 
                   {hasChildren && (
                     <ChevronDown
                       size={16}
-                      className={`transition-transform duration-200 ${isOpen ? 'rotate-180 text-sky-500' : 'text-gray-400'}`}
+                      className={`transition-transform duration-200 ${isOpen ? 'rotate-180 text-sky-500 dark:text-sky-400' : 'text-gray-400 dark:text-slate-500'}`}
                     />
                   )}
                 </button>
@@ -176,8 +176,8 @@ export default function Sidebar({ user, activeNav, setActiveNav, sidebarOpen, se
                           }}
                           className={`w-full py-2 pr-3 pl-11 rounded-xl text-sm font-medium transition-all text-left
                             ${isSubActive
-                              ? 'text-sky-600 bg-sky-50/50'
-                              : 'text-gray-500 hover:text-gray-800 hover:bg-gray-50'}`}
+                              ? 'text-sky-600 dark:text-sky-400 bg-sky-50/50 dark:bg-sky-950/40 font-semibold'
+                              : 'text-gray-500 dark:text-slate-400 hover:text-gray-800 dark:hover:text-slate-200 hover:bg-gray-50 dark:hover:bg-slate-800/60'}`}
                         >
                           {subItem.label}
                         </button>
@@ -188,7 +188,7 @@ export default function Sidebar({ user, activeNav, setActiveNav, sidebarOpen, se
 
                 {/* Sub-groups bertingkat (misal: Home Page & About) */}
                 {hasSubGroups && isOpen && (
-                  <div className="flex flex-col space-y-1 mt-0.5 pl-6 border-l-2 border-sky-100 ml-5">
+                  <div className="flex flex-col space-y-1 mt-0.5 pl-6 border-l-2 border-sky-100 dark:border-slate-800 ml-5">
                     {item.subGroups.map(group => {
                       const isGroupOpen = openDropdowns[group.key]
                       const isGroupActive =
@@ -207,18 +207,18 @@ export default function Sidebar({ user, activeNav, setActiveNav, sidebarOpen, se
                             onClick={() => toggleDropdown(group.key)}
                             className={`w-full flex items-center justify-between py-1.5 px-3 rounded-lg text-xs font-semibold tracking-wide transition-all text-left
                               ${isGroupActive
-                                ? 'text-sky-600 bg-sky-50/70'
-                                : 'text-gray-600 hover:text-gray-900 hover:bg-gray-50'}`}
+                                ? 'text-sky-600 dark:text-sky-400 bg-sky-50/70 dark:bg-sky-950/40'
+                                : 'text-gray-600 dark:text-slate-400 hover:text-gray-900 dark:hover:text-slate-200 hover:bg-gray-50 dark:hover:bg-slate-800/60'}`}
                           >
                             <span>{group.label}</span>
                             <ChevronDown
                               size={14}
-                              className={`transition-transform duration-200 ${isGroupOpen ? 'rotate-180 text-sky-500' : 'text-gray-400'}`}
+                              className={`transition-transform duration-200 ${isGroupOpen ? 'rotate-180 text-sky-500 dark:text-sky-400' : 'text-gray-400 dark:text-slate-500'}`}
                             />
                           </button>
 
                           {isGroupOpen && (
-                            <div className="flex flex-col space-y-0.5 pl-3 border-l border-gray-100 ml-2 py-0.5">
+                            <div className="flex flex-col space-y-0.5 pl-3 border-l border-gray-100 dark:border-slate-800 ml-2 py-0.5">
                               {group.items.map(subItem => {
                                 // Jika item ini adalah sub-grup bertingkat lagi (Poin Video)
                                 if (subItem.isSubGroup) {
@@ -231,19 +231,19 @@ export default function Sidebar({ user, activeNav, setActiveNav, sidebarOpen, se
                                         onClick={() => toggleDropdown(subItem.key)}
                                         className={`w-full flex items-center justify-between py-1.5 px-2.5 rounded-lg text-xs font-semibold tracking-wide transition-all text-left
                                           ${isNestedActive
-                                            ? 'text-sky-600 bg-sky-50/60'
-                                            : 'text-gray-600 hover:text-gray-900 hover:bg-gray-50'}`}
+                                            ? 'text-sky-600 dark:text-sky-400 bg-sky-50/60 dark:bg-sky-950/40'
+                                            : 'text-gray-600 dark:text-slate-400 hover:text-gray-900 dark:hover:text-slate-200 hover:bg-gray-50 dark:hover:bg-slate-800/60'}`}
                                       >
                                         <span>{subItem.label}</span>
                                         <ChevronDown
                                           size={13}
-                                          className={`transition-transform duration-200 ${isNestedOpen ? 'rotate-180 text-sky-500' : 'text-gray-400'}`}
+                                          className={`transition-transform duration-200 ${isNestedOpen ? 'rotate-180 text-sky-500 dark:text-sky-400' : 'text-gray-400 dark:text-slate-500'}`}
                                         />
                                       </button>
 
                                       {/* Sub-menu di bawah Poin Video (Level 4) */}
                                       {isNestedOpen && (
-                                        <div className="flex flex-col space-y-0.5 pl-3 border-l border-sky-100 ml-2 py-0.5">
+                                        <div className="flex flex-col space-y-0.5 pl-3 border-l border-sky-100 dark:border-slate-800 ml-2 py-0.5">
                                           {subItem.items.map(nestedItem => {
                                             const isNestedItemActive = activeNav === nestedItem.key
                                             return (
@@ -255,8 +255,8 @@ export default function Sidebar({ user, activeNav, setActiveNav, sidebarOpen, se
                                                 }}
                                                 className={`w-full py-1.5 px-2 rounded-lg text-xs font-medium transition-all text-left
                                                   ${isNestedItemActive
-                                                    ? 'text-sky-600 font-bold bg-sky-50/50'
-                                                    : 'text-gray-500 hover:text-gray-800 hover:bg-gray-50'}`}
+                                                    ? 'text-sky-600 dark:text-sky-400 font-bold bg-sky-50/50 dark:bg-sky-950/40'
+                                                    : 'text-gray-500 dark:text-slate-400 hover:text-gray-800 dark:hover:text-slate-200 hover:bg-gray-50 dark:hover:bg-slate-800/60'}`}
                                               >
                                                 {nestedItem.label}
                                               </button>
@@ -278,8 +278,8 @@ export default function Sidebar({ user, activeNav, setActiveNav, sidebarOpen, se
                                     }}
                                     className={`w-full py-1.5 px-2.5 rounded-lg text-xs font-medium transition-all text-left
                                       ${isSubActive
-                                        ? 'text-sky-600 font-bold bg-sky-50/50'
-                                        : 'text-gray-500 hover:text-gray-800 hover:bg-gray-50'}`}
+                                        ? 'text-sky-600 dark:text-sky-400 font-bold bg-sky-50/50 dark:bg-sky-950/40'
+                                        : 'text-gray-500 dark:text-slate-400 hover:text-gray-800 dark:hover:text-slate-200 hover:bg-gray-50 dark:hover:bg-slate-800/60'}`}
                                   >
                                     {subItem.label}
                                   </button>
@@ -297,16 +297,16 @@ export default function Sidebar({ user, activeNav, setActiveNav, sidebarOpen, se
           })}
         </nav>
 
-        <div className="px-3 py-4 border-t border-sky-100 shrink-0 space-y-2 relative" ref={menuRef}>
+        <div className="px-3 py-4 border-t border-sky-100 dark:border-slate-800 shrink-0 space-y-2 relative" ref={menuRef}>
           {showUserMenu && (
-            <div className="absolute bottom-[110px] left-3 w-52 bg-white border border-gray-100 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.1)] rounded-xl py-1.5 z-50 animate-in fade-in zoom-in-95 duration-200">
+            <div className="absolute bottom-[110px] left-3 w-52 bg-white dark:bg-slate-900 border border-gray-100 dark:border-slate-800 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.1)] dark:shadow-2xl rounded-xl py-1.5 z-50 animate-in fade-in zoom-in-95 duration-200">
               <button
                 onClick={() => {
                   setActiveNav('changePassword')
                   setShowUserMenu(false)
                   setSidebarOpen(false)
                 }}
-                className="w-full flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-gray-700 hover:bg-sky-50 hover:text-sky-600 transition-colors"
+                className="w-full flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-gray-700 dark:text-slate-300 hover:bg-sky-50 dark:hover:bg-slate-800 hover:text-sky-600 dark:hover:text-sky-400 transition-colors"
               >
                 <Key size={16} />
                 Change Password
@@ -316,16 +316,16 @@ export default function Sidebar({ user, activeNav, setActiveNav, sidebarOpen, se
 
           <div
             onClick={() => setShowUserMenu(!showUserMenu)}
-            className="flex items-center gap-3 px-3 py-2.5 rounded-xl bg-sky-50 cursor-pointer hover:bg-sky-100 transition-colors"
+            className="flex items-center gap-3 px-3 py-2.5 rounded-xl bg-sky-50 dark:bg-slate-800/80 cursor-pointer hover:bg-sky-100 dark:hover:bg-slate-800 transition-colors"
           >
             <div className="w-8 h-8 rounded-full bg-sky-500 flex items-center justify-center shrink-0">
               <span className="text-white text-xs font-bold">{initials}</span>
             </div>
             <div className="min-w-0">
-              <p className="text-xs font-semibold text-gray-800 truncate" title={user?.full_name}>
+              <p className="text-xs font-semibold text-gray-800 dark:text-slate-200 truncate" title={user?.full_name}>
                 {user?.full_name || 'Guest User'}
               </p>
-              <p className="text-[10px] text-gray-400 truncate" title={user?.email}>
+              <p className="text-[10px] text-gray-400 dark:text-slate-500 truncate" title={user?.email}>
                 {user?.email || 'No email available'}
               </p>
             </div>
@@ -333,7 +333,7 @@ export default function Sidebar({ user, activeNav, setActiveNav, sidebarOpen, se
 
           <button
             onClick={handleLogout}
-            className="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-red-500 hover:bg-red-50 hover:text-red-600 transition-all"
+            className="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-red-500 hover:bg-red-50 dark:hover:bg-red-950/30 hover:text-red-600 dark:hover:text-red-400 transition-all"
           >
             <LogOut size={17} />
             Log Out

@@ -37,7 +37,7 @@ export default function PartnerDialog({
       onClick={(event) => {
         if (event.target === event.currentTarget && !busy) onClose()
       }}
-      className={`fixed inset-0 m-auto w-[calc(100%_-_2rem)] ${maxWidth} max-h-[90vh] overflow-y-auto rounded-2xl border-0 bg-white p-0 shadow-2xl backdrop:bg-slate-950/40`}
+      className={`fixed inset-0 m-auto w-[calc(100%_-_2rem)] ${maxWidth} max-h-[90vh] overflow-y-auto rounded-2xl border border-transparent dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 p-0 shadow-2xl backdrop:bg-slate-950/40 dark:backdrop:bg-black/60`}
     >
       {children}
     </dialog>

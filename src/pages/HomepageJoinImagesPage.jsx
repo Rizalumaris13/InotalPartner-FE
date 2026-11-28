@@ -189,8 +189,8 @@ export default function HomepageJoinImagesPage({ role }) {
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <p className="mb-1 text-xs font-semibold uppercase tracking-wider text-sky-600">Beranda · Mengapa Bergabung</p>
-          <h1 className="text-xl font-extrabold tracking-tight text-gray-900">Gambar Kolase</h1>
-          <p className="mt-1 max-w-2xl text-sm leading-relaxed text-gray-500">
+          <h1 className="text-xl font-extrabold tracking-tight text-gray-900 dark:text-white">Gambar Kolase</h1>
+          <p className="mt-1 max-w-2xl text-sm leading-relaxed text-gray-500 dark:text-slate-400">
             Ganti tiga foto di tengah bagian “Saatnya Bersama Beraksi”. Judul, enam kartu, dan banner halaman tidak berubah.
             Muat Ulang mengambil data server dan membuang draf foto/URL yang belum disimpan.
           </p>
@@ -200,39 +200,39 @@ export default function HomepageJoinImagesPage({ role }) {
           <RefreshCw size={16} aria-hidden="true" />{pending ? 'Verifikasi Ulang' : 'Muat Ulang'}
         </button>
       </div>
-      {notice && <p role="status" className="rounded-xl border border-sky-100 bg-sky-50 px-4 py-3 text-sm text-sky-800">{notice}</p>}
-      {error && <p role="alert" className="rounded-xl border border-red-100 bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>}
+      {notice && <p role="status" className="rounded-xl border border-sky-100 dark:border-slate-800 bg-sky-50 px-4 py-3 text-sm text-sky-800">{notice}</p>}
+      {error && <p role="alert" className="rounded-xl border border-red-100 bg-red-50 dark:bg-red-950/40 px-4 py-3 text-sm text-red-700 dark:text-red-300">{error}</p>}
       {load.status === 'loading' ? (
-        <p role="status" className="rounded-2xl border border-sky-100 bg-white p-8 text-sm text-gray-500">Memuat gambar kolase...</p>
+        <p role="status" className="rounded-2xl border border-sky-100 dark:border-slate-800 bg-white dark:bg-slate-900 p-8 text-sm text-gray-500 dark:text-slate-400">Memuat gambar kolase...</p>
       ) : (
         <>
-          {load.status === 'error' && <p role="alert" className="rounded-xl border border-red-100 bg-red-50 px-4 py-3 text-sm leading-relaxed text-red-700">{load.message}</p>}
+          {load.status === 'error' && <p role="alert" className="rounded-xl border border-red-100 bg-red-50 dark:bg-red-950/40 px-4 py-3 text-sm leading-relaxed text-red-700 dark:text-red-300">{load.message}</p>}
           {load.status === 'ready' && !load.record && <p className="rounded-xl bg-sky-50 px-4 py-3 text-sm text-sky-800">Kolase belum diatur. Foto bawaan ditampilkan sampai perubahan disimpan.</p>}
           <form aria-label="Gambar kolase Mengapa Bergabung" onSubmit={save} noValidate className="grid items-start gap-5 xl:grid-cols-[minmax(0,1fr)_minmax(0,0.85fr)]">
             <fieldset disabled={locked} className="min-w-0 space-y-4">
               {JOIN_IMAGE_SLOTS.map((slot) => (
-                <div key={slot.key} className="rounded-2xl border border-sky-100 bg-white p-5 shadow-sm">
-                  <h2 className="mb-3 text-sm font-bold text-gray-800">{slot.label}</h2>
+                <div key={slot.key} className="rounded-2xl border border-sky-100 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-sm">
+                  <h2 className="mb-3 text-sm font-bold text-gray-800 dark:text-slate-100">{slot.label}</h2>
                   <div className="relative mb-4">
                     <input id={`join-file-${slot.key}`} type="file" accept={JOIN_IMAGE_MIME_TYPES.join(',')}
                       aria-label={`Pilih ${slot.label.toLowerCase()}`} onChange={(event) => selectFile(slot.key, event)}
                       aria-invalid={Boolean(errors[slot.key])} aria-describedby={`join-file-help-${slot.key}${errors[slot.key] ? ` join-error-${slot.key}` : ''}`}
                       className="peer sr-only" />
-                    <label htmlFor={`join-file-${slot.key}`} className={`inline-flex items-center gap-2 rounded-xl border border-sky-100 bg-sky-50 px-3.5 py-2.5 text-xs font-semibold text-sky-700 peer-focus-visible:ring-2 peer-focus-visible:ring-sky-400 ${locked ? 'opacity-50' : 'cursor-pointer hover:bg-sky-100'}`}>
+                    <label htmlFor={`join-file-${slot.key}`} className={`inline-flex items-center gap-2 rounded-xl border border-sky-100 dark:border-slate-800 bg-sky-50 px-3.5 py-2.5 text-xs font-semibold text-sky-700 peer-focus-visible:ring-2 peer-focus-visible:ring-sky-400 ${locked ? 'opacity-50' : 'cursor-pointer hover:bg-sky-100'}`}>
                       <Upload size={14} aria-hidden="true" />Pilih Foto
                     </label>
                     {files[slot.key] && <button type="button" onClick={() => clearFile(slot.key)} aria-label={`Batal pilih ${slot.label.toLowerCase()}`}
-                      className="ml-2 inline-flex items-center gap-1 rounded-lg px-2 py-2 text-xs font-semibold text-gray-500 hover:bg-gray-100">
+                      className="ml-2 inline-flex items-center gap-1 rounded-lg px-2 py-2 text-xs font-semibold text-gray-500 dark:text-slate-400 hover:bg-gray-100 dark:bg-slate-800">
                       <X size={14} aria-hidden="true" />Batal pilihan
                     </button>}
-                    <p id={`join-file-help-${slot.key}`} className="mt-2 text-xs leading-relaxed text-gray-500">JPG, PNG, atau WEBP; maksimal 5 MB. Foto dipratinjau sekarang dan diunggah saat Simpan.</p>
+                    <p id={`join-file-help-${slot.key}`} className="mt-2 text-xs leading-relaxed text-gray-500 dark:text-slate-400">JPG, PNG, atau WEBP; maksimal 5 MB. Foto dipratinjau sekarang dan diunggah saat Simpan.</p>
                     {files[slot.key] && <p className="mt-1 break-all text-xs font-medium text-sky-700">{files[slot.key].name} — belum diunggah</p>}
                   </div>
-                  <label htmlFor={`join-${slot.key}`} className="text-xs font-semibold text-gray-600">URL {slot.label.toLowerCase()}</label>
+                  <label htmlFor={`join-${slot.key}`} className="text-xs font-semibold text-gray-600 dark:text-slate-300">URL {slot.label.toLowerCase()}</label>
                   <input id={`join-${slot.key}`} value={form[slot.key]} onChange={(event) => updateUrl(slot.key, event.target.value)}
                     maxLength={MAX_JOIN_IMAGE_URL_LENGTH} placeholder="https://... atau /uploads/..."
                     aria-invalid={Boolean(errors[slot.key])} aria-describedby={errors[slot.key] ? `join-error-${slot.key}` : undefined}
-                    className="mt-2 w-full rounded-xl border border-gray-200 bg-white px-3.5 py-2.5 text-sm text-gray-800 outline-none focus:border-sky-400 focus:ring-2 focus:ring-sky-100" />
+                    className="mt-2 w-full rounded-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3.5 py-2.5 text-sm text-gray-800 dark:text-slate-100 outline-none focus:border-sky-400 focus:ring-2 focus:ring-sky-100" />
                   {errors[slot.key] && <p id={`join-error-${slot.key}`} role="alert" className="mt-2 text-xs text-red-600">{errors[slot.key]}</p>}
                 </div>
               ))}
@@ -241,9 +241,9 @@ export default function HomepageJoinImagesPage({ role }) {
                 <Save size={16} aria-hidden="true" />{busy ? 'Menyimpan...' : 'Simpan Gambar'}
               </button>
             </fieldset>
-            <section role="region" aria-label="Pratinjau kolase Mengapa Bergabung" className="editor-preview min-w-0 rounded-2xl border border-sky-100 bg-white p-5 shadow-sm">
-              <h2 className="mb-2 flex items-center gap-2 text-sm font-bold text-gray-800"><Images size={16} aria-hidden="true" className="text-sky-500" />Pratinjau kolase</h2>
-              <p className="text-xs leading-relaxed text-gray-500">Kiri atas dan kanan bawah berada di belakang foto utama. Posisi foto mengikuti tampilan Beranda.</p>
+            <section role="region" aria-label="Pratinjau kolase Mengapa Bergabung" className="editor-preview min-w-0 rounded-2xl border border-sky-100 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-sm">
+              <h2 className="mb-2 flex items-center gap-2 text-sm font-bold text-gray-800 dark:text-slate-100"><Images size={16} aria-hidden="true" className="text-sky-500" />Pratinjau kolase</h2>
+              <p className="text-xs leading-relaxed text-gray-500 dark:text-slate-400">Kiri atas dan kanan bawah berada di belakang foto utama. Posisi foto mengikuti tampilan Beranda.</p>
               <div className="flex min-h-[400px] items-center justify-center px-1 py-6"><JoinImageCollage images={preview} /></div>
             </section>
           </form>

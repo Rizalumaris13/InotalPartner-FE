@@ -179,14 +179,14 @@ export default function ListVideoPage({ onAddNew, onEdit }) {
   }
 
   const iconBtn =
-    'p-1.5 text-gray-400 rounded-lg transition-colors cursor-pointer inline-flex items-center justify-center'
+    'p-1.5 text-gray-400 dark:text-slate-500 rounded-lg transition-colors cursor-pointer inline-flex items-center justify-center'
 
   return (
     <div className="space-y-6">
       {/* ── Header Halaman ────────────────────────────────────────────── */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-xl font-bold text-gray-900 tracking-tight flex items-center gap-2">
+          <h1 className="text-xl font-bold text-gray-900 dark:text-white tracking-tight flex items-center gap-2">
             Daftar Video Profil Perusahaan
           </h1>
         </div>
@@ -205,7 +205,7 @@ export default function ListVideoPage({ onAddNew, onEdit }) {
 
       {/* ── Banner Proteksi Non-Admin ──────────────────────────────────── */}
       {!isAdmin && (
-        <div className="flex items-center gap-3 p-4 bg-amber-50 border border-amber-200 rounded-2xl text-amber-800 text-xs">
+        <div className="flex items-center gap-3 p-4 bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900/50 rounded-2xl text-amber-800 dark:text-amber-300 text-xs">
           <ShieldAlert size={18} className="shrink-0 text-amber-600" />
           <span>
             Anda masuk dengan hak akses terbatas (hanya baca). Pengelolaan video profil
@@ -217,7 +217,7 @@ export default function ListVideoPage({ onAddNew, onEdit }) {
 
       {/* ── Feedback Message ──────────────────────────────────────────── */}
       {feedbackMessage && (
-        <div className="flex items-center justify-between p-3.5 bg-emerald-50 border border-emerald-200 rounded-2xl text-emerald-800 text-xs animate-in fade-in duration-200">
+        <div className="flex items-center justify-between p-3.5 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900/50 rounded-2xl text-emerald-800 dark:text-emerald-300 text-xs animate-in fade-in duration-200">
           <div className="flex items-center gap-2">
             <CheckCircle2 size={16} className="text-emerald-600 shrink-0" />
             <span>{feedbackMessage}</span>
@@ -225,7 +225,7 @@ export default function ListVideoPage({ onAddNew, onEdit }) {
           <button
             type="button"
             onClick={() => setFeedbackMessage('')}
-            className="text-emerald-600 hover:text-emerald-800 p-1"
+            className="text-emerald-600 hover:text-emerald-800 dark:text-emerald-300 p-1"
           >
             <X size={14} />
           </button>
@@ -233,9 +233,9 @@ export default function ListVideoPage({ onAddNew, onEdit }) {
       )}
 
       {/* ── Panel Tabel & Filter ───────────────────────────────────────── */}
-      <div className="bg-white border border-sky-100 rounded-2xl overflow-hidden shadow-sm">
+      <div className="bg-white dark:bg-slate-900 border border-sky-100 dark:border-slate-800 rounded-2xl overflow-hidden shadow-sm">
         {/* Toolbar: Search & Filter */}
-        <div className="p-4 border-b border-gray-100 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <div className="p-4 border-b border-gray-100 dark:border-slate-800 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
           {/* Status filter tabs */}
           <div className="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0">
             {STATUS_FILTERS.map((f) => (
@@ -246,7 +246,7 @@ export default function ListVideoPage({ onAddNew, onEdit }) {
                 className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors shrink-0 cursor-pointer ${
                   statusFilter === f.key
                     ? 'bg-sky-500 text-white shadow-xs'
-                    : 'bg-slate-100 text-gray-600 hover:bg-slate-200'
+                    : 'bg-slate-100 dark:bg-slate-800 text-gray-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
                 }`}
               >
                 {f.label}
@@ -258,20 +258,20 @@ export default function ListVideoPage({ onAddNew, onEdit }) {
           <div className="relative w-full md:w-72">
             <Search
               size={15}
-              className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
+              className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 dark:text-slate-500"
             />
             <input
               type="text"
               placeholder="Cari judul, deskripsi, atau URL video..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full pl-9 pr-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-gray-700 placeholder:text-gray-400 focus:outline-none focus:border-sky-500 focus:bg-white transition-colors"
+              className="w-full pl-9 pr-3 py-1.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs text-gray-700 dark:text-slate-200 placeholder:text-gray-400 dark:text-slate-500 focus:outline-none focus:border-sky-500 focus:bg-white dark:bg-slate-900 transition-colors"
             />
             {search && (
               <button
                 type="button"
                 onClick={() => setSearch('')}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400 dark:text-slate-500 hover:text-gray-600 dark:text-slate-300"
               >
                 <X size={13} />
               </button>
@@ -296,9 +296,9 @@ export default function ListVideoPage({ onAddNew, onEdit }) {
               </button>
             </div>
           ) : filteredVideos.length === 0 ? (
-            <div className="py-16 text-center text-gray-400 space-y-2">
+            <div className="py-16 text-center text-gray-400 dark:text-slate-500 space-y-2">
               <Video size={32} className="mx-auto text-gray-300" />
-              <p className="text-xs font-medium text-gray-600">
+              <p className="text-xs font-medium text-gray-600 dark:text-slate-300">
                 {search || statusFilter !== 'all'
                   ? 'Tidak ada video profil yang cocok dengan filter atau kata kunci.'
                   : 'Belum ada data video profil.'}
@@ -317,23 +317,23 @@ export default function ListVideoPage({ onAddNew, onEdit }) {
           ) : (
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-gray-100 bg-slate-50/75">
-                  <th className="px-5 py-3.5 text-xs font-semibold text-gray-500 uppercase tracking-wider w-12 text-center">
+                <tr className="border-b border-gray-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/75">
+                  <th className="px-5 py-3.5 text-xs font-semibold text-gray-500 dark:text-slate-400 uppercase tracking-wider w-12 text-center">
                     No
                   </th>
-                  <th className="px-5 py-3.5 text-xs font-semibold text-gray-500 uppercase tracking-wider w-28">
+                  <th className="px-5 py-3.5 text-xs font-semibold text-gray-500 dark:text-slate-400 uppercase tracking-wider w-28">
                     Thumbnail
                   </th>
-                  <th className="px-5 py-3.5 text-xs font-semibold text-gray-500 uppercase tracking-wider">
+                  <th className="px-5 py-3.5 text-xs font-semibold text-gray-500 dark:text-slate-400 uppercase tracking-wider">
                     Judul &amp; Deskripsi
                   </th>
-                  <th className="px-5 py-3.5 text-xs font-semibold text-gray-500 uppercase tracking-wider">
+                  <th className="px-5 py-3.5 text-xs font-semibold text-gray-500 dark:text-slate-400 uppercase tracking-wider">
                     URL Video
                   </th>
-                  <th className="px-5 py-3.5 text-xs font-semibold text-gray-500 uppercase tracking-wider w-28">
+                  <th className="px-5 py-3.5 text-xs font-semibold text-gray-500 dark:text-slate-400 uppercase tracking-wider w-28">
                     Status
                   </th>
-                  <th className="px-5 py-3.5 text-xs font-semibold text-gray-500 uppercase tracking-wider text-right w-24">
+                  <th className="px-5 py-3.5 text-xs font-semibold text-gray-500 dark:text-slate-400 uppercase tracking-wider text-right w-24">
                     Aksi
                   </th>
                 </tr>
@@ -351,13 +351,13 @@ export default function ListVideoPage({ onAddNew, onEdit }) {
                       className="hover:bg-sky-50/30 transition-colors group"
                     >
                       {/* Nomor */}
-                      <td className="px-5 py-3.5 text-center text-xs text-gray-500 font-medium">
+                      <td className="px-5 py-3.5 text-center text-xs text-gray-500 dark:text-slate-400 font-medium">
                         {index + 1}
                       </td>
 
                       {/* Thumbnail */}
                       <td className="px-5 py-3.5">
-                        <div className="w-20 h-12 rounded-lg bg-slate-100 border border-slate-200 overflow-hidden flex items-center justify-center shrink-0 relative group/thumb">
+                        <div className="w-20 h-12 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 overflow-hidden flex items-center justify-center shrink-0 relative group/thumb">
                           {resolvedThumb && !brokenThumbnails[item.id] ? (
                             <img
                               src={resolvedThumb}
@@ -382,15 +382,15 @@ export default function ListVideoPage({ onAddNew, onEdit }) {
 
                       {/* Judul & Deskripsi */}
                       <td className="px-5 py-3.5 max-w-xs">
-                        <p className="text-sm font-semibold text-gray-900 line-clamp-1">
+                        <p className="text-sm font-semibold text-gray-900 dark:text-white line-clamp-1">
                           {item.title}
                         </p>
                         {item.description ? (
-                          <p className="text-xs text-gray-500 line-clamp-2 mt-0.5">
+                          <p className="text-xs text-gray-500 dark:text-slate-400 line-clamp-2 mt-0.5">
                             {item.description}
                           </p>
                         ) : (
-                          <p className="text-xs text-gray-400 italic mt-0.5">
+                          <p className="text-xs text-gray-400 dark:text-slate-500 italic mt-0.5">
                             Tidak ada deskripsi
                           </p>
                         )}
@@ -433,7 +433,7 @@ export default function ListVideoPage({ onAddNew, onEdit }) {
                           } ${
                             item.is_active
                               ? 'bg-emerald-100 text-emerald-700 hover:bg-emerald-200'
-                              : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                              : 'bg-gray-100 dark:bg-slate-800 text-gray-600 dark:text-slate-300 hover:bg-gray-200'
                           } ${updatingStatusId === item.id ? 'opacity-50 cursor-wait' : ''}`}
                           title={
                             isAdmin
@@ -465,14 +465,14 @@ export default function ListVideoPage({ onAddNew, onEdit }) {
                             <button
                               type="button"
                               onClick={() => handleDeleteClick(item)}
-                              className={`${iconBtn} hover:text-red-600 hover:bg-red-50`}
+                              className={`${iconBtn} hover:text-red-600 hover:bg-red-50 dark:bg-red-950/40`}
                               title="Hapus video profil"
                             >
                               <Trash2 size={16} />
                             </button>
                           </>
                         ) : (
-                          <span className="text-xs text-gray-400 italic">-</span>
+                          <span className="text-xs text-gray-400 dark:text-slate-500 italic">-</span>
                         )}
                       </td>
                     </tr>
@@ -485,7 +485,7 @@ export default function ListVideoPage({ onAddNew, onEdit }) {
 
         {/* Footer info */}
         {!loading && !error && filteredVideos.length > 0 && (
-          <div className="px-5 py-3 border-t border-gray-100 text-xs text-gray-400 flex items-center justify-between">
+          <div className="px-5 py-3 border-t border-gray-100 dark:border-slate-800 text-xs text-gray-400 dark:text-slate-500 flex items-center justify-between">
             <span>Menampilkan {filteredVideos.length} video</span>
             <span>Total: {videos.length} video</span>
           </div>
@@ -495,16 +495,16 @@ export default function ListVideoPage({ onAddNew, onEdit }) {
       {/* ── Modal Preview Detail Video ──────────────────────────────────── */}
       {previewItem && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
-          <div className="w-full max-w-lg rounded-2xl bg-white p-6 shadow-xl animate-in fade-in zoom-in-95 duration-150">
-            <div className="flex items-center justify-between pb-3 border-b border-gray-100">
+          <div className="w-full max-w-lg rounded-2xl bg-white dark:bg-slate-900 p-6 shadow-xl animate-in fade-in zoom-in-95 duration-150">
+            <div className="flex items-center justify-between pb-3 border-b border-gray-100 dark:border-slate-800">
               <div className="flex items-center gap-2">
                 <Video size={18} className="text-sky-600" />
-                <h3 className="text-sm font-bold text-gray-900">Detail Video Profil</h3>
+                <h3 className="text-sm font-bold text-gray-900 dark:text-white">Detail Video Profil</h3>
               </div>
               <button
                 type="button"
                 onClick={() => setPreviewItem(null)}
-                className="text-gray-400 hover:text-gray-600 p-1 rounded-lg"
+                className="text-gray-400 dark:text-slate-500 hover:text-gray-600 dark:text-slate-300 p-1 rounded-lg"
               >
                 <X size={16} />
               </button>
@@ -512,16 +512,16 @@ export default function ListVideoPage({ onAddNew, onEdit }) {
 
             <div className="mt-4 space-y-4">
               <div>
-                <p className="text-[11px] font-semibold text-gray-400 uppercase tracking-wider">
+                <p className="text-[11px] font-semibold text-gray-400 dark:text-slate-500 uppercase tracking-wider">
                   Judul Video
                 </p>
-                <p className="text-sm font-semibold text-gray-900 mt-1">
+                <p className="text-sm font-semibold text-gray-900 dark:text-white mt-1">
                   {previewItem.title}
                 </p>
               </div>
 
               <div>
-                <p className="text-[11px] font-semibold text-gray-400 uppercase tracking-wider">
+                <p className="text-[11px] font-semibold text-gray-400 dark:text-slate-500 uppercase tracking-wider">
                   URL Video YouTube
                 </p>
                 <a
@@ -536,22 +536,22 @@ export default function ListVideoPage({ onAddNew, onEdit }) {
               </div>
 
               <div>
-                <p className="text-[11px] font-semibold text-gray-400 uppercase tracking-wider">
+                <p className="text-[11px] font-semibold text-gray-400 dark:text-slate-500 uppercase tracking-wider">
                   Deskripsi
                 </p>
-                <div className="mt-1 p-3.5 bg-slate-50 border border-slate-100 rounded-xl text-xs text-gray-700 whitespace-pre-wrap leading-relaxed max-h-48 overflow-y-auto">
+                <div className="mt-1 p-3.5 bg-slate-50 dark:bg-slate-800 border border-slate-100 dark:border-slate-800 rounded-xl text-xs text-gray-700 dark:text-slate-200 whitespace-pre-wrap leading-relaxed max-h-48 overflow-y-auto">
                   {previewItem.description || 'Tidak ada deskripsi.'}
                 </div>
               </div>
 
-              <div className="flex items-center gap-4 text-xs text-gray-500 pt-2 border-t border-gray-100">
+              <div className="flex items-center gap-4 text-xs text-gray-500 dark:text-slate-400 pt-2 border-t border-gray-100 dark:border-slate-800">
                 <span>
                   Status:{' '}
                   <strong
                     className={
                       previewItem.is_active
                         ? 'text-emerald-600'
-                        : 'text-gray-600'
+                        : 'text-gray-600 dark:text-slate-300'
                     }
                   >
                     {previewItem.is_active ? 'Aktif' : 'Tidak Aktif'}
@@ -564,7 +564,7 @@ export default function ListVideoPage({ onAddNew, onEdit }) {
               <button
                 type="button"
                 onClick={() => setPreviewItem(null)}
-                className="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-gray-700 rounded-xl text-xs font-semibold transition-colors cursor-pointer"
+                className="px-4 py-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-gray-700 dark:text-slate-200 rounded-xl text-xs font-semibold transition-colors cursor-pointer"
               >
                 Tutup
               </button>

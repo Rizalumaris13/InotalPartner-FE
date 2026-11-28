@@ -30,21 +30,21 @@ function CompanyField({ field, menuKey, value, error, onChange }) {
         .filter(Boolean)
         .join(' ') || undefined,
     onChange: (event) => onChange(field.key, event.target.value),
-    className: `w-full min-w-0 rounded-xl border bg-white px-3.5 py-2.5 text-sm text-gray-800 outline-none transition placeholder:text-gray-400 focus:ring-2 ${
+    className: `w-full min-w-0 rounded-xl border bg-white dark:bg-slate-800 px-3.5 py-2.5 text-sm text-gray-800 dark:text-slate-100 outline-none transition placeholder:text-gray-400 dark:placeholder:text-slate-500 focus:ring-2 ${
       error
-        ? 'border-red-300 focus:border-red-400 focus:ring-red-100'
-        : 'border-gray-200 focus:border-sky-400 focus:ring-sky-100'
+        ? 'border-red-300 dark:border-red-800 focus:border-red-400 focus:ring-red-100 dark:focus:ring-red-950/40'
+        : 'border-gray-200 dark:border-slate-700 focus:border-sky-400 focus:ring-sky-100 dark:focus:ring-sky-950/40'
     } ${field.suffix ? 'pr-16' : ''}`,
   }
   return (
     <div className={`min-w-0 ${field.wide ? 'sm:col-span-2' : ''}`}>
       <label
         htmlFor={id}
-        className="mb-2 block text-xs font-semibold text-gray-700"
+        className="mb-2 block text-xs font-semibold text-gray-700 dark:text-slate-300"
       >
         {field.label}
         {field.required && (
-          <span className="ml-1 text-sky-600" aria-hidden="true">
+          <span className="ml-1 text-sky-600 dark:text-sky-400" aria-hidden="true">
             *
           </span>
         )}
@@ -77,18 +77,18 @@ function CompanyField({ field, menuKey, value, error, onChange }) {
           />
         )}
         {field.suffix && (
-          <span className="pointer-events-none absolute right-3 top-3 text-xs text-gray-500">
+          <span className="pointer-events-none absolute right-3 top-3 text-xs text-gray-500 dark:text-slate-400">
             {field.suffix}
           </span>
         )}
       </div>
       {field.hint && (
-        <p id={`${id}-hint`} className="mt-1.5 text-xs leading-relaxed text-gray-500">
+        <p id={`${id}-hint`} className="mt-1.5 text-xs leading-relaxed text-gray-500 dark:text-slate-400">
           {field.hint}
         </p>
       )}
       {error && (
-        <p id={`${id}-error`} className="mt-1.5 text-xs text-red-600">
+        <p id={`${id}-error`} className="mt-1.5 text-xs text-red-600 dark:text-red-400">
           {error}
         </p>
       )}
@@ -103,51 +103,51 @@ function CompanyPreview({ menu, draft }) {
   )
   return (
     <aside
-      className="editor-preview min-w-0 rounded-2xl border border-sky-100 bg-white shadow-sm"
+      className="editor-preview min-w-0 rounded-2xl border border-sky-100 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm"
       role="region"
       aria-label="Pratinjau peluang"
     >
-      <div className="flex items-center justify-between border-b border-sky-100 px-5 py-4">
-        <div className="flex items-center gap-2 text-sm font-bold text-gray-800">
+      <div className="flex items-center justify-between border-b border-sky-100 dark:border-slate-800 px-5 py-4">
+        <div className="flex items-center gap-2 text-sm font-bold text-gray-800 dark:text-slate-100">
           <Eye size={16} className="text-sky-500" />
           Pratinjau
         </div>
-        <span className="rounded-full bg-slate-100 px-2.5 py-1 text-[10px] font-semibold text-gray-600">
+        <span className="rounded-full bg-slate-100 dark:bg-slate-800 px-2.5 py-1 text-[10px] font-semibold text-gray-600 dark:text-slate-400">
           Draf lokal
         </span>
       </div>
       <div className="p-5">
-        <div className="mb-4 flex items-center gap-2.5 text-sky-600">
-          <span className="rounded-xl bg-sky-50 p-2.5">
+        <div className="mb-4 flex items-center gap-2.5 text-sky-600 dark:text-sky-400">
+          <span className="rounded-xl bg-sky-50 dark:bg-sky-950/60 p-2.5">
             <CompanyIcon kind={menu.icon} />
           </span>
           <span className="text-xs font-semibold">{menu.label}</span>
         </div>
-        <h2 className="break-words text-lg font-extrabold leading-snug tracking-tight text-gray-900">
+        <h2 className="break-words text-lg font-extrabold leading-snug tracking-tight text-gray-900 dark:text-white">
           {draft.title.trim() || menu.previewTitle}
         </h2>
-        <div className="mt-4 space-y-2.5 text-xs text-gray-600">
+        <div className="mt-4 space-y-2.5 text-xs text-gray-600 dark:text-slate-400">
           {[
             [Building2, draft.company, 'Nama perusahaan'],
             [MapPin, draft.location, 'Lokasi perusahaan'],
             [Mail, draft.contact_email, 'Email narahubung'],
           ].map(([Icon, value, fallback]) => (
             <div key={fallback} className="flex min-w-0 items-start gap-2">
-              <Icon size={14} className="mt-0.5 shrink-0 text-gray-400" />
+              <Icon size={14} className="mt-0.5 shrink-0 text-gray-400 dark:text-slate-500" />
               <span className="min-w-0 break-words">
                 {value.trim() || fallback}
               </span>
             </div>
           ))}
         </div>
-        <dl className="mt-5 space-y-3 rounded-xl bg-slate-50 p-4">
+        <dl className="mt-5 space-y-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 p-4">
           {detailFields.map((field) => (
             <div
               key={field.key}
               className="flex min-w-0 flex-wrap justify-between gap-x-3 gap-y-1 text-xs"
             >
-              <dt className="text-gray-500">{field.label}</dt>
-              <dd className="min-w-0 max-w-full break-words font-semibold text-gray-700">
+              <dt className="text-gray-500 dark:text-slate-400">{field.label}</dt>
+              <dd className="min-w-0 max-w-full break-words font-semibold text-gray-700 dark:text-slate-200">
                 {formatCompanyValue(field, draft[field.key])}
               </dd>
             </div>
@@ -157,14 +157,14 @@ function CompanyPreview({ menu, draft }) {
           .filter((field) => field.type === 'textarea')
           .map((field) => (
             <section key={field.key} className="mt-5">
-              <h3 className="text-xs font-bold text-gray-800">{field.label}</h3>
-              <p className="mt-2 whitespace-pre-wrap break-words text-xs leading-relaxed text-gray-600">
+              <h3 className="text-xs font-bold text-gray-800 dark:text-slate-200">{field.label}</h3>
+              <p className="mt-2 whitespace-pre-wrap break-words text-xs leading-relaxed text-gray-600 dark:text-slate-400">
                 {draft[field.key].trim() ||
                   'Isi formulir untuk melihat rincian di sini.'}
               </p>
             </section>
           ))}
-        <div className="mt-5 flex items-start gap-2 border-t border-gray-100 pt-4 text-xs leading-relaxed text-gray-500">
+        <div className="mt-5 flex items-start gap-2 border-t border-gray-100 dark:border-slate-800 pt-4 text-xs leading-relaxed text-gray-500 dark:text-slate-400">
           <LockKeyhole size={14} className="mt-0.5 shrink-0" />
           <p>Pratinjau saja. Peluang ini belum disimpan atau dipublikasikan.</p>
         </div>
@@ -231,42 +231,42 @@ export default function CompanyForm({
           <button
             type="button"
             onClick={onCancel}
-            className="mb-3 inline-flex items-center gap-2 rounded-lg text-xs font-semibold text-sky-700 hover:text-sky-800"
+            className="mb-3 inline-flex items-center gap-2 rounded-lg text-xs font-semibold text-sky-700 dark:text-sky-400 hover:text-sky-800 dark:hover:text-sky-300"
           >
             <X size={14} aria-hidden="true" />
             Tutup form
           </button>
-          <p className="mb-1 text-[10px] font-bold uppercase tracking-widest text-sky-600">
+          <p className="mb-1 text-[10px] font-bold uppercase tracking-widest text-sky-600 dark:text-sky-400">
             Peluang perusahaan
           </p>
           <div className="flex items-center gap-2">
-            <h1 className="text-xl font-extrabold tracking-tight text-gray-900">
+            <h1 className="text-xl font-extrabold tracking-tight text-gray-900 dark:text-white">
               {isPending ? 'Detail' : editing ? 'Ubah' : 'Tambah'} {menu.label}
             </h1>
             {isSupportedModule && (
               isPending ? (
-                <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2.5 py-1 text-xs font-semibold text-amber-700 border border-amber-200">
+                <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 dark:bg-amber-950/60 px-2.5 py-1 text-xs font-semibold text-amber-700 dark:text-amber-400 border border-amber-200 dark:border-amber-800">
                   <Clock size={12} />
                   Menunggu Pemeriksaan
                 </span>
               ) : (
-                <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-600 border border-slate-200">
+                <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 dark:bg-slate-800 px-2.5 py-1 text-xs font-semibold text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-700">
                   Draf
                 </span>
               )
             )}
           </div>
-          <p className="mt-1 text-sm leading-relaxed text-gray-500">
+          <p className="mt-1 text-sm leading-relaxed text-gray-500 dark:text-slate-400">
             {menu.description}
           </p>
         </div>
       </header>
 
       {isPending && (
-        <div className="flex items-start gap-3 rounded-2xl border border-amber-200 bg-amber-50/70 p-4 text-xs leading-relaxed text-amber-800">
-          <Clock size={18} className="mt-0.5 shrink-0 text-amber-600" aria-hidden="true" />
+        <div className="flex items-start gap-3 rounded-2xl border border-amber-200 dark:border-amber-900/60 bg-amber-50/70 dark:bg-amber-950/40 p-4 text-xs leading-relaxed text-amber-800 dark:text-amber-300">
+          <Clock size={18} className="mt-0.5 shrink-0 text-amber-600 dark:text-amber-400" aria-hidden="true" />
           <div>
-            <p className="font-bold text-amber-900">Pengajuan Ini Sedang Menunggu Pemeriksaan Admin</p>
+            <p className="font-bold text-amber-900 dark:text-amber-200">Pengajuan Ini Sedang Menunggu Pemeriksaan Admin</p>
             <p className="mt-0.5">
               Data pengajuan ini telah berhasil dikirim ke Admin dan saat ini terkunci dari perubahan atau penghapusan. Anda tetap dapat meninjau rincian isian di bawah ini.
             </p>
@@ -281,31 +281,31 @@ export default function CompanyForm({
           onSubmit={handleSubmit}
           className="min-w-0 space-y-5"
         >
-          <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-gray-500">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-gray-500 dark:text-slate-400">
             <span>
-              <span className="font-semibold text-sky-600">
+              <span className="font-semibold text-sky-600 dark:text-sky-400">
                 {completed}/{total}
               </span>{' '}
               kolom wajib terisi
             </span>
             <span>
-              Tanda <span className="text-sky-600">*</span> wajib diisi
+              Tanda <span className="text-sky-600 dark:text-sky-400">*</span> wajib diisi
             </span>
           </div>
           {menu.sections.map((section, index) => (
             <section
               key={section.title}
-              className="rounded-2xl border border-sky-100 bg-white shadow-sm"
+              className="rounded-2xl border border-sky-100 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm"
             >
-              <div className="flex items-start gap-3 border-b border-gray-100 px-5 py-4">
-                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-sky-50 text-xs font-bold text-sky-600">
+              <div className="flex items-start gap-3 border-b border-gray-100 dark:border-slate-800 px-5 py-4">
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-sky-50 dark:bg-sky-950/60 text-xs font-bold text-sky-600 dark:text-sky-400">
                   {String(index + 1).padStart(2, '0')}
                 </span>
                 <div>
-                  <h2 className="text-sm font-bold text-gray-800">
+                  <h2 className="text-sm font-bold text-gray-800 dark:text-slate-100">
                     {section.title}
                   </h2>
-                  <p className="mt-1 text-xs leading-relaxed text-gray-500">
+                  <p className="mt-1 text-xs leading-relaxed text-gray-500 dark:text-slate-400">
                     {section.description}
                   </p>
                 </div>
@@ -328,7 +328,7 @@ export default function CompanyForm({
             (Object.keys(errors).length ? (
               <p
                 role="alert"
-                className="rounded-xl border border-red-100 bg-red-50 p-4 text-sm text-red-700"
+                className="rounded-xl border border-red-100 dark:border-red-900/50 bg-red-50 dark:bg-red-950/40 p-4 text-sm text-red-700 dark:text-red-300"
               >
                 Lengkapi atau perbaiki kolom yang ditandai sebelum menyimpan
                 draf.
@@ -336,13 +336,13 @@ export default function CompanyForm({
             ) : (
               <div
                 role="status"
-                className="flex items-start gap-2 rounded-xl border border-sky-100 bg-sky-50 p-4 text-sm text-sky-800"
+                className="flex items-start gap-2 rounded-xl border border-sky-100 dark:border-sky-900/50 bg-sky-50 dark:bg-sky-950/40 p-4 text-sm text-sky-800 dark:text-sky-300"
               >
                 <CircleCheck size={18} className="mt-0.5 shrink-0" />
                 <p>Isian sudah valid. Draf belum disimpan atau dipublikasikan.</p>
               </div>
             ))}
-          <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-sky-100 bg-white p-4 shadow-sm">
+          <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-sky-100 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 shadow-sm">
             {!isPending && (
               <>
                 <button
@@ -396,7 +396,7 @@ export default function CompanyForm({
                   type="button"
                   onClick={resetDraft}
                   disabled={saving || submitting}
-                  className="flex items-center gap-2 rounded-xl border border-gray-200 px-4 py-2.5 text-xs font-semibold text-gray-600 transition hover:bg-gray-50 disabled:opacity-50"
+                  className="flex items-center gap-2 rounded-xl border border-gray-200 dark:border-slate-700 px-4 py-2.5 text-xs font-semibold text-gray-600 dark:text-slate-300 transition hover:bg-gray-50 dark:hover:bg-slate-800 disabled:opacity-50"
                 >
                   <RotateCcw size={14} aria-hidden="true" />
                   Kosongkan Form
@@ -407,12 +407,12 @@ export default function CompanyForm({
               type="button"
               onClick={onCancel}
               disabled={saving || submitting}
-              className="flex items-center gap-2 rounded-xl border border-gray-200 px-4 py-2.5 text-xs font-semibold text-gray-600 transition hover:bg-gray-50 disabled:opacity-50"
+              className="flex items-center gap-2 rounded-xl border border-gray-200 dark:border-slate-700 px-4 py-2.5 text-xs font-semibold text-gray-600 dark:text-slate-300 transition hover:bg-gray-50 dark:hover:bg-slate-800 disabled:opacity-50"
             >
               {isPending ? 'Kembali ke Daftar' : 'Batal'}
             </button>
             {!['companyCollaborations', 'companyProjects'].includes(menu.key) && (
-              <p className="w-full text-xs text-gray-500">
+              <p className="w-full text-xs text-gray-500 dark:text-slate-400">
                 Draf hanya tersimpan di halaman ini; penyimpanan ke backend belum
                 tersedia.
               </p>
@@ -431,18 +431,18 @@ export default function CompanyForm({
           maxWidth="max-w-md"
         >
           <div className="p-6">
-            <span className="mb-4 grid h-11 w-11 place-items-center rounded-full bg-amber-50 text-amber-600">
+            <span className="mb-4 grid h-11 w-11 place-items-center rounded-full bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400">
               <Send size={22} aria-hidden="true" />
             </span>
             <h2
               id="company-form-submit-title"
-              className="text-lg font-extrabold text-gray-900"
+              className="text-lg font-extrabold text-gray-900 dark:text-white"
             >
               Kirim Pengajuan ke Admin?
             </h2>
             <p
               id="company-form-submit-desc"
-              className="mt-2 break-words text-sm leading-relaxed text-gray-600"
+              className="mt-2 break-words text-sm leading-relaxed text-gray-600 dark:text-slate-400"
             >
               Pengajuan ini akan dikirim kepada Admin untuk diperiksa. Setelah dikirim, pengajuan <strong>tidak dapat diedit atau dihapus</strong> sementara menunggu proses pemeriksaan.
             </p>
@@ -450,7 +450,7 @@ export default function CompanyForm({
               <button
                 type="button"
                 onClick={() => setConfirmSubmitOpen(false)}
-                className="rounded-xl border border-gray-200 px-4 py-2.5 text-sm font-semibold text-gray-600 hover:bg-gray-50"
+                className="rounded-xl border border-gray-200 dark:border-slate-700 px-4 py-2.5 text-sm font-semibold text-gray-600 dark:text-slate-300 hover:bg-gray-50 dark:hover:bg-slate-800"
               >
                 Batal
               </button>

@@ -11,6 +11,8 @@ import {
   CheckCheck,
   Handshake,
   Briefcase,
+  Moon,
+  Sun,
 } from 'lucide-react'
 import { navItems } from '../data/sidebarNavItems'
 import { JOIN_SECTION_NAV_GROUP } from '../data/homepageJoinSection'
@@ -18,6 +20,7 @@ import { ABOUT_INTRO_NAV } from '../data/aboutIntro'
 import { HOMEPAGE_SERVICES_NAV } from '../data/homepageServices'
 import { ABOUT_EMPOWERING_NAV } from '../data/aboutEmpowering'
 import { useAuth } from '../hooks/useAuth'
+import { useTheme } from '../hooks/useTheme'
 import { useNotificationSSE } from '../hooks/useNotificationSSE'
 import {
   getMyNotificationsApi,
@@ -73,6 +76,7 @@ export default function Topbar({
   onNavigate,
 }) {
   const { user: authUser, role: authRole, logout } = useAuth()
+  const { theme, isDark, toggleTheme } = useTheme()
   const user = userProp || authUser
   const currentRole =
     (typeof user?.role === 'object' ? user?.role?.name : user?.role) ||
@@ -267,18 +271,18 @@ export default function Topbar({
   }
 
   return (
-    <header className="h-14 bg-white border-b border-sky-100 flex items-center justify-between px-5 shrink-0">
+    <header className="h-14 bg-white dark:bg-slate-900 border-b border-sky-100 dark:border-slate-800 flex items-center justify-between px-5 shrink-0 transition-colors duration-200">
       <div className="flex items-center gap-3">
         <button
-          className="lg:hidden text-gray-400 hover:text-gray-700"
+          className="lg:hidden text-gray-400 dark:text-slate-400 hover:text-gray-700 dark:hover:text-slate-200"
           onClick={() => setSidebarOpen(true)}
         >
           <Menu size={20} />
         </button>
-        <div className="hidden sm:flex items-center gap-1.5 text-xs text-gray-400">
+        <div className="hidden sm:flex items-center gap-1.5 text-xs text-gray-400 dark:text-slate-500">
           <span>Home</span>
           <ChevronRight size={12} />
-          <span className="text-gray-700 font-medium capitalize">
+          <span className="text-gray-700 dark:text-slate-200 font-medium capitalize">
             {getActiveLabel()}
           </span>
         </div>
@@ -294,7 +298,9 @@ export default function Topbar({
               aria-label="Notifikasi"
               aria-expanded={notifOpen}
               className={`relative p-2 rounded-lg transition-colors focus:outline-none ${
-                notifOpen ? 'text-sky-600 bg-sky-50' : 'text-gray-500 hover:text-gray-700 hover:bg-slate-50'
+                notifOpen
+                  ? 'text-sky-600 dark:text-sky-400 bg-sky-50 dark:bg-slate-800'
+                  : 'text-gray-500 dark:text-slate-400 hover:text-gray-700 dark:hover:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800'
               }`}
             >
               <Bell size={18} />
@@ -306,13 +312,13 @@ export default function Topbar({
             </button>
 
             {notifOpen && (
-              <div className="absolute right-0 top-full mt-2 w-80 sm:w-96 bg-white border border-gray-100 rounded-2xl shadow-[0_4px_24px_-4px_rgba(0,0,0,0.12)] py-2 z-50 animate-in fade-in zoom-in-95 duration-150">
+              <div className="absolute right-0 top-full mt-2 w-80 sm:w-96 bg-white dark:bg-slate-900 border border-gray-100 dark:border-slate-800 rounded-2xl shadow-[0_4px_24px_-4px_rgba(0,0,0,0.12)] dark:shadow-2xl py-2 z-50 animate-in fade-in zoom-in-95 duration-150">
                 {/* Header Notifikasi */}
-                <div className="px-4 py-2.5 border-b border-gray-100 flex items-center justify-between">
+                <div className="px-4 py-2.5 border-b border-gray-100 dark:border-slate-800 flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <h3 className="text-xs font-bold text-gray-800">Notifikasi</h3>
+                    <h3 className="text-xs font-bold text-gray-800 dark:text-slate-100">Notifikasi</h3>
                     {unreadCount > 0 && (
-                      <span className="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-sky-100 text-sky-600">
+                      <span className="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-sky-100 dark:bg-sky-950/80 text-sky-600 dark:text-sky-400">
                         {unreadCount} baru
                       </span>
                     )}
@@ -321,7 +327,7 @@ export default function Topbar({
                     <button
                       type="button"
                       onClick={handleMarkAllAsRead}
-                      className="text-[11px] font-medium text-sky-600 hover:text-sky-700 flex items-center gap-1 transition-colors"
+                      className="text-[11px] font-medium text-sky-600 dark:text-sky-400 hover:text-sky-700 dark:hover:text-sky-300 flex items-center gap-1 transition-colors"
                     >
                       <CheckCheck size={14} />
                       <span>Tandai dibaca</span>
@@ -330,10 +336,10 @@ export default function Topbar({
                 </div>
 
                 {/* List Notifikasi */}
-                <div className="max-h-80 overflow-y-auto divide-y divide-gray-50">
+                <div className="max-h-80 overflow-y-auto divide-y divide-gray-50 dark:divide-slate-800/60">
                   {isServerNotificationRole ? (
                     serverNotifications.length === 0 ? (
-                      <div className="py-8 text-center text-gray-400 text-xs">
+                      <div className="py-8 text-center text-gray-400 dark:text-slate-500 text-xs">
                         Tidak ada notifikasi saat ini
                       </div>
                     ) : (
@@ -345,17 +351,17 @@ export default function Topbar({
                           <div
                             key={item.id}
                             onClick={() => handleNotificationClick(item)}
-                            className={`p-3.5 flex items-start gap-3 hover:bg-slate-50 transition-colors cursor-pointer ${
-                              isUnread ? 'bg-sky-50/40' : ''
+                            className={`p-3.5 flex items-start gap-3 hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-colors cursor-pointer ${
+                              isUnread ? 'bg-sky-50/40 dark:bg-sky-950/30' : ''
                             }`}
                           >
                             <div className="mt-1 shrink-0">
                               {isCollab ? (
-                                <span className="grid h-7 w-7 place-items-center rounded-lg bg-emerald-50 text-emerald-600">
+                                <span className="grid h-7 w-7 place-items-center rounded-lg bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400">
                                   <Handshake size={14} />
                                 </span>
                               ) : isProj ? (
-                                <span className="grid h-7 w-7 place-items-center rounded-lg bg-sky-50 text-sky-600">
+                                <span className="grid h-7 w-7 place-items-center rounded-lg bg-sky-50 dark:bg-sky-950/60 text-sky-600 dark:text-sky-400">
                                   <Briefcase size={14} />
                                 </span>
                               ) : (
@@ -371,8 +377,8 @@ export default function Topbar({
                                 <p
                                   className={`text-xs ${
                                     isUnread
-                                      ? 'font-bold text-gray-900'
-                                      : 'font-medium text-gray-700'
+                                      ? 'font-bold text-gray-900 dark:text-slate-100'
+                                      : 'font-medium text-gray-700 dark:text-slate-300'
                                   }`}
                                 >
                                   {item.title}
@@ -381,10 +387,10 @@ export default function Topbar({
                                   <span className="w-1.5 h-1.5 rounded-full bg-sky-500 shrink-0" />
                                 )}
                               </div>
-                              <p className="text-[11.5px] leading-relaxed text-gray-500 mt-1 line-clamp-2 break-words">
+                              <p className="text-[11.5px] leading-relaxed text-gray-500 dark:text-slate-400 mt-1 line-clamp-2 break-words">
                                 {item.message}
                               </p>
-                              <span className="inline-block text-[10px] font-medium text-gray-400 mt-1.5">
+                              <span className="inline-block text-[10px] font-medium text-gray-400 dark:text-slate-500 mt-1.5">
                                 {item.created_at ? new Date(item.created_at).toLocaleString('id-ID', { dateStyle: 'short', timeStyle: 'short' }) : ''}
                               </span>
                             </div>
@@ -393,7 +399,7 @@ export default function Topbar({
                       })
                     )
                   ) : notifications.length === 0 ? (
-                    <div className="py-8 text-center text-gray-400 text-xs">
+                    <div className="py-8 text-center text-gray-400 dark:text-slate-500 text-xs">
                       Tidak ada notifikasi saat ini
                     </div>
                   ) : (
@@ -401,8 +407,8 @@ export default function Topbar({
                       <div
                         key={item.id}
                         onClick={() => handleNotificationClick(item)}
-                        className={`p-3.5 flex items-start gap-3 hover:bg-slate-50 transition-colors cursor-pointer ${
-                          item.unread ? 'bg-sky-50/40' : ''
+                        className={`p-3.5 flex items-start gap-3 hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-colors cursor-pointer ${
+                          item.unread ? 'bg-sky-50/40 dark:bg-sky-950/30' : ''
                         }`}
                       >
                         <div
@@ -414,16 +420,16 @@ export default function Topbar({
                           <p
                             className={`text-xs ${
                               item.unread
-                                ? 'font-bold text-gray-900'
-                                : 'font-medium text-gray-700'
+                                ? 'font-bold text-gray-900 dark:text-slate-100'
+                                : 'font-medium text-gray-700 dark:text-slate-300'
                             }`}
                           >
                             {item.title}
                           </p>
-                          <p className="text-[11.5px] leading-relaxed text-gray-500 mt-1 line-clamp-2 break-words">
+                          <p className="text-[11.5px] leading-relaxed text-gray-500 dark:text-slate-400 mt-1 line-clamp-2 break-words">
                             {item.description}
                           </p>
-                          <span className="inline-block text-[10px] font-medium text-gray-400 mt-1.5">
+                          <span className="inline-block text-[10px] font-medium text-gray-400 dark:text-slate-500 mt-1.5">
                             {item.time}
                           </span>
                         </div>
@@ -433,8 +439,8 @@ export default function Topbar({
                 </div>
 
                 {/* Footer Dropdown Notifikasi */}
-                <div className="px-4 py-2 border-t border-gray-100 bg-gray-50/50 text-center">
-                  <span className="text-[11px] text-gray-400">
+                <div className="px-4 py-2 border-t border-gray-100 dark:border-slate-800 bg-gray-50/50 dark:bg-slate-800/40 text-center">
+                  <span className="text-[11px] text-gray-400 dark:text-slate-500">
                     {isAdminOrSuperAdmin
                       ? 'Pemberitahuan Sistem & Pengajuan'
                       : isCompany
@@ -447,12 +453,27 @@ export default function Topbar({
           </div>
         )}
 
+        {/* Global Dark Mode Toggle (Moon / Sun) */}
+        <button
+          type="button"
+          onClick={toggleTheme}
+          aria-label={isDark ? 'Beralih ke Mode Terang' : 'Beralih ke Mode Gelap'}
+          title={isDark ? 'Mode Terang' : 'Mode Gelap'}
+          className="p-2 rounded-lg text-gray-500 dark:text-slate-400 hover:text-gray-700 dark:hover:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors focus:outline-none cursor-pointer"
+        >
+          {isDark ? (
+            <Sun size={18} className="text-amber-400 transition-transform duration-200 hover:rotate-45" />
+          ) : (
+            <Moon size={18} className="text-slate-600 dark:text-slate-300 transition-transform duration-200 hover:-rotate-12" />
+          )}
+        </button>
+
         {/* User profile dropdown (Shopee-style) */}
         <div className="relative" ref={dropdownRef}>
           <button
             type="button"
             onClick={() => setDropdownOpen((prev) => !prev)}
-            className="flex items-center gap-2.5 py-1 px-2 rounded-lg hover:bg-slate-50 transition-colors focus:outline-none"
+            className="flex items-center gap-2.5 py-1 px-2 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors focus:outline-none"
             aria-expanded={dropdownOpen}
             aria-haspopup="true"
           >
@@ -460,7 +481,7 @@ export default function Topbar({
               <img
                 src={user.avatar_url}
                 alt={displayName}
-                className="w-8 h-8 rounded-full object-cover shrink-0 border border-slate-200"
+                className="w-8 h-8 rounded-full object-cover shrink-0 border border-slate-200 dark:border-slate-700"
               />
             ) : (
               <div className="w-8 h-8 rounded-full bg-sky-500 flex items-center justify-center shrink-0">
@@ -468,26 +489,26 @@ export default function Topbar({
               </div>
             )}
 
-            <span className="hidden md:inline-block text-xs font-medium text-gray-700 max-w-[140px] truncate">
+            <span className="hidden md:inline-block text-xs font-medium text-gray-700 dark:text-slate-200 max-w-[140px] truncate">
               {displayName}
             </span>
 
             <ChevronDown
               size={14}
-              className={`text-gray-400 transition-transform duration-200 ${
-                dropdownOpen ? 'rotate-180 text-sky-500' : ''
+              className={`text-gray-400 dark:text-slate-500 transition-transform duration-200 ${
+                dropdownOpen ? 'rotate-180 text-sky-500 dark:text-sky-400' : ''
               }`}
             />
           </button>
 
           {dropdownOpen && (
-            <div className="absolute right-0 top-full mt-2 w-56 bg-white border border-gray-100 rounded-xl shadow-[0_4px_24px_-4px_rgba(0,0,0,0.12)] py-1.5 z-50 animate-in fade-in zoom-in-95 duration-150">
+            <div className="absolute right-0 top-full mt-2 w-56 bg-white dark:bg-slate-900 border border-gray-100 dark:border-slate-800 rounded-xl shadow-[0_4px_24px_-4px_rgba(0,0,0,0.12)] dark:shadow-2xl py-1.5 z-50 animate-in fade-in zoom-in-95 duration-150">
               {/* User quick info in dropdown */}
-              <div className="px-4 py-2.5 border-b border-gray-100 mb-1">
-                <p className="text-xs font-semibold text-gray-800 truncate" title={displayName}>
+              <div className="px-4 py-2.5 border-b border-gray-100 dark:border-slate-800 mb-1">
+                <p className="text-xs font-semibold text-gray-800 dark:text-slate-100 truncate" title={displayName}>
                   {displayName}
                 </p>
-                <p className="text-[11px] text-gray-400 truncate" title={user?.email}>
+                <p className="text-[11px] text-gray-400 dark:text-slate-500 truncate" title={user?.email}>
                   {user?.email || 'No email available'}
                 </p>
               </div>
@@ -496,9 +517,9 @@ export default function Topbar({
               <button
                 type="button"
                 onClick={() => handleMenuClick('profile')}
-                className="w-full flex items-center gap-3 px-4 py-2 text-xs font-medium text-gray-700 hover:bg-slate-50 hover:text-sky-600 transition-colors text-left"
+                className="w-full flex items-center gap-3 px-4 py-2 text-xs font-medium text-gray-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-sky-600 dark:hover:text-sky-400 transition-colors text-left"
               >
-                <User size={15} className="text-gray-400" />
+                <User size={15} className="text-gray-400 dark:text-slate-500" />
                 <span>Profile</span>
               </button>
 
@@ -506,9 +527,9 @@ export default function Topbar({
               <button
                 type="button"
                 onClick={() => handleMenuClick('changePassword')}
-                className="w-full flex items-center gap-3 px-4 py-2 text-xs font-medium text-gray-700 hover:bg-slate-50 hover:text-sky-600 transition-colors text-left"
+                className="w-full flex items-center gap-3 px-4 py-2 text-xs font-medium text-gray-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-sky-600 dark:hover:text-sky-400 transition-colors text-left"
               >
-                <Key size={15} className="text-gray-400" />
+                <Key size={15} className="text-gray-400 dark:text-slate-500" />
                 <span>Change Password</span>
               </button>
 
@@ -516,20 +537,20 @@ export default function Topbar({
               <button
                 type="button"
                 onClick={() => handleMenuClick('settings')}
-                className="w-full flex items-center gap-3 px-4 py-2 text-xs font-medium text-gray-700 hover:bg-slate-50 hover:text-sky-600 transition-colors text-left"
+                className="w-full flex items-center gap-3 px-4 py-2 text-xs font-medium text-gray-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-sky-600 dark:hover:text-sky-400 transition-colors text-left"
               >
-                <Settings size={15} className="text-gray-400" />
+                <Settings size={15} className="text-gray-400 dark:text-slate-500" />
                 <span>Application Settings</span>
               </button>
 
               {/* Divider */}
-              <div className="my-1 border-t border-gray-100" />
+              <div className="my-1 border-t border-gray-100 dark:border-slate-800" />
 
               {/* 4. Log Out */}
               <button
                 type="button"
                 onClick={handleLogout}
-                className="w-full flex items-center gap-3 px-4 py-2 text-xs font-medium text-red-500 hover:bg-red-50 hover:text-red-600 transition-colors text-left"
+                className="w-full flex items-center gap-3 px-4 py-2 text-xs font-medium text-red-500 hover:bg-red-50 dark:hover:bg-red-950/30 hover:text-red-600 dark:hover:text-red-400 transition-colors text-left"
               >
                 <LogOut size={15} className="text-red-500" />
                 <span>Log Out</span>

@@ -42,17 +42,17 @@ export default function PublicPartnerSection() {
   }
 
   const cardClass =
-    'flex w-full aspect-square items-center justify-center rounded-2xl border border-sky-100 bg-white p-4 sm:p-6 shadow-[0_8px_30px_rgb(0,0,0,0.04)]'
+    'flex w-full aspect-square items-center justify-center rounded-2xl border border-sky-100 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-6 shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-none'
 
   return (
     <section
       aria-labelledby="homepage-partners-title"
-      className="pb-12 md:pb-16 bg-white overflow-hidden"
+      className="pb-12 md:pb-16 bg-white dark:bg-slate-950 overflow-hidden"
     >
       <div className="max-w-6xl mx-auto px-6 mb-8 md:mb-10 text-center">
         <h2
           id="homepage-partners-title"
-          className="text-3xl md:text-5xl font-bold text-[#1a202c]"
+          className="text-3xl md:text-5xl font-bold text-[#1a202c] dark:text-white"
         >
           Bergabunglah dengan Ekosistem Kami, Akselerasi Kemitraan Anda!
         </h2>

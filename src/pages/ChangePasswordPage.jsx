@@ -47,25 +47,25 @@ export default function ChangePasswordPage() {
   };
 
   return (
-    <div className="max-w-md w-full mx-auto p-6 bg-white rounded-lg shadow-md border border-gray-100">
+    <div className="max-w-md w-full mx-auto p-6 bg-white dark:bg-slate-900 rounded-lg shadow-md border border-gray-100 dark:border-slate-800">
       <div className="mb-6">
-        <h2 className="text-xl font-semibold text-gray-800">Ubah Password</h2>
-        <p className="text-sm text-gray-500">Perbarui password untuk akun Anda.</p>
+        <h2 className="text-xl font-semibold text-gray-800 dark:text-slate-100">Ubah Password</h2>
+        <p className="text-sm text-gray-500 dark:text-slate-400">Perbarui password untuk akun Anda.</p>
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-5">
         {/* Email (Read-Only) */}
         <div className="space-y-1">
-          <label className="text-sm font-medium text-gray-700">Email (Saat ini)</label>
+          <label className="text-sm font-medium text-gray-700 dark:text-slate-200">Email (Saat ini)</label>
           <div className="relative">
             <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-              <Mail className="h-5 w-5 text-gray-400" />
+              <Mail className="h-5 w-5 text-gray-400 dark:text-slate-500" />
             </div>
             <input
               type="email"
               value={currentUserEmail}
               disabled
-              className="w-full pl-10 pr-3 py-2 bg-gray-100 border border-gray-300 rounded-md text-gray-500 cursor-not-allowed sm:text-sm"
+              className="w-full pl-10 pr-3 py-2 bg-gray-100 dark:bg-slate-800 border border-gray-300 rounded-md text-gray-500 dark:text-slate-400 cursor-not-allowed sm:text-sm"
             />
           </div>
         </div>

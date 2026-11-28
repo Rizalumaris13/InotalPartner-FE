@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @utility landing-section {
   padding-block: --spacing(12);
   @variant md {

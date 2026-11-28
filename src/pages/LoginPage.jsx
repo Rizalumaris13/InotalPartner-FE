@@ -74,24 +74,24 @@ export default function LoginPage({ onNavigate }) {
       </div>
 
       {/* RIGHT PANEL */}
-      <div className="flex-1 flex flex-col bg-white">
+      <div className="flex-1 flex flex-col bg-white dark:bg-slate-900">
         {/* Top bar */}
-        <div className="flex items-center justify-between px-8 py-5 border-b border-gray-100">
+        <div className="flex items-center justify-between px-8 py-5 border-b border-gray-100 dark:border-slate-800">
           <div className="flex lg:hidden items-center gap-2 cursor-pointer" onClick={() => onNavigate?.('landing')}>
             <div className="w-7 h-7 rounded-lg bg-sky-500 flex items-center justify-center">
               <span className="text-white font-extrabold text-[10px]">IN</span>
             </div>
-            <span className="font-extrabold text-base text-gray-900">
+            <span className="font-extrabold text-base text-gray-900 dark:text-white">
               INOTAL <span className="text-sky-400">PARTNER</span>
             </span>
           </div>
           <div className="hidden lg:block" />
 
           <div className="flex items-center gap-3">
-            <span className="text-sm text-gray-500">Don't have an account?</span>
+            <span className="text-sm text-gray-500 dark:text-slate-400">Don't have an account?</span>
             <button
               onClick={() => onNavigate?.('register')}
-              className="text-sm font-semibold border border-gray-300 hover:border-sky-400 hover:text-sky-600 text-gray-700 px-5 py-2 rounded-full transition-all"
+              className="text-sm font-semibold border border-gray-300 dark:border-slate-700 hover:border-sky-400 hover:text-sky-600 text-gray-700 dark:text-slate-200 px-5 py-2 rounded-full transition-all"
             >
               Sign up
             </button>
@@ -102,19 +102,19 @@ export default function LoginPage({ onNavigate }) {
         <div className="flex-1 flex items-center justify-center px-6 py-12">
           <div className="w-full max-w-md">
             <div className="flex justify-center mb-6">
-              <div className="w-14 h-14 rounded-full bg-sky-100 border-2 border-sky-200 flex items-center justify-center">
+              <div className="w-14 h-14 rounded-full bg-sky-100 dark:bg-sky-950/60 border-2 border-sky-200 dark:border-sky-900/60 flex items-center justify-center">
                 <div className="w-8 h-8 rounded-full bg-sky-300" />
               </div>
             </div>
 
-            <h1 className="text-2xl font-extrabold text-gray-900 text-center mb-1">Welcome back</h1>
+            <h1 className="text-2xl font-extrabold text-gray-900 dark:text-white text-center mb-1">Welcome back</h1>
             <p className="text-sm text-gray-400 text-center mb-8">
               Sign in to your INOTAL PARTNER account
             </p>
 
             {/* Error alert */}
             {error && (
-              <div className="mb-4 px-4 py-3 bg-red-50 border border-red-200 rounded-xl text-sm text-red-600 flex items-center gap-2">
+              <div className="mb-4 px-4 py-3 bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900/50 rounded-xl text-sm text-red-600 flex items-center gap-2">
                 <span className="w-1.5 h-1.5 rounded-full bg-red-500 shrink-0" />
                 {error}
               </div>
@@ -123,7 +123,7 @@ export default function LoginPage({ onNavigate }) {
             <div className="space-y-4">
               {/* Email */}
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1.5">Email</label>
+                <label className="block text-sm font-medium text-gray-700 dark:text-slate-200 mb-1.5">Email</label>
                 <input
                   type="email"
                   value={email}
@@ -131,14 +131,14 @@ export default function LoginPage({ onNavigate }) {
                   onKeyDown={handleKeyDown}
                   placeholder="you@company.com"
                   disabled={loading}
-                  className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm text-gray-800 placeholder:text-gray-300 focus:outline-none focus:ring-2 focus:ring-sky-400 focus:border-transparent transition disabled:opacity-50 disabled:bg-gray-50"
+                  className="w-full border border-gray-200 dark:border-slate-700 rounded-xl px-4 py-3 text-sm text-gray-800 dark:text-slate-100 placeholder:text-gray-300 focus:outline-none focus:ring-2 focus:ring-sky-400 focus:border-transparent transition disabled:opacity-50 disabled:bg-gray-50"
                 />
               </div>
 
               {/* Password */}
               <div>
                 <div className="flex items-center justify-between mb-1.5">
-                  <label className="text-sm font-medium text-gray-700">Password</label>
+                  <label className="text-sm font-medium text-gray-700 dark:text-slate-200">Password</label>
                   <button className="text-xs text-sky-500 hover:text-sky-600 font-medium transition-colors">
                     Forgot password?
                   </button>
@@ -151,7 +151,7 @@ export default function LoginPage({ onNavigate }) {
                     onKeyDown={handleKeyDown}
                     placeholder="••••••••"
                     disabled={loading}
-                    className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm text-gray-800 placeholder:text-gray-300 focus:outline-none focus:ring-2 focus:ring-sky-400 focus:border-transparent transition pr-20 disabled:opacity-50 disabled:bg-gray-50"
+                    className="w-full border border-gray-200 dark:border-slate-700 rounded-xl px-4 py-3 text-sm text-gray-800 dark:text-slate-100 placeholder:text-gray-300 focus:outline-none focus:ring-2 focus:ring-sky-400 focus:border-transparent transition pr-20 disabled:opacity-50 disabled:bg-gray-50"
                   />
                   <button
                     type="button"

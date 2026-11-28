@@ -145,14 +145,14 @@ export default function FormJoinInvitationPage({
       {/* ── Breadcrumb & Navigation ───────────────────────────────────── */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-xl font-bold text-gray-900 tracking-tight flex items-center gap-2">
+          <h1 className="text-xl font-bold text-gray-900 dark:text-white tracking-tight flex items-center gap-2">
             {isEditing ? 'Edit Ajakan Bergabung' : 'Tambah Ajakan Bergabung'}
           </h1>
         </div>
         <button
           type="button"
           onClick={onOpenList}
-          className="inline-flex items-center gap-2 px-3.5 py-2 border border-gray-200 bg-white text-gray-700 rounded-lg text-sm font-medium hover:bg-gray-50 transition self-start sm:self-auto shadow-sm"
+          className="inline-flex items-center gap-2 px-3.5 py-2 border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-gray-700 dark:text-slate-200 rounded-lg text-sm font-medium hover:bg-gray-50 dark:hover:bg-slate-800 dark:bg-slate-800 transition self-start sm:self-auto shadow-sm"
         >
           <List size={16} />
           Daftar Ajakan Bergabung
@@ -161,7 +161,7 @@ export default function FormJoinInvitationPage({
 
       {/* ── Banner Proteksi Non-Admin ──────────────────────────────────── */}
       {!isAdmin && (
-        <div className="p-4 rounded-xl border border-amber-200 bg-amber-50/70 text-amber-800 text-sm flex items-start gap-3">
+        <div className="p-4 rounded-xl border border-amber-200 dark:border-amber-900/50 bg-amber-50 dark:bg-amber-950/40/70 text-amber-800 dark:text-amber-300 text-sm flex items-start gap-3">
           <ShieldAlert className="w-5 h-5 flex-shrink-0 text-amber-600 mt-0.5" />
           <div>
             <p className="font-semibold">Akses Terbatas</p>
@@ -175,7 +175,7 @@ export default function FormJoinInvitationPage({
 
       {/* ── Error Banner ───────────────────────────────────────────────── */}
       {error && (
-        <div className="p-4 rounded-xl border border-red-200 bg-red-50 text-red-800 text-sm flex items-start gap-3">
+        <div className="p-4 rounded-xl border border-red-200 dark:border-red-900/50 bg-red-50 dark:bg-red-950/40 text-red-800 text-sm flex items-start gap-3">
           <AlertCircle className="w-5 h-5 flex-shrink-0 text-red-600 mt-0.5" />
           <div className="flex-1">
             <p className="font-semibold text-xs">Perhatian</p>
@@ -185,9 +185,9 @@ export default function FormJoinInvitationPage({
       )}
 
       {/* ── Form Card ──────────────────────────────────────────────────── */}
-      <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6 sm:p-8">
+      <div className="bg-white dark:bg-slate-900 rounded-xl border border-gray-100 dark:border-slate-800 shadow-sm p-6 sm:p-8">
         {loadingDetail ? (
-          <div className="p-12 text-center text-gray-500 text-sm flex flex-col items-center justify-center gap-2">
+          <div className="p-12 text-center text-gray-500 dark:text-slate-400 text-sm flex flex-col items-center justify-center gap-2">
             <div className="w-6 h-6 border-2 border-sky-600 border-t-transparent rounded-full animate-spin" />
             <span>Memuat data Ajakan Bergabung...</span>
           </div>
@@ -195,7 +195,7 @@ export default function FormJoinInvitationPage({
           <form onSubmit={handleSubmit} className="space-y-6">
             {/* Section Label */}
             <div>
-              <label className="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-2">
+              <label className="block text-xs font-semibold text-gray-700 dark:text-slate-200 uppercase tracking-wider mb-2">
                 Section Label <span className="text-red-500">*</span>
               </label>
               <input
@@ -205,16 +205,16 @@ export default function FormJoinInvitationPage({
                 onChange={(e) => updateDraft({ sectionLabel: e.target.value })}
                 maxLength={100}
                 required
-                className="w-full px-4 py-2.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-transparent"
+                className="w-full px-4 py-2.5 border border-gray-200 dark:border-slate-700 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-transparent"
               />
-              <p className="text-[11px] text-gray-400 mt-1">
+              <p className="text-[11px] text-gray-400 dark:text-slate-500 mt-1">
                 Teks label kecil yang berada tepat di atas judul section (maksimal 100 karakter).
               </p>
             </div>
 
             {/* Title */}
             <div>
-              <label className="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-2">
+              <label className="block text-xs font-semibold text-gray-700 dark:text-slate-200 uppercase tracking-wider mb-2">
                 Judul (Title) <span className="text-red-500">*</span>
               </label>
               <textarea
@@ -223,9 +223,9 @@ export default function FormJoinInvitationPage({
                 value={title}
                 onChange={(e) => updateDraft({ title: e.target.value })}
                 required
-                className="w-full px-4 py-2.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-transparent"
+                className="w-full px-4 py-2.5 border border-gray-200 dark:border-slate-700 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-transparent"
               />
-              <p className="text-[11px] text-gray-400 mt-1">
+              <p className="text-[11px] text-gray-400 dark:text-slate-500 mt-1">
                 Judul utama ajakan bergabung.
               </p>
             </div>
@@ -233,7 +233,7 @@ export default function FormJoinInvitationPage({
             {/* Grid 2 kolom: Button Text & Button URL */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-2">
+                <label className="block text-xs font-semibold text-gray-700 dark:text-slate-200 uppercase tracking-wider mb-2">
                   Teks Tombol (Button Text) <span className="text-red-500">*</span>
                 </label>
                 <input
@@ -243,15 +243,15 @@ export default function FormJoinInvitationPage({
                   onChange={(e) => updateDraft({ buttonText: e.target.value })}
                   maxLength={100}
                   required
-                  className="w-full px-4 py-2.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-transparent"
+                  className="w-full px-4 py-2.5 border border-gray-200 dark:border-slate-700 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-transparent"
                 />
-                <p className="text-[11px] text-gray-400 mt-1">
+                <p className="text-[11px] text-gray-400 dark:text-slate-500 mt-1">
                   Teks yang ditampilkan pada tombol action.
                 </p>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-2">
+                <label className="block text-xs font-semibold text-gray-700 dark:text-slate-200 uppercase tracking-wider mb-2">
                   Tautan Tombol (Button URL) <span className="text-red-500">*</span>
                 </label>
                 <input
@@ -261,9 +261,9 @@ export default function FormJoinInvitationPage({
                   onChange={(e) => updateDraft({ buttonURL: e.target.value })}
                   maxLength={255}
                   required
-                  className="w-full px-4 py-2.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-transparent"
+                  className="w-full px-4 py-2.5 border border-gray-200 dark:border-slate-700 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-transparent"
                 />
-                <p className="text-[11px] text-gray-400 mt-1">
+                <p className="text-[11px] text-gray-400 dark:text-slate-500 mt-1">
                   Rute internal (misal: /register) atau tautan URL eksternal lengkap.
                 </p>
               </div>
@@ -271,28 +271,28 @@ export default function FormJoinInvitationPage({
 
             {/* Is Active Status (Dropdown) */}
             <div>
-              <label className="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-2">
+              <label className="block text-xs font-semibold text-gray-700 dark:text-slate-200 uppercase tracking-wider mb-2">
                 Status Tampilan
               </label>
               <select
                 value={isActive ? 'true' : 'false'}
                 onChange={(e) => updateDraft({ isActive: e.target.value === 'true' })}
-                className="w-full sm:w-64 px-4 py-2.5 border border-gray-200 rounded-lg text-sm bg-white focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-transparent"
+                className="w-full sm:w-64 px-4 py-2.5 border border-gray-200 dark:border-slate-700 rounded-lg text-sm bg-white dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-transparent"
               >
                 <option value="true">Aktif (Tampilkan di Halaman)</option>
                 <option value="false">Tidak Aktif (Arsipkan / Draft)</option>
               </select>
-              <p className="text-[11px] text-gray-400 mt-1">
+              <p className="text-[11px] text-gray-400 dark:text-slate-500 mt-1">
                 Catatan: Hanya satu Ajakan Bergabung yang aktif pada satu waktu. Mengaktifkan data ini akan otomatis menonaktifkan yang lainnya.
               </p>
             </div>
 
             {/* Action Buttons */}
-            <div className="pt-4 border-t border-gray-100 flex items-center justify-end gap-3">
+            <div className="pt-4 border-t border-gray-100 dark:border-slate-800 flex items-center justify-end gap-3">
               <button
                 type="button"
                 onClick={onOpenList}
-                className="px-5 py-2.5 border border-gray-200 rounded-lg text-sm font-semibold text-gray-700 hover:bg-gray-50 transition"
+                className="px-5 py-2.5 border border-gray-200 dark:border-slate-700 rounded-lg text-sm font-semibold text-gray-700 dark:text-slate-200 hover:bg-gray-50 dark:hover:bg-slate-800 dark:bg-slate-800 transition"
               >
                 Batal
               </button>

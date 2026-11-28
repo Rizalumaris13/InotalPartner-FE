@@ -221,8 +221,8 @@ export default function AboutIntroPage({ role }) {
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <p className="mb-1 text-xs font-semibold uppercase tracking-wider text-sky-600">Tentang · Kenal Kami Lebih Dekat</p>
-          <h1 className="text-xl font-extrabold tracking-tight text-gray-900">Intro Tentang</h1>
-          <p className="mt-1 max-w-2xl text-sm leading-relaxed text-gray-500">
+          <h1 className="text-xl font-extrabold tracking-tight text-gray-900 dark:text-white">Intro Tentang</h1>
+          <p className="mt-1 max-w-2xl text-sm leading-relaxed text-gray-500 dark:text-slate-400">
             Atur label, judul, foto, kartu progres, Misi & Visi, dan tombol pada bagian “Kenal Kami Lebih Dekat” di halaman Tentang.
             Muat Ulang mengambil data server dan membuang draf yang belum disimpan.
           </p>
@@ -233,21 +233,21 @@ export default function AboutIntroPage({ role }) {
         </button>
       </div>
 
-      {notice && <p role="status" className="rounded-xl border border-sky-100 bg-sky-50 px-4 py-3 text-sm text-sky-800">{notice}</p>}
-      {error && <p role="alert" className="rounded-xl border border-red-100 bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>}
+      {notice && <p role="status" className="rounded-xl border border-sky-100 dark:border-slate-800 bg-sky-50 px-4 py-3 text-sm text-sky-800">{notice}</p>}
+      {error && <p role="alert" className="rounded-xl border border-red-100 bg-red-50 dark:bg-red-950/40 px-4 py-3 text-sm text-red-700 dark:text-red-300">{error}</p>}
 
       {load.status === 'loading' ? (
-        <p role="status" className="rounded-2xl border border-sky-100 bg-white p-8 text-sm text-gray-500">Memuat intro Tentang...</p>
+        <p role="status" className="rounded-2xl border border-sky-100 dark:border-slate-800 bg-white dark:bg-slate-900 p-8 text-sm text-gray-500 dark:text-slate-400">Memuat intro Tentang...</p>
       ) : (
         <>
-          {load.status === 'error' && <p role="alert" className="rounded-xl border border-red-100 bg-red-50 px-4 py-3 text-sm leading-relaxed text-red-700">{load.message}</p>}
+          {load.status === 'error' && <p role="alert" className="rounded-xl border border-red-100 bg-red-50 dark:bg-red-950/40 px-4 py-3 text-sm leading-relaxed text-red-700 dark:text-red-300">{load.message}</p>}
           {load.status === 'ready' && !load.record && <p className="rounded-xl bg-sky-50 px-4 py-3 text-sm text-sky-800">Intro belum diatur. Teks bawaan ditampilkan sampai perubahan disimpan.</p>}
           <form aria-label="Intro Tentang" onSubmit={save} noValidate className="grid items-start gap-5 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
             <fieldset disabled={locked} className="min-w-0 space-y-4">
               <legend className="sr-only">Isi intro Tentang</legend>
 
-              <div className="space-y-4 rounded-2xl border border-sky-100 bg-white p-5 shadow-sm">
-                <h2 className="text-sm font-bold text-gray-800">Label dan judul</h2>
+              <div className="space-y-4 rounded-2xl border border-sky-100 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-sm">
+                <h2 className="text-sm font-bold text-gray-800 dark:text-slate-100">Label dan judul</h2>
                 <EditorTextField
                   key="intro-eyebrow"
                   id="intro-eyebrow"
@@ -280,20 +280,20 @@ export default function AboutIntroPage({ role }) {
                 />
               </div>
 
-              <div className="relative space-y-3 rounded-2xl border border-sky-100 bg-white p-5 shadow-sm">
-                <h2 className="text-sm font-bold text-gray-800">Foto</h2>
+              <div className="relative space-y-3 rounded-2xl border border-sky-100 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-sm">
+                <h2 className="text-sm font-bold text-gray-800 dark:text-slate-100">Foto</h2>
                 <input id="intro-photo-file" type="file" accept="image/jpeg,image/png,image/webp"
                   aria-label="Pilih foto intro" onChange={selectFile} className="peer sr-only" />
-                <label htmlFor="intro-photo-file" className={`inline-flex items-center gap-2 rounded-xl border border-sky-100 bg-sky-50 px-3.5 py-2.5 text-xs font-semibold text-sky-700 peer-focus-visible:ring-2 peer-focus-visible:ring-sky-400 ${locked ? 'opacity-50' : 'cursor-pointer hover:bg-sky-100'}`}>
+                <label htmlFor="intro-photo-file" className={`inline-flex items-center gap-2 rounded-xl border border-sky-100 dark:border-slate-800 bg-sky-50 px-3.5 py-2.5 text-xs font-semibold text-sky-700 peer-focus-visible:ring-2 peer-focus-visible:ring-sky-400 ${locked ? 'opacity-50' : 'cursor-pointer hover:bg-sky-100'}`}>
                   <Upload size={14} aria-hidden="true" />Pilih Foto
                 </label>
                 {file && (
                   <button type="button" onClick={clearFile} aria-label="Batal pilih foto intro"
-                    className="ml-2 inline-flex items-center gap-1 rounded-lg px-2 py-2 text-xs font-semibold text-gray-500 hover:bg-gray-100">
+                    className="ml-2 inline-flex items-center gap-1 rounded-lg px-2 py-2 text-xs font-semibold text-gray-500 dark:text-slate-400 hover:bg-gray-100 dark:bg-slate-800">
                     <X size={14} aria-hidden="true" />Batal pilihan
                   </button>
                 )}
-                <p className="text-xs leading-relaxed text-gray-500">JPG, PNG, atau WEBP; maksimal 5 MB. Foto dipratinjau sekarang dan diunggah saat Simpan.</p>
+                <p className="text-xs leading-relaxed text-gray-500 dark:text-slate-400">JPG, PNG, atau WEBP; maksimal 5 MB. Foto dipratinjau sekarang dan diunggah saat Simpan.</p>
                 {file && <p className="break-all text-xs font-medium text-sky-700">{file.name} — belum diunggah</p>}
                 <EditorTextField
                   key="intro-photo_url"
@@ -316,8 +316,8 @@ export default function AboutIntroPage({ role }) {
                 />
               </div>
 
-              <div className="space-y-4 rounded-2xl border border-sky-100 bg-white p-5 shadow-sm">
-                <h2 className="text-sm font-bold text-gray-800">Kartu progres</h2>
+              <div className="space-y-4 rounded-2xl border border-sky-100 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-sm">
+                <h2 className="text-sm font-bold text-gray-800 dark:text-slate-100">Kartu progres</h2>
                 <EditorTextField
                   key="intro-progress_title"
                   id="intro-progress_title"
@@ -352,8 +352,8 @@ export default function AboutIntroPage({ role }) {
               </div>
 
               {[['mission', 'Misi'], ['vision', 'Visi']].map(([cardKey, name]) => (
-                <div key={cardKey} className="space-y-4 rounded-2xl border border-sky-100 bg-white p-5 shadow-sm">
-                  <h2 className="text-sm font-bold text-gray-800">Kartu {name}</h2>
+                <div key={cardKey} className="space-y-4 rounded-2xl border border-sky-100 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-sm">
+                  <h2 className="text-sm font-bold text-gray-800 dark:text-slate-100">Kartu {name}</h2>
                   <EditorTextField
                     key={`intro-${cardKey}-title`}
                     id={`intro-${cardKey}-title`}
@@ -385,8 +385,8 @@ export default function AboutIntroPage({ role }) {
                 </div>
               ))}
 
-              <div className="space-y-4 rounded-2xl border border-sky-100 bg-white p-5 shadow-sm">
-                <h2 className="text-sm font-bold text-gray-800">Tombol</h2>
+              <div className="space-y-4 rounded-2xl border border-sky-100 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-sm">
+                <h2 className="text-sm font-bold text-gray-800 dark:text-slate-100">Tombol</h2>
                 <EditorTextField
                   key="intro-cta_label"
                   id="intro-cta_label"
@@ -397,10 +397,10 @@ export default function AboutIntroPage({ role }) {
                   error={errors.cta_label}
                 />
                 <div>
-                  <label htmlFor="intro-cta_target" className="text-xs font-semibold text-gray-600">Halaman tujuan tombol</label>
+                  <label htmlFor="intro-cta_target" className="text-xs font-semibold text-gray-600 dark:text-slate-300">Halaman tujuan tombol</label>
                   <select id="intro-cta_target" value={form.cta_target} onChange={(event) => setField('cta_target', event.target.value)}
                     aria-invalid={Boolean(errors.cta_target)} aria-describedby={errors.cta_target ? 'intro-cta_target-error' : undefined}
-                    className="mt-2 w-full rounded-xl border border-gray-200 bg-white px-3.5 py-2.5 text-sm text-gray-800 outline-none focus:border-sky-400 focus:ring-2 focus:ring-sky-100">
+                    className="mt-2 w-full rounded-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3.5 py-2.5 text-sm text-gray-800 dark:text-slate-100 outline-none focus:border-sky-400 focus:ring-2 focus:ring-sky-100">
                     {ABOUT_INTRO_CTA_TARGETS.map((target) => <option key={target.value} value={target.value}>{target.label}</option>)}
                   </select>
                   {errors.cta_target && <p id="intro-cta_target-error" role="alert" className="mt-1 text-xs text-red-600">{errors.cta_target}</p>}
@@ -413,12 +413,12 @@ export default function AboutIntroPage({ role }) {
               </button>
             </fieldset>
 
-            <section aria-label="Pratinjau intro Tentang" className="editor-preview min-w-0 overflow-x-hidden rounded-2xl border border-sky-100 bg-white shadow-sm">
+            <section aria-label="Pratinjau intro Tentang" className="editor-preview min-w-0 overflow-x-hidden rounded-2xl border border-sky-100 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm">
               <div className="flex items-center gap-2 border-b border-sky-50 px-5 py-4">
                 <Eye size={16} aria-hidden="true" className="text-sky-500" />
-                <h2 className="text-sm font-bold text-gray-800">Pratinjau bagian</h2>
+                <h2 className="text-sm font-bold text-gray-800 dark:text-slate-100">Pratinjau bagian</h2>
               </div>
-              <p className="px-5 pt-3 text-xs leading-relaxed text-gray-500">Diskalakan dari lebar desktop 1280px, jadi proporsinya sama berapa pun lebar panel atau zoom browser.</p>
+              <p className="px-5 pt-3 text-xs leading-relaxed text-gray-500 dark:text-slate-400">Diskalakan dari lebar desktop 1280px, jadi proporsinya sama berapa pun lebar panel atau zoom browser.</p>
               <div className="max-h-[560px] overflow-y-auto">
                 <ScaledPreview>
                   <AboutIntroSection intro={previewIntro} animate={false} preview />

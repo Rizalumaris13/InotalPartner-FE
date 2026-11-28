@@ -144,7 +144,7 @@ export default function UserPage() {
   const getRoleBadge = (roleName) => {
     switch (roleName) {
       case 'super_admin':
-        return <span className="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-red-700 bg-red-100 rounded-full">Super Admin</span>;
+        return <span className="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-red-700 dark:text-red-300 bg-red-100 rounded-full">Super Admin</span>;
       case 'admin':
         return <span className="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-sky-700 bg-sky-100 rounded-full">Admin</span>;
       case 'operator':
@@ -152,7 +152,7 @@ export default function UserPage() {
       case 'company':
         return <span className="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100 rounded-full">Company</span>;
       default:
-        return <span className="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-gray-700 bg-gray-100 rounded-full">Guest</span>;
+        return <span className="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-gray-700 dark:text-slate-200 bg-gray-100 dark:bg-slate-800 rounded-full">Guest</span>;
     }
   };
 
@@ -164,23 +164,23 @@ export default function UserPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
         <div>
-          <h1 className="text-xl font-extrabold text-gray-900 tracking-tight">Manajemen Pengguna</h1>
+          <h1 className="text-xl font-extrabold text-gray-900 dark:text-white tracking-tight">Manajemen Pengguna</h1>
         </div>
       </div>
 
       {/* Content Area */}
-      <div className="bg-white border border-gray-100 rounded-xl shadow-sm flex-1 flex flex-col overflow-hidden">
+      <div className="bg-white dark:bg-slate-900 border border-gray-100 dark:border-slate-800 rounded-xl shadow-sm flex-1 flex flex-col overflow-hidden">
         
         {/* Toolbar */}
-        <div className="p-4 border-b border-gray-100 flex items-center justify-between gap-4">
+        <div className="p-4 border-b border-gray-100 dark:border-slate-800 flex items-center justify-between gap-4">
           <div className="relative max-w-sm w-full">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" size={16} />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 dark:text-slate-500" size={16} />
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Cari user..."
-              className="w-full pl-9 pr-4 py-2 bg-gray-50 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:bg-white transition-colors"
+              className="w-full pl-9 pr-4 py-2 bg-gray-50 dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:bg-white dark:bg-slate-900 transition-colors"
             />
           </div>
         </div>
@@ -195,18 +195,18 @@ export default function UserPage() {
               <p className="text-sm font-medium">{error}</p>
             </div>
           ) : users.length === 0 ? (
-            <div className="flex flex-col items-center justify-center h-40 text-gray-400 gap-2">
+            <div className="flex flex-col items-center justify-center h-40 text-gray-400 dark:text-slate-500 gap-2">
               <AlertCircle size={32} />
               <p className="text-sm">Belum ada data user.</p>
             </div>
           ) : (
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="bg-gray-50/50 border-b border-gray-100">
-                  <th className="px-6 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wider">Nama Lengkap</th>
-                  <th className="px-6 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wider">Perusahaan</th>
-                  <th className="px-6 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wider">Role</th>
-                  {canManage && <th className="px-6 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wider text-right">Aksi</th>}
+                <tr className="bg-gray-50 dark:bg-slate-800/50 border-b border-gray-100 dark:border-slate-800">
+                  <th className="px-6 py-3 text-xs font-semibold text-gray-500 dark:text-slate-400 uppercase tracking-wider">Nama Lengkap</th>
+                  <th className="px-6 py-3 text-xs font-semibold text-gray-500 dark:text-slate-400 uppercase tracking-wider">Perusahaan</th>
+                  <th className="px-6 py-3 text-xs font-semibold text-gray-500 dark:text-slate-400 uppercase tracking-wider">Role</th>
+                  {canManage && <th className="px-6 py-3 text-xs font-semibold text-gray-500 dark:text-slate-400 uppercase tracking-wider text-right">Aksi</th>}
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-50">
@@ -224,12 +224,12 @@ export default function UserPage() {
                             {u.full_name?.slice(0, 2).toUpperCase() || '??'}
                           </div>
                           <div>
-                            <p className="text-sm font-medium text-gray-900">{u.full_name}</p>
-                            <p className="text-xs text-gray-500">{u.email}</p>
+                            <p className="text-sm font-medium text-gray-900 dark:text-white">{u.full_name}</p>
+                            <p className="text-xs text-gray-500 dark:text-slate-400">{u.email}</p>
                           </div>
                         </div>
                       </td>
-                      <td className="px-6 py-4 text-sm text-gray-600">
+                      <td className="px-6 py-4 text-sm text-gray-600 dark:text-slate-300">
                         {u.company || <span className="text-gray-300 italic">-</span>}
                       </td>
                       <td className="px-6 py-4">
@@ -243,7 +243,7 @@ export default function UserPage() {
                             className={`p-1.5 rounded-lg transition-colors ${
                               isProtected
                                 ? 'text-gray-300 cursor-not-allowed'
-                                : 'text-gray-400 hover:text-sky-500 hover:bg-sky-50'
+                                : 'text-gray-400 dark:text-slate-500 hover:text-sky-500 hover:bg-sky-50'
                             }`}
                             title={isProtected ? "Tidak memiliki izin untuk mengubah akun ini" : "Edit Role User"}
                             disabled={isProtected}
@@ -255,7 +255,7 @@ export default function UserPage() {
                             className={`p-1.5 rounded-lg transition-colors ${
                               isProtected
                                 ? 'text-gray-300 cursor-not-allowed'
-                                : 'text-gray-400 hover:text-red-500 hover:bg-red-50'
+                                : 'text-gray-400 dark:text-slate-500 hover:text-red-500 hover:bg-red-50 dark:bg-red-950/40'
                             }`}
                             title={isProtected ? "Tidak memiliki izin untuk menghapus akun ini" : "Hapus User"}
                             disabled={isProtected}
@@ -274,22 +274,22 @@ export default function UserPage() {
 
         {/* Pagination */}
         {!loading && !error && totalPages > 1 && (
-          <div className="p-4 border-t border-gray-100 flex items-center justify-between bg-gray-50/50">
-            <span className="text-xs text-gray-500">
-              Halaman <span className="font-semibold text-gray-700">{page}</span> dari <span className="font-semibold text-gray-700">{totalPages}</span>
+          <div className="p-4 border-t border-gray-100 dark:border-slate-800 flex items-center justify-between bg-gray-50 dark:bg-slate-800/50">
+            <span className="text-xs text-gray-500 dark:text-slate-400">
+              Halaman <span className="font-semibold text-gray-700 dark:text-slate-200">{page}</span> dari <span className="font-semibold text-gray-700 dark:text-slate-200">{totalPages}</span>
             </span>
             <div className="flex gap-1">
               <button 
                 onClick={() => setPage(p => Math.max(1, p - 1))}
                 disabled={page === 1}
-                className="px-3 py-1 text-xs font-medium text-gray-600 bg-white border border-gray-200 rounded hover:bg-gray-50 disabled:opacity-50"
+                className="px-3 py-1 text-xs font-medium text-gray-600 dark:text-slate-300 bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-700 rounded hover:bg-gray-50 dark:hover:bg-slate-800 dark:bg-slate-800 disabled:opacity-50"
               >
                 Prev
               </button>
               <button 
                 onClick={() => setPage(p => Math.min(totalPages, p + 1))}
                 disabled={page === totalPages}
-                className="px-3 py-1 text-xs font-medium text-gray-600 bg-white border border-gray-200 rounded hover:bg-gray-50 disabled:opacity-50"
+                className="px-3 py-1 text-xs font-medium text-gray-600 dark:text-slate-300 bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-700 rounded hover:bg-gray-50 dark:hover:bg-slate-800 dark:bg-slate-800 disabled:opacity-50"
               >
                 Next
               </button>
@@ -301,26 +301,26 @@ export default function UserPage() {
       {/* Modal Edit Role */}
       {editingUser !== null && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm">
-          <div className="bg-white rounded-xl shadow-xl w-full max-w-sm overflow-hidden animate-in fade-in zoom-in-95 duration-200">
-            <div className="px-6 py-4 border-b border-gray-100">
-              <h2 className="text-lg font-bold text-gray-800">Ubah Role User</h2>
+          <div className="bg-white dark:bg-slate-900 rounded-xl shadow-xl w-full max-w-sm overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+            <div className="px-6 py-4 border-b border-gray-100 dark:border-slate-800">
+              <h2 className="text-lg font-bold text-gray-800 dark:text-slate-100">Ubah Role User</h2>
             </div>
             
             <form onSubmit={handleUpdateRole} className="p-6">
               <div className="space-y-4">
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">Pengguna</label>
-                  <div className="w-full px-3 py-2 bg-gray-50 border border-gray-200 rounded-lg text-sm text-gray-500 cursor-not-allowed">
+                  <label className="block text-sm font-medium text-gray-700 dark:text-slate-200 mb-1">Pengguna</label>
+                  <div className="w-full px-3 py-2 bg-gray-50 dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-lg text-sm text-gray-500 dark:text-slate-400 cursor-not-allowed">
                     {editingUser.full_name} ({editingUser.email})
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">Role Baru</label>
+                  <label className="block text-sm font-medium text-gray-700 dark:text-slate-200 mb-1">Role Baru</label>
                   <select
                     value={newRole}
                     onChange={(e) => setNewRole(e.target.value)}
-                    className="w-full px-3 py-2 bg-white border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-sky-500"
+                    className="w-full px-3 py-2 bg-white dark:bg-slate-900 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-sky-500"
                   >
                     {role === 'super_admin' && (
                       <option value="super_admin">Super Admin</option>
@@ -337,7 +337,7 @@ export default function UserPage() {
                 <button 
                   type="button" 
                   onClick={closeEditModal} 
-                  className="px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors"
+                  className="px-4 py-2 text-sm font-medium text-gray-700 dark:text-slate-200 bg-white dark:bg-slate-900 border border-gray-300 rounded-lg hover:bg-gray-50 dark:hover:bg-slate-800 dark:bg-slate-800 transition-colors"
                 >
                   Batal
                 </button>

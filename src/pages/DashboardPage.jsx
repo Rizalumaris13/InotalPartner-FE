@@ -136,8 +136,8 @@ export default function DashboardPage({ onNavigate, initialSubPage = null }) {
         return (
           <>
             <div className="mb-6">
-              <h1 className="text-xl font-extrabold text-gray-900 tracking-tight">Dashboard Overview</h1>
-              <p className="text-sm text-gray-400 mt-0.5">Monitor partnership activities and ongoing projects.</p>
+              <h1 className="text-xl font-extrabold text-gray-900 dark:text-white tracking-tight">Dashboard Overview</h1>
+              <p className="text-sm text-gray-400 dark:text-slate-500 mt-0.5">Monitor partnership activities and ongoing projects.</p>
             </div>
 
             <div className="grid grid-cols-1 xl:grid-cols-5 gap-5 mb-5">
@@ -428,7 +428,7 @@ export default function DashboardPage({ onNavigate, initialSubPage = null }) {
   }
 
   return (
-    <div className="flex h-screen bg-slate-50 font-sans overflow-hidden">
+    <div className="flex h-screen bg-slate-50 dark:bg-slate-950 font-sans overflow-hidden transition-colors duration-200">
       
       <Sidebar 
         user={user} 
@@ -448,7 +448,7 @@ export default function DashboardPage({ onNavigate, initialSubPage = null }) {
           onNavigate={onNavigate}
         />
 
-        <main className="flex-1 overflow-y-auto p-5 lg:p-6">
+        <main className="flex-1 overflow-y-auto p-5 lg:p-6 bg-slate-50 dark:bg-slate-950 text-gray-900 dark:text-slate-100 transition-colors duration-200">
           {renderContent()}
         </main>
       </div>

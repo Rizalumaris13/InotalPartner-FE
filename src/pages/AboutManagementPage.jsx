@@ -234,28 +234,28 @@ export default function AboutManagementPage({ onNavigate, onSelectNav, role }) {
   return (
     <div className="w-full space-y-6">
       {/* ── A. Header ──────────────────────────────────────────────────────── */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-gray-100">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-gray-100 dark:border-slate-800">
         <div>
-          <nav className="flex items-center gap-1.5 text-xs text-gray-500 mb-1" aria-label="Breadcrumb">
+          <nav className="flex items-center gap-1.5 text-xs text-gray-500 dark:text-slate-400 mb-1" aria-label="Breadcrumb">
             <button
               type="button"
               onClick={() => onSelectNav?.('dashboard')}
-              className="hover:text-gray-900 transition-colors"
+              className="hover:text-gray-900 dark:text-white transition-colors"
             >
               Dashboard
             </button>
-            <ChevronRight size={12} className="text-gray-400" />
-            <span className="text-gray-900 font-medium">About</span>
+            <ChevronRight size={12} className="text-gray-400 dark:text-slate-500" />
+            <span className="text-gray-900 dark:text-white font-medium">About</span>
           </nav>
-          <h1 className="text-xl sm:text-2xl font-bold text-gray-900 tracking-tight">About</h1>
+          <h1 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white tracking-tight">About</h1>
         </div>
 
         <button
           type="button"
           onClick={() => onNavigate?.('tentang')}
-          className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-gray-200 bg-white text-xs font-semibold text-gray-700 hover:bg-gray-50 hover:text-gray-900 transition-colors shadow-xs self-start sm:self-auto cursor-pointer"
+          className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-semibold text-gray-700 dark:text-slate-200 hover:bg-gray-50 dark:hover:bg-slate-800 dark:bg-slate-800 hover:text-gray-900 dark:text-white transition-colors shadow-xs self-start sm:self-auto cursor-pointer"
         >
-          <ExternalLink size={14} className="text-gray-500" />
+          <ExternalLink size={14} className="text-gray-500 dark:text-slate-400" />
           <span>Lihat Halaman Publik</span>
         </button>
       </div>
@@ -269,7 +269,7 @@ export default function AboutManagementPage({ onNavigate, onSelectNav, role }) {
               key={item.key}
               type="button"
               onClick={() => onSelectNav?.(item.key)}
-              className="group relative flex flex-col justify-between p-4 bg-white rounded-xl border border-gray-100 shadow-xs hover:border-sky-200 hover:shadow-sm transition-all duration-200 text-left cursor-pointer min-h-[128px]"
+              className="group relative flex flex-col justify-between p-4 bg-white dark:bg-slate-900 rounded-xl border border-gray-100 dark:border-slate-800 shadow-xs hover:border-sky-200 hover:shadow-sm transition-all duration-200 text-left cursor-pointer min-h-[128px]"
             >
               <div>
                 <div className="flex items-center justify-between mb-3">
@@ -278,10 +278,10 @@ export default function AboutManagementPage({ onNavigate, onSelectNav, role }) {
                   </div>
                   <ChevronRight size={14} className="text-gray-300 group-hover:text-sky-500 transition-colors" />
                 </div>
-                <h2 className="text-sm font-semibold text-gray-900 group-hover:text-sky-600 transition-colors">
+                <h2 className="text-sm font-semibold text-gray-900 dark:text-white group-hover:text-sky-600 transition-colors">
                   {item.title}
                 </h2>
-                <p className="text-xs text-gray-500 mt-1 line-clamp-2 leading-relaxed">
+                <p className="text-xs text-gray-500 dark:text-slate-400 mt-1 line-clamp-2 leading-relaxed">
                   {item.description}
                 </p>
               </div>
@@ -291,18 +291,18 @@ export default function AboutManagementPage({ onNavigate, onSelectNav, role }) {
       </div>
 
       {/* ── C. Pengaturan Banner About ─────────────────────────────────────── */}
-      <div className="bg-white rounded-xl border border-gray-100 shadow-xs overflow-hidden">
-        <div className="px-5 py-4 border-b border-gray-100 flex items-center justify-between">
-          <h2 className="text-base font-semibold text-gray-900">Banner About</h2>
+      <div className="bg-white dark:bg-slate-900 rounded-xl border border-gray-100 dark:border-slate-800 shadow-xs overflow-hidden">
+        <div className="px-5 py-4 border-b border-gray-100 dark:border-slate-800 flex items-center justify-between">
+          <h2 className="text-base font-semibold text-gray-900 dark:text-white">Banner About</h2>
           {loading && (
-            <span className="text-xs text-gray-400 flex items-center gap-1.5">
+            <span className="text-xs text-gray-400 dark:text-slate-500 flex items-center gap-1.5">
               <RefreshCw size={12} className="animate-spin" /> Memuat data...
             </span>
           )}
         </div>
 
         {notice && (
-          <div className="mx-5 mt-4 p-3.5 rounded-lg bg-emerald-50 border border-emerald-100 flex items-center gap-2.5 text-xs text-emerald-800">
+          <div className="mx-5 mt-4 p-3.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-100 flex items-center gap-2.5 text-xs text-emerald-800 dark:text-emerald-300">
             <CheckCircle2 size={16} className="text-emerald-600 shrink-0" />
             <span>{notice}</span>
           </div>
@@ -319,8 +319,8 @@ export default function AboutManagementPage({ onNavigate, onSelectNav, role }) {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
             {/* Kolom Kiri: Upload & Preview Gambar */}
             <div className="lg:col-span-5 space-y-3.5">
-              <label className="block text-xs font-semibold text-gray-700">Preview Gambar Banner</label>
-              <div className="relative aspect-[16/9] w-full rounded-xl border border-gray-200 bg-gray-50 overflow-hidden flex items-center justify-center">
+              <label className="block text-xs font-semibold text-gray-700 dark:text-slate-200">Preview Gambar Banner</label>
+              <div className="relative aspect-[16/9] w-full rounded-xl border border-gray-200 dark:border-slate-700 bg-gray-50 dark:bg-slate-800 overflow-hidden flex items-center justify-center">
                 {form.image_url ? (
                   <img
                     src={resolveImageUrl(form.image_url)}
@@ -332,16 +332,16 @@ export default function AboutManagementPage({ onNavigate, onSelectNav, role }) {
                     }}
                   />
                 ) : (
-                  <div className="flex flex-col items-center gap-2 text-gray-400">
+                  <div className="flex flex-col items-center gap-2 text-gray-400 dark:text-slate-500">
                     <ImageIcon size={32} strokeWidth={1.5} />
                     <span className="text-xs">Belum ada gambar</span>
                   </div>
                 )}
 
                 {uploading && (
-                  <div className="absolute inset-0 bg-white/80 backdrop-blur-xs flex flex-col items-center justify-center gap-2">
+                  <div className="absolute inset-0 bg-white dark:bg-slate-900/80 backdrop-blur-xs flex flex-col items-center justify-center gap-2">
                     <RefreshCw size={20} className="animate-spin text-sky-600" />
-                    <span className="text-xs font-medium text-gray-700">Mengunggah gambar...</span>
+                    <span className="text-xs font-medium text-gray-700 dark:text-slate-200">Mengunggah gambar...</span>
                   </div>
                 )}
               </div>
@@ -365,7 +365,7 @@ export default function AboutManagementPage({ onNavigate, onSelectNav, role }) {
                 </button>
               </div>
 
-              <div className="text-[11px] text-gray-400 leading-relaxed">
+              <div className="text-[11px] text-gray-400 dark:text-slate-500 leading-relaxed">
                 Format yang diperbolehkan: JPG, PNG, atau WEBP. Maksimal 5 MB.
               </div>
 
@@ -380,7 +380,7 @@ export default function AboutManagementPage({ onNavigate, onSelectNav, role }) {
             {/* Kolom Kanan: Form Field */}
             <div className="lg:col-span-7 space-y-4">
               <div>
-                <label className="block text-xs font-semibold text-gray-700 mb-1.5">
+                <label className="block text-xs font-semibold text-gray-700 dark:text-slate-200 mb-1.5">
                   Label / Subtitle <span className="text-rose-500">*</span>
                 </label>
                 <input
@@ -388,13 +388,13 @@ export default function AboutManagementPage({ onNavigate, onSelectNav, role }) {
                   value={form.label}
                   onChange={(e) => handleFieldChange('label', e.target.value)}
                   placeholder="Contoh: Siapa Kami — Sejak 2019"
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-xs text-gray-900 placeholder:text-gray-400 focus:outline-hidden focus:border-sky-500 focus:ring-1 focus:ring-sky-500 transition-colors"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 dark:border-slate-700 text-xs text-gray-900 dark:text-white placeholder:text-gray-400 dark:text-slate-500 focus:outline-hidden focus:border-sky-500 focus:ring-1 focus:ring-sky-500 transition-colors"
                 />
                 {errors.label && <p className="text-xs text-rose-600 mt-1">{errors.label}</p>}
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-gray-700 mb-1.5">
+                <label className="block text-xs font-semibold text-gray-700 dark:text-slate-200 mb-1.5">
                   Judul Banner <span className="text-rose-500">*</span>
                 </label>
                 <input
@@ -402,13 +402,13 @@ export default function AboutManagementPage({ onNavigate, onSelectNav, role }) {
                   value={form.title}
                   onChange={(e) => handleFieldChange('title', e.target.value)}
                   placeholder="Contoh: Tentang Kami"
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-xs text-gray-900 placeholder:text-gray-400 focus:outline-hidden focus:border-sky-500 focus:ring-1 focus:ring-sky-500 transition-colors"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 dark:border-slate-700 text-xs text-gray-900 dark:text-white placeholder:text-gray-400 dark:text-slate-500 focus:outline-hidden focus:border-sky-500 focus:ring-1 focus:ring-sky-500 transition-colors"
                 />
                 {errors.title && <p className="text-xs text-rose-600 mt-1">{errors.title}</p>}
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-gray-700 mb-1.5">
+                <label className="block text-xs font-semibold text-gray-700 dark:text-slate-200 mb-1.5">
                   Deskripsi Banner <span className="text-rose-500">*</span>
                 </label>
                 <textarea
@@ -416,7 +416,7 @@ export default function AboutManagementPage({ onNavigate, onSelectNav, role }) {
                   value={form.description}
                   onChange={(e) => handleFieldChange('description', e.target.value)}
                   placeholder="Deskripsi singkat mengenai ekosistem dan perusahaan..."
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-xs text-gray-900 placeholder:text-gray-400 focus:outline-hidden focus:border-sky-500 focus:ring-1 focus:ring-sky-500 transition-colors resize-none"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 dark:border-slate-700 text-xs text-gray-900 dark:text-white placeholder:text-gray-400 dark:text-slate-500 focus:outline-hidden focus:border-sky-500 focus:ring-1 focus:ring-sky-500 transition-colors resize-none"
                 />
                 {errors.description && <p className="text-xs text-rose-600 mt-1">{errors.description}</p>}
               </div>
@@ -424,8 +424,8 @@ export default function AboutManagementPage({ onNavigate, onSelectNav, role }) {
               {/* Toggle Status Aktif/Nonaktif */}
               <div className="flex items-center justify-between pt-2">
                 <div>
-                  <span className="text-xs font-semibold text-gray-700">Status Banner</span>
-                  <p className="text-[11px] text-gray-400">Aktifkan untuk menampilkan banner pada halaman Tentang.</p>
+                  <span className="text-xs font-semibold text-gray-700 dark:text-slate-200">Status Banner</span>
+                  <p className="text-[11px] text-gray-400 dark:text-slate-500">Aktifkan untuk menampilkan banner pada halaman Tentang.</p>
                 </div>
                 <button
                   type="button"
@@ -435,7 +435,7 @@ export default function AboutManagementPage({ onNavigate, onSelectNav, role }) {
                   }`}
                 >
                   <span
-                    className={`pointer-events-none inline-block h-4 w-4 transform rounded-full bg-white shadow-xs ring-0 transition duration-200 ease-in-out ${
+                    className={`pointer-events-none inline-block h-4 w-4 transform rounded-full bg-white dark:bg-slate-900 shadow-xs ring-0 transition duration-200 ease-in-out ${
                       form.is_active ? 'translate-x-5' : 'translate-x-0'
                     }`}
                   />
@@ -445,14 +445,14 @@ export default function AboutManagementPage({ onNavigate, onSelectNav, role }) {
           </div>
 
           {/* Bagian Bawah: Aksi Simpan & Reset */}
-          <div className="pt-4 border-t border-gray-100 flex items-center justify-end gap-2.5">
+          <div className="pt-4 border-t border-gray-100 dark:border-slate-800 flex items-center justify-end gap-2.5">
             <button
               type="button"
               onClick={handleReset}
               disabled={saving || uploading}
-              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-gray-200 text-xs font-semibold text-gray-700 hover:bg-gray-50 transition-colors disabled:opacity-50 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-gray-200 dark:border-slate-700 text-xs font-semibold text-gray-700 dark:text-slate-200 hover:bg-gray-50 dark:hover:bg-slate-800 dark:bg-slate-800 transition-colors disabled:opacity-50 cursor-pointer"
             >
-              <RotateCcw size={14} className="text-gray-500" />
+              <RotateCcw size={14} className="text-gray-500 dark:text-slate-400" />
               <span>Reset</span>
             </button>
 

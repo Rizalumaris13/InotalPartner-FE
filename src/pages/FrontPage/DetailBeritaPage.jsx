@@ -258,7 +258,7 @@ export default function DetailBeritaPage({
   if (loading) {
     return (
       <div
-        className="min-h-screen bg-white text-[#0c4a6e]"
+        className="min-h-screen bg-white dark:bg-slate-900 text-[#0c4a6e]"
         style={{
           fontFamily:
             "'Mona Sans', system-ui, sans-serif",
@@ -272,9 +272,9 @@ export default function DetailBeritaPage({
         </div>
 
         <div className="max-w-7xl mx-auto px-6 py-12 md:py-16 text-center">
-          <div className="mx-auto mb-4 h-8 w-8 animate-spin rounded-full border-2 border-gray-200 border-t-[#0284c7]" />
+          <div className="mx-auto mb-4 h-8 w-8 animate-spin rounded-full border-2 border-gray-200 dark:border-slate-700 border-t-[#0284c7]" />
 
-          <p className="text-sm text-gray-400">
+          <p className="text-sm text-gray-400 dark:text-slate-400">
             Memuat berita...
           </p>
         </div>
@@ -285,7 +285,7 @@ export default function DetailBeritaPage({
   if (error || !news) {
     return (
       <div
-        className="min-h-screen bg-white text-[#0c4a6e]"
+        className="min-h-screen bg-white dark:bg-slate-900 text-[#0c4a6e]"
         style={{
           fontFamily:
             "'Mona Sans', system-ui, sans-serif",
@@ -303,7 +303,7 @@ export default function DetailBeritaPage({
             Berita Tidak Ditemukan
           </h1>
 
-          <p className="text-gray-500 mb-8">
+          <p className="text-gray-500 dark:text-slate-400 mb-8">
             {error}
           </p>
 
@@ -338,7 +338,7 @@ export default function DetailBeritaPage({
 
   return (
     <div
-      className="min-h-screen bg-white text-[#0c4a6e]"
+      className="min-h-screen bg-white dark:bg-slate-900 text-[#0c4a6e]"
       style={{
         fontFamily:
           "'Mona Sans', system-ui, sans-serif",
@@ -379,7 +379,7 @@ export default function DetailBeritaPage({
                             return (
                             <span
                                 key={item?.id ?? `${name}-${index}`}
-                                className="inline-flex items-center rounded-full bg-sky-50 border border-sky-100 px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-[#0284c7]"
+                                className="inline-flex items-center rounded-full bg-sky-50 dark:bg-sky-950/40 border border-sky-100 dark:border-slate-800 px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-[#0284c7]"
                             >
                                 {name}
                             </span>
@@ -387,7 +387,7 @@ export default function DetailBeritaPage({
                         })}
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-2 text-sm text-gray-500">
+                    <div className="flex flex-wrap items-center gap-2 text-sm text-gray-500 dark:text-slate-400">
                         <Clock size={15} />
 
                         <span>
@@ -466,7 +466,7 @@ export default function DetailBeritaPage({
             />
 
             {Array.isArray(news.tags) && news.tags.length > 0 && (
-                <div className="mt-10 pt-6 border-t border-gray-200">
+                <div className="mt-10 pt-6 border-t border-gray-200 dark:border-slate-700">
                 <h2 className="text-sm font-bold text-[#0c4a6e] mb-3">
                     Tags
                 </h2>
@@ -483,7 +483,7 @@ export default function DetailBeritaPage({
                     return (
                         <span
                         key={tag.id ?? `${tagName}-${index}`}
-                        className="inline-flex items-center rounded-full bg-sky-50 border border-sky-100 px-3 py-1.5 text-sm font-medium text-[#0284c7]"
+                        className="inline-flex items-center rounded-full bg-sky-50 dark:bg-sky-950/40 border border-sky-100 dark:border-slate-800 px-3 py-1.5 text-sm font-medium text-[#0284c7]"
                         >
                         #{tagName.replace(/^#/, '')}
                         </span>
@@ -496,7 +496,7 @@ export default function DetailBeritaPage({
             </article>
 
             <aside className="min-w-0 w-full max-w-3xl mx-auto xl:max-w-none xl:sticky xl:top-24 xl:self-start">
-            <div className="border border-gray-200 rounded-2xl overflow-hidden bg-white">
+            <div className="border border-gray-200 dark:border-slate-700 rounded-2xl overflow-hidden bg-white dark:bg-slate-900">
 
                 <div className="bg-[#0c4a6e] px-5 py-4">
                 <h2 className="text-white font-extrabold text-sm">
@@ -509,7 +509,7 @@ export default function DetailBeritaPage({
 
                 <div>
                 {relatedPosts.length === 0 ? (
-                    <div className="p-5 text-sm text-gray-400">
+                    <div className="p-5 text-sm text-gray-400 dark:text-slate-400">
                     Belum ada artikel terkait.
                     </div>
                 ) : (
@@ -527,7 +527,7 @@ export default function DetailBeritaPage({
                             onNavigate?.(`berita/${post.slug}`);
                             }
                         }}
-                        className="w-full text-left border-b border-gray-100 last:border-b-0 p-4 hover:bg-sky-50 transition"
+                        className="w-full text-left border-b border-gray-100 dark:border-slate-800 last:border-b-0 p-4 hover:bg-sky-50 dark:bg-sky-950/40 transition"
                         >
                         <div className="flex gap-3">
                             {postImage ? (
@@ -552,7 +552,7 @@ export default function DetailBeritaPage({
                             </h3>
 
                             {Number(post.view_count || 0) > 0 && (
-                                <div className="flex items-center gap-1 mt-2 text-[10px] text-gray-400">
+                                <div className="flex items-center gap-1 mt-2 text-[10px] text-gray-400 dark:text-slate-400">
                                 <Eye size={11} />
                                 <span>
                                     {formatViewCount(post.view_count)} views

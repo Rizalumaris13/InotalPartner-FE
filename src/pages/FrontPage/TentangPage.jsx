@@ -44,7 +44,7 @@ const team = [
 
 function SubTitle({ children }) {
   return (
-    <span className="inline-flex items-center gap-1 text-[12px] font-bold tracking-[0.14em] uppercase text-[#0c4a6e] border border-dashed border-gray-300 rounded-md px-5 py-2.5 mb-6 bg-white">
+    <span className="inline-flex items-center gap-1 text-[12px] font-bold tracking-[0.14em] uppercase text-[#0c4a6e] border border-dashed border-gray-300 dark:border-slate-700 rounded-md px-5 py-2.5 mb-6 bg-white dark:bg-slate-900">
       {children}
     </span>
   )
@@ -61,7 +61,7 @@ function PillButton({ children, onClick, dark = false }) {
       }`}
     >
       <span>{children}</span>
-      <span className="w-9 h-9 rounded-full bg-white text-sky-600 flex items-center justify-center transition-transform duration-300 group-hover:rotate-[-45deg]">
+      <span className="w-9 h-9 rounded-full bg-white dark:bg-slate-900 text-sky-600 flex items-center justify-center transition-transform duration-300 group-hover:rotate-[-45deg]">
         <ArrowRight size={16} strokeWidth={2.5} />
       </span>
     </button>
@@ -165,7 +165,7 @@ function VideoProfile({ video, loading }) {
     return (
       <div className="relative rounded-2xl overflow-hidden bg-[#0c4a6e] min-h-[220px] sm:min-h-[260px] w-full flex items-center justify-center p-6 md:p-8 border border-white/10">
         <div className="text-center text-white/70 max-w-sm space-y-2">
-          <div className="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center mx-auto text-sky-400">
+          <div className="w-12 h-12 rounded-full bg-white dark:bg-slate-900/10 flex items-center justify-center mx-auto text-sky-400">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18" />
               <line x1="7" y1="2" x2="7" y2="22" />
@@ -225,8 +225,8 @@ function VideoProfile({ video, loading }) {
                   className="group absolute inset-0 flex items-center justify-center cursor-pointer"
                 >
                   <span className="absolute w-[104px] h-[104px] rounded-full border border-white/25 transition-transform duration-500 group-hover:scale-110" />
-                  <span className="absolute w-[78px] h-[78px] rounded-full bg-white/10 backdrop-blur-sm transition-transform duration-500 group-hover:scale-110" />
-                  <span className="relative grid place-items-center w-[64px] h-[64px] rounded-full bg-white shadow-[0_18px_40px_rgba(0,0,0,0.35)] transition-transform duration-300 group-hover:scale-[1.06]">
+                  <span className="absolute w-[78px] h-[78px] rounded-full bg-white dark:bg-slate-900/10 backdrop-blur-sm transition-transform duration-500 group-hover:scale-110" />
+                  <span className="relative grid place-items-center w-[64px] h-[64px] rounded-full bg-white dark:bg-slate-900 shadow-[0_18px_40px_rgba(0,0,0,0.35)] transition-transform duration-300 group-hover:scale-[1.06]">
                     <svg width="18" height="22" viewBox="0 0 18 22" fill="#0c4a6e" aria-hidden="true">
                       <path d="M17 10.05 1.7 20.9A1 1 0 0 1 0 20V2a1 1 0 0 1 1.7-.9L17 11.95a1 1 0 0 1 0 1.7Z" />
                     </svg>
@@ -239,7 +239,7 @@ function VideoProfile({ video, loading }) {
                   rel="noopener noreferrer"
                   className="group absolute inset-0 flex items-center justify-center cursor-pointer"
                 >
-                  <span className="relative grid place-items-center w-[64px] h-[64px] rounded-full bg-white shadow-[0_18px_40px_rgba(0,0,0,0.35)] transition-transform duration-300 group-hover:scale-[1.06]">
+                  <span className="relative grid place-items-center w-[64px] h-[64px] rounded-full bg-white dark:bg-slate-900 shadow-[0_18px_40px_rgba(0,0,0,0.35)] transition-transform duration-300 group-hover:scale-[1.06]">
                     <svg width="18" height="22" viewBox="0 0 18 22" fill="#0c4a6e" aria-hidden="true">
                       <path d="M17 10.05 1.7 20.9A1 1 0 0 1 0 20V2a1 1 0 0 1 1.7-.9L17 11.95a1 1 0 0 1 0 1.7Z" />
                     </svg>
@@ -304,7 +304,7 @@ function StatCard({ icon, value, decimals, suffix, label, note, index }) {
   return (
     <div
       ref={ref}
-      className="group relative h-full bg-white border border-gray-200/80 rounded-xl p-6 overflow-hidden hover:border-[#0284c7]/50 transition-colors duration-300"
+      className="group relative h-full bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-700/80 rounded-xl p-6 overflow-hidden hover:border-[#0284c7]/50 transition-colors duration-300"
     >
       <span className="absolute left-0 top-0 h-full w-1 bg-sky-500 origin-top scale-y-0 transition-transform duration-500 group-hover:scale-y-100" />
       <div className="flex items-start justify-between gap-4 mb-6">
@@ -515,7 +515,7 @@ export default function TentangPage({ onNavigate }) {
   }
 
   return (
-    <div className="min-h-screen bg-white text-[#0c4a6e]" style={{ fontFamily: "'Mona Sans', system-ui, sans-serif" }}>
+    <div className="min-h-screen bg-white dark:bg-slate-900 text-[#0c4a6e]" style={{ fontFamily: "'Mona Sans', system-ui, sans-serif" }}>
 
       <div className="h-[68px]">
         <PublicNavbar onNavigate={onNavigate} activePage="tentang" />
@@ -558,7 +558,7 @@ export default function TentangPage({ onNavigate }) {
                         <DynamicHighlightIcon name={item.icon} size={20} />
                       </span>
                       <div>
-                        <h3 className="font-bold text-[15.5px] mb-1.5 text-gray-900">{item.title}</h3>
+                        <h3 className="font-bold text-[15.5px] mb-1.5 text-gray-900 dark:text-white">{item.title}</h3>
                         <p className="text-[13.5px] leading-relaxed text-[#364e52]">{item.description}</p>
                       </div>
                     </div>
@@ -595,7 +595,7 @@ export default function TentangPage({ onNavigate }) {
             return (
               <Reveal key={member.id || memberName || i} delay={i * 90} className={i % 2 === 1 ? 'lg:mt-10' : ''}>
                 <div className="group">
-                  <div className="relative rounded-xl overflow-hidden mb-4 bg-gray-100 aspect-[3/4] flex items-center justify-center">
+                  <div className="relative rounded-xl overflow-hidden mb-4 bg-gray-100 dark:bg-slate-800 aspect-[3/4] flex items-center justify-center">
                     {photoSrc ? (
                       <img
                         src={photoSrc}
@@ -610,11 +610,11 @@ export default function TentangPage({ onNavigate }) {
                         }}
                       />
                     ) : null}
-                    <div className={`w-full h-full items-center justify-center bg-gray-100 text-gray-400 ${photoSrc ? 'hidden' : 'flex'}`}>
-                      <User size={48} className="text-gray-400" />
+                    <div className={`w-full h-full items-center justify-center bg-gray-100 dark:bg-slate-800 text-gray-400 dark:text-slate-400 ${photoSrc ? 'hidden' : 'flex'}`}>
+                      <User size={48} className="text-gray-400 dark:text-slate-400" />
                     </div>
                     {memberRole && (
-                      <div className="absolute left-3 bottom-3 bg-white/95 backdrop-blur rounded-md px-2.5 py-1.5 text-[11px] font-bold text-[#0c4a6e] translate-y-2 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+                      <div className="absolute left-3 bottom-3 bg-white dark:bg-slate-900/95 backdrop-blur rounded-md px-2.5 py-1.5 text-[11px] font-bold text-[#0c4a6e] translate-y-2 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
                         {memberRole}
                       </div>
                     )}
@@ -646,19 +646,19 @@ export default function TentangPage({ onNavigate }) {
 
           <div className="space-y-4">
             {faqLoading ? (
-              <div className="p-8 text-center bg-white/60 border border-gray-200/80 rounded-xl text-gray-500">
+              <div className="p-8 text-center bg-white dark:bg-slate-900/60 border border-gray-200 dark:border-slate-700/80 rounded-xl text-gray-500 dark:text-slate-400">
                 <div className="w-7 h-7 border-2 border-[#0284c7] border-t-transparent rounded-full animate-spin mx-auto mb-3" />
                 <p className="text-[13.5px] font-medium text-[#364e52]">Memuat pertanyaan umum...</p>
               </div>
             ) : faqError ? (
-              <div className="p-6 text-center bg-white/80 border border-red-200/80 rounded-xl text-red-600">
+              <div className="p-6 text-center bg-white dark:bg-slate-900/80 border border-red-200 dark:border-red-900/50/80 rounded-xl text-red-600">
                 <p className="text-[13.5px] font-medium mb-1">{faqError}</p>
-                <p className="text-[12px] text-gray-500">Silakan muat ulang halaman beberapa saat lagi.</p>
+                <p className="text-[12px] text-gray-500 dark:text-slate-400">Silakan muat ulang halaman beberapa saat lagi.</p>
               </div>
             ) : faqList.length === 0 ? (
-              <div className="p-8 text-center bg-white/60 border border-gray-200/80 rounded-xl text-gray-500">
+              <div className="p-8 text-center bg-white dark:bg-slate-900/60 border border-gray-200 dark:border-slate-700/80 rounded-xl text-gray-500 dark:text-slate-400">
                 <p className="text-[14px] font-medium text-[#364e52]">Belum ada pertanyaan yang tersedia saat ini.</p>
-                <p className="text-[12.5px] text-gray-400 mt-1">Gunakan tombol di samping untuk mengajukan pertanyaan Anda.</p>
+                <p className="text-[12.5px] text-gray-400 dark:text-slate-400 mt-1">Gunakan tombol di samping untuk mengajukan pertanyaan Anda.</p>
               </div>
             ) : (
               faqList.map((f, i) => {
@@ -668,8 +668,8 @@ export default function TentangPage({ onNavigate }) {
                   <Reveal key={f.id || f.question || i} delay={i * 60}>
                     <div className={`rounded-xl border transition-all duration-300 ${
                       open
-                        ? 'bg-white border-[#0284c7]/40 shadow-lg shadow-blue-100'
-                        : 'bg-white/70 border-gray-200 hover:border-gray-300'
+                        ? 'bg-white dark:bg-slate-900 border-[#0284c7]/40 shadow-lg shadow-blue-100'
+                        : 'bg-white dark:bg-slate-900/70 border-gray-200 dark:border-slate-700 hover:border-gray-300 dark:border-slate-700'
                     }`}>
                       <button
                         onClick={() => setOpenFaq(open ? -1 : i)}

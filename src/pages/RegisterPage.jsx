@@ -111,24 +111,24 @@ export default function RegisterPage({ onNavigate }) {
       </div>
 
       {/* ── RIGHT PANEL ── */}
-      <div className="flex-1 flex flex-col bg-white">
+      <div className="flex-1 flex flex-col bg-white dark:bg-slate-900">
         {/* Top bar */}
-        <div className="flex items-center justify-between px-8 py-5 border-b border-gray-100">
+        <div className="flex items-center justify-between px-8 py-5 border-b border-gray-100 dark:border-slate-800">
           <div className="flex lg:hidden items-center gap-2 cursor-pointer" onClick={() => onNavigate?.('landing')}>
             <div className="w-7 h-7 rounded-lg bg-sky-500 flex items-center justify-center">
               <span className="text-white font-extrabold text-[10px]">IN</span>
             </div>
-            <span className="font-extrabold text-base text-gray-900">
+            <span className="font-extrabold text-base text-gray-900 dark:text-white">
               INOTAL <span className="text-sky-400">PARTNER</span>
             </span>
           </div>
           <div className="hidden lg:block" />
 
           <div className="flex items-center gap-3">
-            <span className="text-sm text-gray-500">Already have an account?</span>
+            <span className="text-sm text-gray-500 dark:text-slate-400">Already have an account?</span>
             <button
               onClick={() => onNavigate?.('login')}
-              className="text-sm font-semibold border border-gray-300 hover:border-sky-400 hover:text-sky-600 text-gray-700 px-5 py-2 rounded-full transition-all"
+              className="text-sm font-semibold border border-gray-300 dark:border-slate-700 hover:border-sky-400 hover:text-sky-600 text-gray-700 dark:text-slate-200 px-5 py-2 rounded-full transition-all"
             >
               Log In
             </button>
@@ -139,19 +139,19 @@ export default function RegisterPage({ onNavigate }) {
         <div className="flex-1 flex items-center justify-center px-6 py-10">
           <div className="w-full max-w-md">
             <div className="flex justify-center mb-6">
-              <div className="w-14 h-14 rounded-full bg-sky-100 border-2 border-sky-200 flex items-center justify-center">
+              <div className="w-14 h-14 rounded-full bg-sky-100 dark:bg-sky-950/60 border-2 border-sky-200 dark:border-sky-900/60 flex items-center justify-center">
                 <div className="w-8 h-8 rounded-full bg-sky-300" />
               </div>
             </div>
 
-            <h1 className="text-2xl font-extrabold text-gray-900 text-center mb-1">Create an account</h1>
+            <h1 className="text-2xl font-extrabold text-gray-900 dark:text-white text-center mb-1">Create an account</h1>
             <p className="text-sm text-gray-400 text-center mb-8">
               Register your organization to start a partnership
             </p>
 
             {/* ── Error alert ── */}
             {displayError && (
-              <div className="mb-4 px-4 py-3 bg-red-50 border border-red-200 rounded-xl text-sm text-red-600 flex items-center gap-2">
+              <div className="mb-4 px-4 py-3 bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900/50 rounded-xl text-sm text-red-600 flex items-center gap-2">
                 <span className="w-1.5 h-1.5 rounded-full bg-red-500 shrink-0" />
                 {displayError}
               </div>
@@ -160,46 +160,46 @@ export default function RegisterPage({ onNavigate }) {
             <div className="space-y-4">
               {/* Full Name */}
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1.5">Full Name</label>
+                <label className="block text-sm font-medium text-gray-700 dark:text-slate-200 mb-1.5">Full Name</label>
                 <input
                   type="text"
                   value={form.fullName}
                   onChange={handleChange('fullName')}
                   placeholder="John Doe"
                   disabled={loading}
-                  className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm text-gray-800 placeholder:text-gray-300 focus:outline-none focus:ring-2 focus:ring-sky-400 focus:border-transparent transition disabled:opacity-50 disabled:bg-gray-50"
+                  className="w-full border border-gray-200 dark:border-slate-700 rounded-xl px-4 py-3 text-sm text-gray-800 dark:text-slate-100 placeholder:text-gray-300 focus:outline-none focus:ring-2 focus:ring-sky-400 focus:border-transparent transition disabled:opacity-50 disabled:bg-gray-50"
                 />
               </div>
 
               {/* Company */}
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1.5">Company / Organization</label>
+                <label className="block text-sm font-medium text-gray-700 dark:text-slate-200 mb-1.5">Company / Organization</label>
                 <input
                   type="text"
                   value={form.company}
                   onChange={handleChange('company')}
                   placeholder="PT Example Indonesia"
                   disabled={loading}
-                  className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm text-gray-800 placeholder:text-gray-300 focus:outline-none focus:ring-2 focus:ring-sky-400 focus:border-transparent transition disabled:opacity-50 disabled:bg-gray-50"
+                  className="w-full border border-gray-200 dark:border-slate-700 rounded-xl px-4 py-3 text-sm text-gray-800 dark:text-slate-100 placeholder:text-gray-300 focus:outline-none focus:ring-2 focus:ring-sky-400 focus:border-transparent transition disabled:opacity-50 disabled:bg-gray-50"
                 />
               </div>
 
               {/* Email */}
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1.5">Email</label>
+                <label className="block text-sm font-medium text-gray-700 dark:text-slate-200 mb-1.5">Email</label>
                 <input
                   type="email"
                   value={form.email}
                   onChange={handleChange('email')}
                   placeholder="you@company.com"
                   disabled={loading}
-                  className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm text-gray-800 placeholder:text-gray-300 focus:outline-none focus:ring-2 focus:ring-sky-400 focus:border-transparent transition disabled:opacity-50 disabled:bg-gray-50"
+                  className="w-full border border-gray-200 dark:border-slate-700 rounded-xl px-4 py-3 text-sm text-gray-800 dark:text-slate-100 placeholder:text-gray-300 focus:outline-none focus:ring-2 focus:ring-sky-400 focus:border-transparent transition disabled:opacity-50 disabled:bg-gray-50"
                 />
               </div>
 
               {/* Password */}
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1.5">Password</label>
+                <label className="block text-sm font-medium text-gray-700 dark:text-slate-200 mb-1.5">Password</label>
                 <div className="relative">
                   <input
                     type={showPassword ? 'text' : 'password'}
@@ -207,7 +207,7 @@ export default function RegisterPage({ onNavigate }) {
                     onChange={handleChange('password')}
                     placeholder="Min. 8 characters"
                     disabled={loading}
-                    className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm text-gray-800 placeholder:text-gray-300 focus:outline-none focus:ring-2 focus:ring-sky-400 focus:border-transparent transition pr-20 disabled:opacity-50 disabled:bg-gray-50"
+                    className="w-full border border-gray-200 dark:border-slate-700 rounded-xl px-4 py-3 text-sm text-gray-800 dark:text-slate-100 placeholder:text-gray-300 focus:outline-none focus:ring-2 focus:ring-sky-400 focus:border-transparent transition pr-20 disabled:opacity-50 disabled:bg-gray-50"
                   />
                   <button type="button" onClick={() => setShowPassword(!showPassword)}
                     className="absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 transition-colors flex items-center gap-1">
@@ -219,7 +219,7 @@ export default function RegisterPage({ onNavigate }) {
 
               {/* Confirm Password */}
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1.5">Confirm Password</label>
+                <label className="block text-sm font-medium text-gray-700 dark:text-slate-200 mb-1.5">Confirm Password</label>
                 <div className="relative">
                   <input
                     type={showConfirm ? 'text' : 'password'}
@@ -227,7 +227,7 @@ export default function RegisterPage({ onNavigate }) {
                     onChange={handleChange('confirmPassword')}
                     placeholder="Re-enter your password"
                     disabled={loading}
-                    className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm text-gray-800 placeholder:text-gray-300 focus:outline-none focus:ring-2 focus:ring-sky-400 focus:border-transparent transition pr-20 disabled:opacity-50 disabled:bg-gray-50"
+                    className="w-full border border-gray-200 dark:border-slate-700 rounded-xl px-4 py-3 text-sm text-gray-800 dark:text-slate-100 placeholder:text-gray-300 focus:outline-none focus:ring-2 focus:ring-sky-400 focus:border-transparent transition pr-20 disabled:opacity-50 disabled:bg-gray-50"
                   />
                   <button type="button" onClick={() => setShowConfirm(!showConfirm)}
                     className="absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 transition-colors flex items-center gap-1">
@@ -246,7 +246,7 @@ export default function RegisterPage({ onNavigate }) {
                   onChange={(e) => setAgreed(e.target.checked)}
                   className="mt-0.5 w-4 h-4 accent-sky-500 rounded cursor-pointer shrink-0"
                 />
-                <label htmlFor="terms" className="text-xs text-gray-500 leading-relaxed cursor-pointer">
+                <label htmlFor="terms" className="text-xs text-gray-500 dark:text-slate-400 leading-relaxed cursor-pointer">
                   By creating an account, I agree to the{' '}
                   <a href="#" className="underline text-sky-500 hover:text-sky-600">Terms of Use</a>{' '}
                   and{' '}

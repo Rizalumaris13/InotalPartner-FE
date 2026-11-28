@@ -79,7 +79,7 @@ export default function EventPage({ onNavigate }) {
   const spotsLeft = (e) => e.quota - e.registered - (registered.has(e.id) ? 1 : 0)
 
   return (
-    <div className="min-h-screen bg-white text-[#0c4a6e]" style={{ fontFamily: "'Mona Sans', system-ui, sans-serif" }}>
+    <div className="min-h-screen bg-white dark:bg-slate-900 text-[#0c4a6e]" style={{ fontFamily: "'Mona Sans', system-ui, sans-serif" }}>
 
       <div className="h-[68px]">
         <PublicNavbar onNavigate={onNavigate} activePage="event" />
@@ -97,7 +97,7 @@ export default function EventPage({ onNavigate }) {
               <div className="relative grid sm:grid-cols-[auto_minmax(0,1fr)] xl:grid-cols-[auto_minmax(0,1fr)_auto] gap-5 xl:gap-8 items-center p-6 md:p-8">
                 <div className="flex items-center gap-4">
                   <div className="text-center shrink-0">
-                    <div className="bg-white text-[#0284c7] rounded-xl px-4 py-3 shadow-sm">
+                    <div className="bg-white dark:bg-slate-900 text-[#0284c7] rounded-xl px-4 py-3 shadow-sm">
                       <div className="text-[11px] font-bold uppercase tracking-[0.12em] text-sky-500">
                         {isoParts(bannerEvent.date).month}
                       </div>
@@ -110,7 +110,7 @@ export default function EventPage({ onNavigate }) {
                     </div>
                   </div>
                   <div className="hidden sm:block">
-                    <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-sky-200 bg-white/10 rounded-full px-3 py-1.5">
+                    <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-sky-200 bg-white dark:bg-slate-900/10 rounded-full px-3 py-1.5">
                       <Sparkles size={12} />
                       Event Berikutnya
                     </span>
@@ -139,8 +139,8 @@ export default function EventPage({ onNavigate }) {
                   onClick={() => toggleRegister(bannerEvent.id)}
                   className={`sm:col-start-2 xl:col-start-auto sm:justify-self-start shrink-0 inline-flex items-center justify-center gap-2 font-bold text-[13.5px] px-6 py-3.5 rounded-xl transition-all ${
                     registered.has(bannerEvent.id)
-                      ? 'bg-white/15 text-white border border-white/30'
-                      : 'bg-white text-[#0284c7] hover:shadow-lg hover:shadow-sky-900/20'
+                      ? 'bg-white dark:bg-slate-900/15 text-white border border-white/30'
+                      : 'bg-white dark:bg-slate-900 text-[#0284c7] hover:shadow-lg hover:shadow-sky-900/20'
                   }`}
                 >
                   {registered.has(bannerEvent.id) ? 'Terdaftar ✓' : 'Daftar Sekarang'}
@@ -168,7 +168,7 @@ export default function EventPage({ onNavigate }) {
                   }`}
                 >
                   {c.name}
-                  <span className={`ml-1.5 text-[11px] ${type === c.name ? 'text-white/70' : 'text-gray-400'}`}>
+                  <span className={`ml-1.5 text-[11px] ${type === c.name ? 'text-white/70' : 'text-gray-400 dark:text-slate-400'}`}>
                     {c.count}
                   </span>
                 </button>
@@ -178,7 +178,7 @@ export default function EventPage({ onNavigate }) {
                 className={`ml-auto inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-[12.5px] font-semibold border transition-all ${
                   showPast
                     ? 'border-[#0284c7] text-[#0284c7] bg-[#0284c7]/5'
-                    : 'border-gray-200 text-gray-500 hover:border-[#0284c7]/40'
+                    : 'border-gray-200 dark:border-slate-700 text-gray-500 dark:text-slate-400 hover:border-[#0284c7]/40'
                 }`}
               >
                 <CalendarDays size={13} />
@@ -187,7 +187,7 @@ export default function EventPage({ onNavigate }) {
             </div>
 
             {pool.length === 0 ? (
-              <div className="text-center px-6 py-10 md:py-12 border border-dashed border-gray-200 rounded-2xl">
+              <div className="text-center px-6 py-10 md:py-12 border border-dashed border-gray-200 dark:border-slate-700 rounded-2xl">
                 <p className="text-[#0c4a6e] font-bold text-lg mb-2">Belum ada event di kategori ini</p>
                 <p className="text-[14px] text-[#364e52] mb-6">Coba lihat kategori lain atau cek lagi nanti.</p>
                 <button
@@ -201,7 +201,7 @@ export default function EventPage({ onNavigate }) {
               <>
                 {currentPage === 1 && featured && (
                   <Reveal className="mb-8">
-                    <article className="group bg-white border border-gray-200/80 rounded-2xl overflow-hidden hover:border-[#0284c7]/50 transition-colors">
+                    <article className="group bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-700/80 rounded-2xl overflow-hidden hover:border-[#0284c7]/50 transition-colors">
                       <div className="grid md:grid-cols-2">
                         <div className="p-6 md:p-8 flex flex-col justify-center order-2 md:order-1 min-w-0">
                           <div className="flex flex-wrap items-center gap-2 mb-4">
@@ -209,9 +209,9 @@ export default function EventPage({ onNavigate }) {
                               {featured.type}
                             </span>
                             <span className={`text-[11px] font-bold uppercase tracking-[0.1em] px-2.5 py-1 rounded ${
-                              featured.status === 'open' ? 'bg-emerald-50 text-emerald-700'
+                              featured.status === 'open' ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700'
                               : featured.status === 'full' ? 'bg-amber-50 text-amber-700'
-                              : 'bg-gray-100 text-gray-500'
+                              : 'bg-gray-100 dark:bg-slate-800 text-gray-500 dark:text-slate-400'
                             }`}>
                               {STATUS_LABEL[featured.status]}
                             </span>
@@ -219,7 +219,7 @@ export default function EventPage({ onNavigate }) {
                           <h2 className="text-[24px] md:text-[28px] font-extrabold leading-[1.25] mb-4 group-hover:text-[#0284c7] transition-colors">
                             {featured.title}
                           </h2>
-                          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px] text-gray-500 mb-4">
+                          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px] text-gray-500 dark:text-slate-400 mb-4">
                             <span className="inline-flex items-center gap-1.5 font-semibold text-[#0c4a6e]">
                               <Calendar size={14} className="text-[#0284c7]" />
                               {formatDay(featured.date)}, {formatDate(featured.date)}
@@ -229,7 +229,7 @@ export default function EventPage({ onNavigate }) {
                               {featured.time}
                             </span>
                           </div>
-                          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px] text-gray-500 mb-5">
+                          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px] text-gray-500 dark:text-slate-400 mb-5">
                             <span className="inline-flex items-center gap-1.5">
                               {featured.online ? <Video size={14} /> : <MapPin size={14} />}
                               {featured.venue}
@@ -248,7 +248,7 @@ export default function EventPage({ onNavigate }) {
                               disabled={featured.status === 'past'}
                               className={`inline-flex items-center gap-2 font-bold text-[13.5px] px-5 py-3 rounded-xl transition-all disabled:opacity-40 disabled:cursor-not-allowed ${
                                 registered.has(featured.id)
-                                  ? 'bg-[#F0F4F8] text-[#0c4a6e] border border-gray-200'
+                                  ? 'bg-[#F0F4F8] text-[#0c4a6e] border border-gray-200 dark:border-slate-700'
                                   : 'bg-[#0284c7] text-white hover:bg-[#0c4a6e]'
                               }`}
                             >
@@ -275,7 +275,7 @@ export default function EventPage({ onNavigate }) {
                 )}
 
                 {rest.length > 0 && (
-                  <div className="divide-y divide-gray-200/80 border-t border-gray-200/80">
+                  <div className="divide-y divide-gray-200/80 border-t border-gray-200 dark:border-slate-700/80">
                     {rest.map((e, i) => (
                       <Reveal key={e.id} delay={(i % 3) * 70}>
                         <article className="group py-7 flex flex-col sm:flex-row gap-5 sm:gap-7">
@@ -285,7 +285,7 @@ export default function EventPage({ onNavigate }) {
                                 {e.type}
                               </span>
                               {e.status === 'past' && (
-                                <span className="bg-gray-100 text-gray-500 text-[11px] font-bold uppercase tracking-[0.1em] px-2.5 py-1 rounded">
+                                <span className="bg-gray-100 dark:bg-slate-800 text-gray-500 dark:text-slate-400 text-[11px] font-bold uppercase tracking-[0.1em] px-2.5 py-1 rounded">
                                   Selesai
                                 </span>
                               )}
@@ -298,7 +298,7 @@ export default function EventPage({ onNavigate }) {
                             <h3 className="text-[19px] md:text-[21px] font-extrabold leading-[1.3] mb-2.5 group-hover:text-[#0284c7] transition-colors line-clamp-2">
                               {e.title}
                             </h3>
-                            <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[12.5px] text-gray-500 mb-3">
+                            <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[12.5px] text-gray-500 dark:text-slate-400 mb-3">
                               <span className="inline-flex items-center gap-1.5 font-semibold text-[#0c4a6e]">
                                 <Calendar size={13} className="text-[#0284c7]" />
                                 {formatDate(e.date)}
@@ -328,7 +328,7 @@ export default function EventPage({ onNavigate }) {
                                 disabled={e.status === 'past' || e.status === 'full'}
                                 className={`inline-flex items-center gap-2 font-bold text-[12.5px] px-4 py-2.5 rounded-lg transition-all disabled:opacity-40 disabled:cursor-not-allowed ${
                                   registered.has(e.id)
-                                    ? 'bg-[#F0F4F8] text-[#0c4a6e] border border-gray-200'
+                                    ? 'bg-[#F0F4F8] text-[#0c4a6e] border border-gray-200 dark:border-slate-700'
                                     : 'bg-[#0284c7] text-white hover:bg-[#0c4a6e]'
                                 }`}
                               >
@@ -350,7 +350,7 @@ export default function EventPage({ onNavigate }) {
                               loading="lazy"
                             />
                             {e.status !== 'past' && (
-                              <span className="absolute bottom-2.5 right-2.5 bg-white/95 backdrop-blur rounded-md px-2 py-1 text-[11px] font-bold text-[#0c4a6e]">
+                              <span className="absolute bottom-2.5 right-2.5 bg-white dark:bg-slate-900/95 backdrop-blur rounded-md px-2 py-1 text-[11px] font-bold text-[#0c4a6e]">
                                 {spotsLeft(e)} kursi
                               </span>
                             )}
@@ -366,7 +366,7 @@ export default function EventPage({ onNavigate }) {
                     <button
                       onClick={() => setPage(Math.max(1, currentPage - 1))}
                       disabled={currentPage === 1}
-                      className="w-10 h-10 rounded-lg border border-gray-200 flex items-center justify-center text-[#0c4a6e] disabled:opacity-30 disabled:cursor-not-allowed hover:border-[#0284c7]/50 transition-colors"
+                      className="w-10 h-10 rounded-lg border border-gray-200 dark:border-slate-700 flex items-center justify-center text-[#0c4a6e] disabled:opacity-30 disabled:cursor-not-allowed hover:border-[#0284c7]/50 transition-colors"
                     >
                       <ChevronLeft size={16} />
                     </button>
@@ -377,7 +377,7 @@ export default function EventPage({ onNavigate }) {
                         className={`w-10 h-10 rounded-lg border text-[14px] font-bold transition-all ${
                           n === currentPage
                             ? 'bg-[#0284c7] border-[#0284c7] text-white'
-                            : 'border-gray-200 text-[#0c4a6e] hover:border-[#0284c7]/50'
+                            : 'border-gray-200 dark:border-slate-700 text-[#0c4a6e] hover:border-[#0284c7]/50'
                         }`}
                       >
                         {n}
@@ -386,10 +386,10 @@ export default function EventPage({ onNavigate }) {
                     <button
                       onClick={() => setPage(Math.min(totalPages, currentPage + 1))}
                       disabled={currentPage === totalPages}
-                      className="w-10 h-10 rounded-lg border border-gray-200 flex items-center justify-center text-[#0c4a6e] disabled:opacity-30 disabled:cursor-not-allowed hover:border-[#0284c7]/50 transition-colors">
+                      className="w-10 h-10 rounded-lg border border-gray-200 dark:border-slate-700 flex items-center justify-center text-[#0c4a6e] disabled:opacity-30 disabled:cursor-not-allowed hover:border-[#0284c7]/50 transition-colors">
                       <ChevronRight size={16} />
                     </button>
-                    <span className="ml-3 text-[12.5px] text-gray-400">
+                    <span className="ml-3 text-[12.5px] text-gray-400 dark:text-slate-400">
                       Halaman {currentPage} dari {totalPages}
                     </span>
                   </div>
@@ -400,7 +400,7 @@ export default function EventPage({ onNavigate }) {
 
           <aside className="grid sm:grid-cols-2 xl:block gap-6 xl:space-y-6 xl:sticky xl:top-24 xl:self-start items-start">
 
-            <div className="bg-white border border-gray-200/80 rounded-xl overflow-hidden">
+            <div className="bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-700/80 rounded-xl overflow-hidden">
               <div className="bg-[#0c4a6e] px-5 py-3.5 flex items-center gap-2">
                 <CalendarDays size={16} className="text-sky-400" />
                 <h3 className="text-white font-extrabold text-[13px] tracking-[0.12em] uppercase">
@@ -431,7 +431,7 @@ export default function EventPage({ onNavigate }) {
                         <h4 className="text-[13px] font-bold leading-[1.4] text-[#0c4a6e] line-clamp-2 mt-0.5">
                           {e.title}
                         </h4>
-                        <div className="flex items-center gap-1.5 text-[11px] text-gray-400 mt-1.5">
+                        <div className="flex items-center gap-1.5 text-[11px] text-gray-400 dark:text-slate-400 mt-1.5">
                           {e.online ? <Video size={11} /> : <MapPin size={11} />}
                           <span className="truncate">{e.venue}</span>
                         </div>
@@ -442,7 +442,7 @@ export default function EventPage({ onNavigate }) {
               </div>
             </div>
 
-            <div className="bg-white border border-gray-200/80 rounded-xl overflow-hidden">
+            <div className="bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-700/80 rounded-xl overflow-hidden">
               <div className="bg-[#0c4a6e] px-5 py-3.5 flex items-center gap-2">
                 <Users size={16} className="text-sky-400" />
                 <h3 className="text-white font-extrabold text-[13px] tracking-[0.12em] uppercase">
@@ -474,7 +474,7 @@ export default function EventPage({ onNavigate }) {
                             style={{ width: `${Math.min(pct, 100)}%` }}
                           />
                         </div>
-                        <div className="flex items-center gap-1.5 text-[11px] text-gray-400 mt-1.5">
+                        <div className="flex items-center gap-1.5 text-[11px] text-gray-400 dark:text-slate-400 mt-1.5">
                           {e.registered}/{e.quota} peserta
                         </div>
                       </div>
@@ -493,7 +493,7 @@ export default function EventPage({ onNavigate }) {
                 </p>
                 <button
                   onClick={() => onNavigate?.('partnership')}
-                  className="inline-flex items-center gap-2 bg-white text-[#0284c7] font-bold text-[13px] px-4 py-2.5 rounded-lg transition-transform hover:translateY(-1px)"
+                  className="inline-flex items-center gap-2 bg-white dark:bg-slate-900 text-[#0284c7] font-bold text-[13px] px-4 py-2.5 rounded-lg transition-transform hover:translateY(-1px)"
                 >
                   Ajukan Kolaborasi
                   <ArrowRight size={14} />

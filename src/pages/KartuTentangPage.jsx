@@ -132,17 +132,17 @@ export default function KartuTentangPage({
   )
 
   const iconBtn =
-    'p-1.5 text-gray-400 rounded-lg transition-colors cursor-pointer inline-flex items-center justify-center'
+    'p-1.5 text-gray-400 dark:text-slate-500 rounded-lg transition-colors cursor-pointer inline-flex items-center justify-center'
 
   return (
     <div className="space-y-6 w-full max-w-none pb-12">
       {/* ── Header Halaman Utama ─────────────────────────────────────────── */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-xl font-bold text-gray-900 tracking-tight flex items-center gap-2">
+          <h1 className="text-xl font-bold text-gray-900 dark:text-white tracking-tight flex items-center gap-2">
             List Memberdayakan Bisnis
           </h1>
-          <p className="mt-1 text-xs text-gray-500">
+          <p className="mt-1 text-xs text-gray-500 dark:text-slate-400">
             Kelola daftar kartu “Pilih yang Terbaik” yang tampil pada halaman Tentang.
           </p>
         </div>
@@ -163,7 +163,7 @@ export default function KartuTentangPage({
 
       {/* ── Banner Hak Akses ────────────────────────────────────────────── */}
       {!isAdmin && (
-        <div className="flex items-center gap-3 p-4 bg-amber-50 border border-amber-200 rounded-2xl text-amber-800 text-xs">
+        <div className="flex items-center gap-3 p-4 bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900/50 rounded-2xl text-amber-800 dark:text-amber-300 text-xs">
           <ShieldAlert size={18} className="shrink-0 text-amber-600" />
           <span>
             Anda masuk dengan hak akses terbatas (hanya baca). Pengelolaan kartu memerlukan hak akses <strong>Admin</strong> atau <strong>Super Admin</strong>.
@@ -173,7 +173,7 @@ export default function KartuTentangPage({
 
       {/* ── Feedback Message ────────────────────────────────────────────── */}
       {feedbackMessage && (
-        <div className="flex items-center justify-between p-3.5 bg-emerald-50 border border-emerald-200 rounded-2xl text-emerald-800 text-xs">
+        <div className="flex items-center justify-between p-3.5 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900/50 rounded-2xl text-emerald-800 dark:text-emerald-300 text-xs">
           <div className="flex items-center gap-2">
             <CheckCircle2 size={16} className="text-emerald-600 shrink-0" />
             <span>{feedbackMessage}</span>
@@ -182,13 +182,13 @@ export default function KartuTentangPage({
       )}
 
       {/* ── Tabel & Filter Panel ────────────────────────────────────────── */}
-      <div className="bg-white border border-sky-100 rounded-2xl overflow-hidden shadow-xs">
+      <div className="bg-white dark:bg-slate-900 border border-sky-100 dark:border-slate-800 rounded-2xl overflow-hidden shadow-xs">
         {/* Toolbar Pencarian & Muat Ulang */}
-        <div className="p-4 border-b border-gray-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 bg-slate-50/50">
+        <div className="p-4 border-b border-gray-100 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 bg-slate-50 dark:bg-slate-800/50">
           <div className="relative w-full sm:max-w-xs">
             <Search
               size={15}
-              className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
+              className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 dark:text-slate-500"
             />
             <input
               type="search"
@@ -199,12 +199,12 @@ export default function KartuTentangPage({
                 setPage(1)
               }}
               placeholder="Cari judul, deskripsi, atau URL..."
-              className="w-full pl-9 pr-3 py-1.5 rounded-xl border border-gray-200 bg-white text-xs text-gray-800 placeholder:text-gray-400 outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-100 transition"
+              className="w-full pl-9 pr-3 py-1.5 rounded-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs text-gray-800 dark:text-slate-100 placeholder:text-gray-400 dark:text-slate-500 outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-100 transition"
             />
           </div>
 
           <div className="flex items-center gap-3 self-end sm:self-auto">
-            <span className="text-xs text-gray-400">
+            <span className="text-xs text-gray-400 dark:text-slate-500">
               {cardResult.status === 'ready'
                 ? `Total: ${cardResult.cards.length} kartu`
                 : ''}
@@ -213,7 +213,7 @@ export default function KartuTentangPage({
               type="button"
               onClick={() => setRefreshCardKey((k) => k + 1)}
               disabled={cardResult.status === 'loading'}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-gray-200 bg-white text-xs font-semibold text-gray-700 hover:bg-gray-50 disabled:opacity-50 transition shadow-2xs cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-semibold text-gray-700 dark:text-slate-200 hover:bg-gray-50 dark:hover:bg-slate-800 dark:bg-slate-800 disabled:opacity-50 transition shadow-2xs cursor-pointer"
             >
               <RefreshCw size={13} className={cardResult.status === 'loading' ? 'animate-spin' : ''} />
               Muat Ulang
@@ -223,7 +223,7 @@ export default function KartuTentangPage({
 
         {/* Tabel Konten */}
         {cardResult.status === 'loading' ? (
-          <div className="py-16 text-center text-xs text-gray-400">
+          <div className="py-16 text-center text-xs text-gray-400 dark:text-slate-500">
             Memuat daftar data kartu...
           </div>
         ) : cardResult.status === 'error' ? (
@@ -239,9 +239,9 @@ export default function KartuTentangPage({
             </button>
           </div>
         ) : filtered.length === 0 ? (
-          <div className="py-16 text-center text-gray-400 space-y-2">
+          <div className="py-16 text-center text-gray-400 dark:text-slate-500 space-y-2">
             <LayoutList size={32} className="mx-auto text-gray-300" />
-            <p className="text-xs text-gray-600">
+            <p className="text-xs text-gray-600 dark:text-slate-300">
               {search
                 ? 'Tidak ada kartu yang cocok dengan pencarian.'
                 : 'Belum ada kartu Memberdayakan Bisnis yang tersimpan.'}
@@ -260,7 +260,7 @@ export default function KartuTentangPage({
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs border-collapse">
-              <thead className="border-b border-gray-100 bg-slate-50/75 text-gray-500">
+              <thead className="border-b border-gray-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/75 text-gray-500 dark:text-slate-400">
                 <tr>
                   <th scope="col" className="px-5 py-3.5 w-16 text-center">
                     Posisi
@@ -288,15 +288,15 @@ export default function KartuTentangPage({
                           <AboutCardIcon name={card.icon} size={18} />
                         </span>
                         <div>
-                          <p className="font-bold text-gray-900 text-sm">{card.title}</p>
-                          <p className="text-gray-500 text-[11px] line-clamp-2 mt-0.5 leading-relaxed">
+                          <p className="font-bold text-gray-900 dark:text-white text-sm">{card.title}</p>
+                          <p className="text-gray-500 dark:text-slate-400 text-[11px] line-clamp-2 mt-0.5 leading-relaxed">
                             {card.description}
                           </p>
                         </div>
                       </div>
                     </td>
-                    <td className="px-5 py-3.5 text-gray-500 max-w-xs truncate">
-                      <span className="font-mono text-[11px] bg-slate-100 px-2 py-0.5 rounded-md text-slate-700">
+                    <td className="px-5 py-3.5 text-gray-500 dark:text-slate-400 max-w-xs truncate">
+                      <span className="font-mono text-[11px] bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-md text-slate-700">
                         {card.url}
                       </span>
                     </td>
@@ -317,14 +317,14 @@ export default function KartuTentangPage({
                             aria-label={`Hapus ${card.title}`}
                             onClick={() => handleDeleteCard(card)}
                             disabled={deletingId === card.id}
-                            className={`${iconBtn} hover:text-red-600 hover:bg-red-50`}
+                            className={`${iconBtn} hover:text-red-600 hover:bg-red-50 dark:bg-red-950/40`}
                             title="Hapus Kartu"
                           >
                             <Trash2 size={15} />
                           </button>
                         </div>
                       ) : (
-                        <span className="text-gray-400 italic">-</span>
+                        <span className="text-gray-400 dark:text-slate-500 italic">-</span>
                       )}
                     </td>
                   </tr>
@@ -336,7 +336,7 @@ export default function KartuTentangPage({
 
         {/* Pagination */}
         {pages > 1 && (
-          <div className="flex items-center justify-between border-t border-gray-100 px-5 py-3.5 text-xs text-gray-500">
+          <div className="flex items-center justify-between border-t border-gray-100 dark:border-slate-800 px-5 py-3.5 text-xs text-gray-500 dark:text-slate-400">
             <span>
               Halaman {currentPage} dari {pages}
             </span>
@@ -345,7 +345,7 @@ export default function KartuTentangPage({
                 type="button"
                 disabled={currentPage === 1}
                 onClick={() => setPage((p) => Math.max(1, p - 1))}
-                className="rounded-lg border border-gray-200 px-3 py-1.5 hover:bg-gray-50 disabled:opacity-40 transition-colors cursor-pointer"
+                className="rounded-lg border border-gray-200 dark:border-slate-700 px-3 py-1.5 hover:bg-gray-50 dark:hover:bg-slate-800 dark:bg-slate-800 disabled:opacity-40 transition-colors cursor-pointer"
               >
                 Sebelumnya
               </button>
@@ -353,7 +353,7 @@ export default function KartuTentangPage({
                 type="button"
                 disabled={currentPage === pages}
                 onClick={() => setPage((p) => Math.min(pages, p + 1))}
-                className="rounded-lg border border-gray-200 px-3 py-1.5 hover:bg-gray-50 disabled:opacity-40 transition-colors cursor-pointer"
+                className="rounded-lg border border-gray-200 dark:border-slate-700 px-3 py-1.5 hover:bg-gray-50 dark:hover:bg-slate-800 dark:bg-slate-800 disabled:opacity-40 transition-colors cursor-pointer"
               >
                 Berikutnya
               </button>

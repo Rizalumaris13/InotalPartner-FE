@@ -69,7 +69,7 @@ function validate(form) {
 }
 
 const inputClass =
-  'w-full rounded-xl border bg-white px-4 py-3 text-[14.5px] text-[#0c4a6e] placeholder:text-gray-400 outline-none transition-colors focus:border-sky-400 focus:ring-2 focus:ring-sky-100'
+  'w-full rounded-xl border bg-white dark:bg-slate-900 px-4 py-3 text-[14.5px] text-[#0c4a6e] placeholder:text-gray-400 dark:text-slate-400 outline-none transition-colors focus:border-sky-400 focus:ring-2 focus:ring-sky-100'
 
 export default function KontakPage({ onNavigate }) {
   const [form, setForm] = useState(initialForm)
@@ -119,7 +119,7 @@ export default function KontakPage({ onNavigate }) {
   }
 
   return (
-    <div className="min-h-screen bg-white text-[#0c4a6e]" style={{ fontFamily: "'Mona Sans', system-ui, sans-serif" }}>
+    <div className="min-h-screen bg-white dark:bg-slate-900 text-[#0c4a6e]" style={{ fontFamily: "'Mona Sans', system-ui, sans-serif" }}>
 
       <div className="h-[68px]">
         <PublicNavbar onNavigate={onNavigate} activePage="kontak" />
@@ -128,7 +128,7 @@ export default function KontakPage({ onNavigate }) {
       <PublicPageBanner pageKey="kontak" breadcrumb="Hubungi Kami" onNavigate={onNavigate} />
 
       <section className="relative z-10 max-w-7xl mx-auto px-6 mt-6">
-        <div className="rounded-2xl overflow-hidden shadow-xl shadow-[#0c4a6e]/10 border border-sky-100 bg-white grid md:grid-cols-2">
+        <div className="rounded-2xl overflow-hidden shadow-xl shadow-[#0c4a6e]/10 border border-sky-100 dark:border-slate-800 bg-white dark:bg-slate-900 grid md:grid-cols-2">
           <div className="min-h-[280px] md:min-h-[360px]">
             <iframe
               title="Peta lokasi INOTAL Partner — Bandung"
@@ -140,13 +140,13 @@ export default function KontakPage({ onNavigate }) {
           <div className="p-6 md:p-8 lg:p-10 flex flex-col justify-center gap-6">
             {contactInfo.map(({ icon: Icon, title, lines }) => (
               <div key={title} className="flex items-start gap-4">
-                <span className="inline-flex w-11 h-11 rounded-xl bg-sky-50 text-sky-500 items-center justify-center shrink-0">
+                <span className="inline-flex w-11 h-11 rounded-xl bg-sky-50 dark:bg-sky-950/40 text-sky-500 items-center justify-center shrink-0">
                   <Icon size={21} />
                 </span>
                 <div>
                   <h3 className="font-bold text-[15.5px] mb-1">{title}</h3>
                   {lines.map((line) => (
-                    <p key={line} className="text-[14px] text-gray-500 leading-relaxed">{line}</p>
+                    <p key={line} className="text-[14px] text-gray-500 dark:text-slate-400 leading-relaxed">{line}</p>
                   ))}
                 </div>
               </div>
@@ -161,7 +161,7 @@ export default function KontakPage({ onNavigate }) {
             <h2 className="text-3xl md:text-[42px] font-extrabold tracking-tight text-center mb-3">
               Tinggalkan Pesan
             </h2>
-            <p className="text-[15px] text-gray-500 text-center mb-8">
+            <p className="text-[15px] text-gray-500 dark:text-slate-400 text-center mb-8">
               Isi formulir di bawah dan tim kami akan segera menghubungi kamu kembali.
             </p>
           </Reveal>
@@ -173,7 +173,7 @@ export default function KontakPage({ onNavigate }) {
                   <CheckCircle2 size={32} />
                 </span>
                 <h3 className="text-2xl font-extrabold mb-2">Pesan terkirim!</h3>
-                <p className="text-[14.5px] text-gray-500 leading-relaxed max-w-sm mx-auto mb-7">
+                <p className="text-[14.5px] text-gray-500 dark:text-slate-400 leading-relaxed max-w-sm mx-auto mb-7">
                   Terima kasih sudah menghubungi kami. Tim INOTAL Partner
                   akan membalas dalam 1×24 jam kerja.
                 </p>
@@ -186,9 +186,9 @@ export default function KontakPage({ onNavigate }) {
                 </button>
               </div>
             ) : (
-              <div className="rounded-2xl border border-sky-100 bg-[#F8FAFC] p-6 md:p-8 shadow-sm">
+              <div className="rounded-2xl border border-sky-100 dark:border-slate-800 bg-[#F8FAFC] p-6 md:p-8 shadow-sm">
                 {status === 'error' && (
-                  <div className="flex items-start gap-3 rounded-xl bg-red-50 border border-red-100 px-4 py-3.5 mb-6 text-[13.5px] text-red-600">
+                  <div className="flex items-start gap-3 rounded-xl bg-red-50 dark:bg-red-950/40 border border-red-100 px-4 py-3.5 mb-6 text-[13.5px] text-red-600">
                     <AlertCircle size={16} className="mt-0.5 shrink-0" />
                     <p>{serverError}</p>
                   </div>
@@ -206,7 +206,7 @@ export default function KontakPage({ onNavigate }) {
                         value={form.fullName}
                         onChange={update('fullName')}
                         placeholder="Nama lengkap kamu"
-                        className={`${inputClass} ${errors.fullName ? 'border-red-300' : 'border-sky-100'}`}
+                        className={`${inputClass} ${errors.fullName ? 'border-red-300' : 'border-sky-100 dark:border-slate-800'}`}
                       />
                       {errors.fullName && <p className="text-[12.5px] text-red-500 mt-1.5">{errors.fullName}</p>}
                     </div>
@@ -220,7 +220,7 @@ export default function KontakPage({ onNavigate }) {
                         value={form.email}
                         onChange={update('email')}
                         placeholder="nama@email.com"
-                        className={`${inputClass} ${errors.email ? 'border-red-300' : 'border-sky-100'}`}
+                        className={`${inputClass} ${errors.email ? 'border-red-300' : 'border-sky-100 dark:border-slate-800'}`}
                       />
                       {errors.email && <p className="text-[12.5px] text-red-500 mt-1.5">{errors.email}</p>}
                     </div>
@@ -237,7 +237,7 @@ export default function KontakPage({ onNavigate }) {
                         value={form.profession}
                         onChange={update('profession')}
                         placeholder="Contoh: Manajer Produk"
-                        className={`${inputClass} ${errors.profession ? 'border-red-300' : 'border-sky-100'}`}
+                        className={`${inputClass} ${errors.profession ? 'border-red-300' : 'border-sky-100 dark:border-slate-800'}`}
                       />
                       {errors.profession && <p className="text-[12.5px] text-red-500 mt-1.5">{errors.profession}</p>}
                     </div>
@@ -249,7 +249,7 @@ export default function KontakPage({ onNavigate }) {
                         id="topic"
                         value={form.topic}
                         onChange={update('topic')}
-                        className={`${inputClass} appearance-none bg-[url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%236b7280%22%20stroke-width%3D%222%22%3E%3Cpath%20d%3D%22m6%209%206%206%206-6%22%2F%3E%3C%2Fsvg%3E')] bg-[length:18px] bg-[right_0.9rem_center] bg-no-repeat pr-10 ${errors.topic ? 'border-red-300' : 'border-sky-100'}`}
+                        className={`${inputClass} appearance-none bg-[url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%236b7280%22%20stroke-width%3D%222%22%3E%3Cpath%20d%3D%22m6%209%206%206%206-6%22%2F%3E%3C%2Fsvg%3E')] bg-[length:18px] bg-[right_0.9rem_center] bg-no-repeat pr-10 ${errors.topic ? 'border-red-300' : 'border-sky-100 dark:border-slate-800'}`}
                       >
                         <option value="">Pilih topik pesan</option>
                         {topics.map((t) => <option key={t} value={t}>{t}</option>)}
@@ -268,7 +268,7 @@ export default function KontakPage({ onNavigate }) {
                       value={form.message}
                       onChange={update('message')}
                       placeholder="Ceritakan kebutuhan atau pertanyaan kamu..."
-                      className={`${inputClass} resize-y ${errors.message ? 'border-red-300' : 'border-sky-100'}`}
+                      className={`${inputClass} resize-y ${errors.message ? 'border-red-300' : 'border-sky-100 dark:border-slate-800'}`}
                     />
                     {errors.message && <p className="text-[12.5px] text-red-500 mt-1.5">{errors.message}</p>}
                   </div>
@@ -291,7 +291,7 @@ export default function KontakPage({ onNavigate }) {
                         </>
                       )}
                     </button>
-                    <p className="text-[12.5px] text-gray-400 mt-4">
+                    <p className="text-[12.5px] text-gray-400 dark:text-slate-400 mt-4">
                       <span className="text-red-400">*</span> kolom wajib diisi. Data kamu hanya dipakai untuk membalas pesan ini.
                     </p>
                   </div>
@@ -302,7 +302,7 @@ export default function KontakPage({ onNavigate }) {
         </div>
       </section>
 
-      <section className="border-y border-sky-100 bg-[#F8FAFC]">
+      <section className="border-y border-sky-100 dark:border-slate-800 bg-[#F8FAFC]">
         <div className="max-w-7xl mx-auto px-6 py-12 md:py-16 text-center">
           <h2 className="text-2xl md:text-3xl font-extrabold tracking-tight mb-10">
             Sudah dipercaya 120+ mitra.{' '}
@@ -312,7 +312,7 @@ export default function KontakPage({ onNavigate }) {
             {stats.map(({ value, label }) => (
               <div key={label}>
                 <p className="text-4xl md:text-5xl font-extrabold tracking-tight text-[#0284c7] tabular-nums mb-1.5">{value}</p>
-                <p className="text-[13px] text-gray-500">{label}</p>
+                <p className="text-[13px] text-gray-500 dark:text-slate-400">{label}</p>
               </div>
             ))}
           </div>

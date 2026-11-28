@@ -192,8 +192,8 @@ function AboutEmpoweringEditor({ onNavigateCards }) {
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <p className="mb-1 text-xs font-semibold uppercase tracking-wider text-sky-600">Tentang · Pengaturan Bagian</p>
-          <h1 className="text-xl font-extrabold tracking-tight text-gray-900">Memberdayakan Bisnis</h1>
-          <p className="mt-1 max-w-2xl text-sm leading-relaxed text-gray-500">
+          <h1 className="text-xl font-extrabold tracking-tight text-gray-900 dark:text-white">Memberdayakan Bisnis</h1>
+          <p className="mt-1 max-w-2xl text-sm leading-relaxed text-gray-500 dark:text-slate-400">
             Atur label dan judul bagian di halaman Tentang. Isi, ikon, tautan, dan posisi kartu dikelola melalui submenu Kelola Kartu.
             {' '}Muat Ulang mengambil data server dan membuang draf yang belum disimpan.
           </p>
@@ -203,7 +203,7 @@ function AboutEmpoweringEditor({ onNavigateCards }) {
             <button
               type="button"
               onClick={onNavigateCards}
-              className="inline-flex items-center gap-2 rounded-xl border border-sky-200 bg-white px-4 py-2.5 text-sm font-semibold text-sky-700 hover:bg-sky-50 shadow-xs transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-xl border border-sky-200 bg-white dark:bg-slate-900 px-4 py-2.5 text-sm font-semibold text-sky-700 hover:bg-sky-50 shadow-xs transition-colors cursor-pointer"
             >
               Kelola Kartu
             </button>
@@ -213,24 +213,24 @@ function AboutEmpoweringEditor({ onNavigateCards }) {
             <RefreshCw size={16} aria-hidden="true" />{pending ? 'Verifikasi Ulang' : 'Muat Ulang'}
           </button>
           {load.record && <button type="button" onClick={remove} disabled={locked || load.status !== 'ready'}
-            className="inline-flex items-center gap-2 rounded-xl bg-red-50 px-4 py-2.5 text-sm font-semibold text-red-700 hover:bg-red-100 disabled:opacity-50">
+            className="inline-flex items-center gap-2 rounded-xl bg-red-50 dark:bg-red-950/40 px-4 py-2.5 text-sm font-semibold text-red-700 dark:text-red-300 hover:bg-red-100 disabled:opacity-50">
             <Trash2 size={16} aria-hidden="true" />Hapus Pengaturan
           </button>}
         </div>
       </div>
 
-      {notice && <p role="status" className="rounded-xl border border-sky-100 bg-sky-50 px-4 py-3 text-sm text-sky-800">{notice}</p>}
-      {error && <p role="alert" className="rounded-xl border border-red-100 bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>}
+      {notice && <p role="status" className="rounded-xl border border-sky-100 dark:border-slate-800 bg-sky-50 px-4 py-3 text-sm text-sky-800">{notice}</p>}
+      {error && <p role="alert" className="rounded-xl border border-red-100 bg-red-50 dark:bg-red-950/40 px-4 py-3 text-sm text-red-700 dark:text-red-300">{error}</p>}
       {load.status === 'loading' ? (
-        <p role="status" className="rounded-2xl border border-sky-100 bg-white p-8 text-sm text-gray-500">Memuat pengaturan...</p>
+        <p role="status" className="rounded-2xl border border-sky-100 dark:border-slate-800 bg-white dark:bg-slate-900 p-8 text-sm text-gray-500 dark:text-slate-400">Memuat pengaturan...</p>
       ) : (
         <>
-          {load.status === 'error' && <p role="alert" className="rounded-xl border border-red-100 bg-red-50 px-4 py-3 text-sm text-red-700">{load.message}</p>}
+          {load.status === 'error' && <p role="alert" className="rounded-xl border border-red-100 bg-red-50 dark:bg-red-950/40 px-4 py-3 text-sm text-red-700 dark:text-red-300">{load.message}</p>}
           {load.status === 'ready' && !load.record && <p className="rounded-xl bg-sky-50 px-4 py-3 text-sm text-sky-800">Bagian belum diatur. Teks bawaan tetap tampil sampai pengaturan dibuat.</p>}
           <form aria-label="Pengaturan Memberdayakan Bisnis" onSubmit={save} noValidate className="grid items-start gap-5 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-            <fieldset disabled={locked} className="min-w-0 space-y-4 rounded-2xl border border-sky-100 bg-white p-5 shadow-sm">
+            <fieldset disabled={locked} className="min-w-0 space-y-4 rounded-2xl border border-sky-100 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-sm">
               <legend className="sr-only">Isi Memberdayakan Bisnis</legend>
-              <h2 className="text-sm font-bold text-gray-800">Label dan judul</h2>
+              <h2 className="text-sm font-bold text-gray-800 dark:text-slate-100">Label dan judul</h2>
               {ABOUT_EMPOWERING_FIELDS.map((key) => (
                 <EditorTextField key={key} id={`empowering-${key}`} label={ABOUT_EMPOWERING_LABELS[key]}
                   value={form[key]} onChange={(value) => setField(key, value)}
@@ -241,12 +241,12 @@ function AboutEmpoweringEditor({ onNavigateCards }) {
                 <Save size={16} aria-hidden="true" />{busy ? 'Memproses...' : load.record ? 'Simpan Perubahan' : 'Buat Pengaturan'}
               </button>
             </fieldset>
-            <section aria-label="Pratinjau Memberdayakan Bisnis" className="editor-preview min-w-0 overflow-x-hidden rounded-2xl border border-sky-100 bg-white shadow-sm">
+            <section aria-label="Pratinjau Memberdayakan Bisnis" className="editor-preview min-w-0 overflow-x-hidden rounded-2xl border border-sky-100 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm">
               <div className="flex items-center gap-2 border-b border-sky-50 px-5 py-4">
                 <Eye size={16} aria-hidden="true" className="text-sky-500" />
-                <h2 className="text-sm font-bold text-gray-800">Pratinjau bagian</h2>
+                <h2 className="text-sm font-bold text-gray-800 dark:text-slate-100">Pratinjau bagian</h2>
               </div>
-              <p className="px-5 pt-3 text-xs leading-relaxed text-gray-500">Label dan judul mengikuti formulir. Isi kartu dikelola melalui Kelola Kartu. Pratinjau diskalakan dari lebar desktop.</p>
+              <p className="px-5 pt-3 text-xs leading-relaxed text-gray-500 dark:text-slate-400">Label dan judul mengikuti formulir. Isi kartu dikelola melalui Kelola Kartu. Pratinjau diskalakan dari lebar desktop.</p>
               <ScaledPreview>
                 <div className="max-w-7xl mx-auto px-6 py-16 text-[#0c4a6e]">
                   <div className="mb-10">

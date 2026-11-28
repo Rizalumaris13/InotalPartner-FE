@@ -154,10 +154,10 @@ export default function KemitraanPage({ role }) {
     <div className="space-y-5">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h1 className="text-xl font-extrabold text-gray-900 tracking-tight">
+          <h1 className="text-xl font-extrabold text-gray-900 dark:text-white tracking-tight">
             Kemitraan
           </h1>
-          <p className="mt-1 text-sm text-gray-500">
+          <p className="mt-1 text-sm text-gray-500 dark:text-slate-400">
             Kelola daftar mitra pada bagian “Akselerasi Kemitraan Anda” di
             beranda.
           </p>
@@ -184,13 +184,13 @@ export default function KemitraanPage({ role }) {
         </div>
       </div>
 
-      <section className="overflow-hidden rounded-2xl border border-sky-100 bg-white shadow-sm">
+      <section className="overflow-hidden rounded-2xl border border-sky-100 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm">
         {!error && (
-          <div className="flex flex-col gap-3 border-b border-sky-100 p-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-3 border-b border-sky-100 dark:border-slate-800 p-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="relative w-full sm:max-w-xs">
               <Search
                 size={16}
-                className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
+                className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 dark:text-slate-500"
               />
               <input
                 type="search"
@@ -202,7 +202,7 @@ export default function KemitraanPage({ role }) {
                 }}
                 placeholder="Cari nama atau situs mitra..."
                 disabled={loading}
-                className="w-full rounded-xl border border-gray-200 bg-gray-50 py-2.5 pl-9 pr-3 text-sm outline-none focus:border-sky-400 focus:bg-white focus:ring-2 focus:ring-sky-100"
+                className="w-full rounded-xl border border-gray-200 dark:border-slate-700 bg-gray-50 dark:bg-slate-800 py-2.5 pl-9 pr-3 text-sm outline-none focus:border-sky-400 focus:bg-white dark:bg-slate-900 focus:ring-2 focus:ring-sky-100"
               />
             </div>
             <div className="flex flex-wrap gap-1.5">
@@ -224,7 +224,7 @@ export default function KemitraanPage({ role }) {
                     setPage(1)
                   }}
                   disabled={loading}
-                  className={`rounded-full border px-3 py-1.5 text-xs font-semibold transition ${filter === item.key ? 'border-sky-200 bg-sky-50 text-sky-700' : 'border-gray-200 bg-white text-gray-500 hover:bg-gray-50'}`}
+                  className={`rounded-full border px-3 py-1.5 text-xs font-semibold transition ${filter === item.key ? 'border-sky-200 bg-sky-50 text-sky-700' : 'border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-gray-500 dark:text-slate-400 hover:bg-gray-50 dark:hover:bg-slate-800 dark:bg-slate-800'}`}
                 >
                   {item.label} ({loading ? '...' : item.count})
                 </button>
@@ -245,7 +245,7 @@ export default function KemitraanPage({ role }) {
         ) : filtered.length === 0 ? (
           <div className="p-12 text-center">
             <Handshake size={32} className="mx-auto mb-3 text-sky-400" />
-            <p className="text-sm text-gray-500">
+            <p className="text-sm text-gray-500 dark:text-slate-400">
               {partners.length === 0
                 ? 'Belum ada mitra.'
                 : 'Tidak ada mitra yang cocok dengan pencarian atau filter.'}
@@ -257,7 +257,7 @@ export default function KemitraanPage({ role }) {
               aria-label="Daftar mitra"
               className="w-full text-left text-sm"
             >
-              <thead className="border-b border-sky-100 bg-sky-50/50 text-xs text-gray-500">
+              <thead className="border-b border-sky-100 dark:border-slate-800 bg-sky-50/50 text-xs text-gray-500 dark:text-slate-400">
                 <tr>
                   <th scope="col" className="px-5 py-4">
                     Mitra
@@ -278,10 +278,10 @@ export default function KemitraanPage({ role }) {
                   <tr key={partner.id} className="hover:bg-sky-50/30">
                     <th
                       scope="row"
-                      className="px-5 py-4 font-semibold text-gray-900"
+                      className="px-5 py-4 font-semibold text-gray-900 dark:text-white"
                     >
                       <div className="flex items-center gap-3">
-                        <span className="h-12 w-12 shrink-0 rounded-xl border border-sky-100 bg-white p-2">
+                        <span className="h-12 w-12 shrink-0 rounded-xl border border-sky-100 dark:border-slate-800 bg-white dark:bg-slate-900 p-2">
                           <PartnerLogo
                             name={partner.name}
                             url={partner.logo_url}
@@ -292,12 +292,12 @@ export default function KemitraanPage({ role }) {
                         <span className="break-words">{partner.name}</span>
                       </div>
                     </th>
-                    <td className="px-5 py-4 text-gray-500">
+                    <td className="px-5 py-4 text-gray-500 dark:text-slate-400">
                       {partner.sort_order}
                     </td>
                     <td className="px-5 py-4">
                       <span
-                        className={`rounded-full px-3 py-1 text-xs font-medium ${partner.is_active ? 'bg-sky-50 text-sky-700' : 'bg-gray-100 text-gray-500'}`}
+                        className={`rounded-full px-3 py-1 text-xs font-medium ${partner.is_active ? 'bg-sky-50 text-sky-700' : 'bg-gray-100 dark:bg-slate-800 text-gray-500 dark:text-slate-400'}`}
                       >
                         {partner.is_active ? 'Aktif' : 'Nonaktif'}
                       </span>
@@ -318,7 +318,7 @@ export default function KemitraanPage({ role }) {
                           aria-label={`${partner.is_active ? 'Nonaktifkan' : 'Aktifkan'} ${partner.name}`}
                           onClick={() => toggleStatus(partner)}
                           disabled={busyId !== null}
-                          className="rounded-lg p-2 text-gray-500 hover:bg-sky-50 hover:text-sky-600 disabled:opacity-40"
+                          className="rounded-lg p-2 text-gray-500 dark:text-slate-400 hover:bg-sky-50 hover:text-sky-600 disabled:opacity-40"
                         >
                           {partner.is_active ? (
                             <EyeOff size={16} />
@@ -334,7 +334,7 @@ export default function KemitraanPage({ role }) {
                             setDeleteTarget(partner)
                           }}
                           disabled={busyId !== null}
-                          className="rounded-lg p-2 text-red-500 hover:bg-red-50 disabled:opacity-40"
+                          className="rounded-lg p-2 text-red-500 hover:bg-red-50 dark:bg-red-950/40 disabled:opacity-40"
                         >
                           <Trash2 size={16} />
                         </button>
@@ -347,8 +347,8 @@ export default function KemitraanPage({ role }) {
           </div>
         )}
         {!loading && !error && filtered.length > PAGE_SIZE && (
-          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-sky-100 px-5 py-4">
-            <p className="text-xs text-gray-500">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-sky-100 dark:border-slate-800 px-5 py-4">
+            <p className="text-xs text-gray-500 dark:text-slate-400">
               Menampilkan {firstIndex + 1}–
               {Math.min(firstIndex + PAGE_SIZE, filtered.length)} dari{' '}
               {filtered.length} mitra
@@ -359,11 +359,11 @@ export default function KemitraanPage({ role }) {
                 aria-label="Halaman sebelumnya"
                 onClick={() => setPage(currentPage - 1)}
                 disabled={currentPage === 1}
-                className="rounded-lg border border-gray-200 p-2 text-gray-500 hover:bg-gray-50 disabled:opacity-40"
+                className="rounded-lg border border-gray-200 dark:border-slate-700 p-2 text-gray-500 dark:text-slate-400 hover:bg-gray-50 dark:hover:bg-slate-800 dark:bg-slate-800 disabled:opacity-40"
               >
                 <ChevronLeft size={16} />
               </button>
-              <span className="text-xs text-gray-500">
+              <span className="text-xs text-gray-500 dark:text-slate-400">
                 {currentPage} / {totalPages}
               </span>
               <button
@@ -371,7 +371,7 @@ export default function KemitraanPage({ role }) {
                 aria-label="Halaman berikutnya"
                 onClick={() => setPage(currentPage + 1)}
                 disabled={currentPage === totalPages}
-                className="rounded-lg border border-gray-200 p-2 text-gray-500 hover:bg-gray-50 disabled:opacity-40"
+                className="rounded-lg border border-gray-200 dark:border-slate-700 p-2 text-gray-500 dark:text-slate-400 hover:bg-gray-50 dark:hover:bg-slate-800 dark:bg-slate-800 disabled:opacity-40"
               >
                 <ChevronRight size={16} />
               </button>

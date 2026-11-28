@@ -6,7 +6,7 @@ import { DEFAULT_ABOUT_INTRO } from '../data/aboutIntro'
 
 function SubTitle({ children }) {
   return (
-    <span className="inline-flex items-center gap-1 text-[12px] font-bold tracking-[0.14em] uppercase text-[#0c4a6e] border border-dashed border-gray-300 rounded-md px-5 py-2.5 mb-6 bg-white">
+    <span className="inline-flex items-center gap-1 text-[12px] font-bold tracking-[0.14em] uppercase text-[#0c4a6e] dark:text-sky-300 border border-dashed border-gray-300 dark:border-slate-700 rounded-md px-5 py-2.5 mb-6 bg-white dark:bg-slate-900">
       {children}
     </span>
   )
@@ -60,7 +60,7 @@ const cards = [
 // dengan halaman pada lebar tetap 1280px, berapa pun lebar panelnya.
 export default function AboutIntroSection({ intro = DEFAULT_ABOUT_INTRO, onNavigate, animate = true, preview = false }) {
   return (
-    <section className={`bg-[#F0F4F8] ${preview ? 'py-16' : 'py-12 md:py-16'}`}>
+    <section className={`bg-[#F0F4F8] dark:bg-slate-900 ${preview ? 'py-16' : 'py-12 md:py-16'}`}>
       <div className={`max-w-7xl mx-auto px-6 grid items-center ${preview ? 'grid-cols-2 gap-10' : 'gap-8 lg:grid-cols-[0.85fr_1.15fr] xl:grid-cols-2 xl:gap-10'}`}>
         <Reveal className={preview ? 'relative' : 'relative mb-8 lg:mb-0'} animate={animate}>
           <div className="rounded-2xl overflow-hidden">
@@ -71,15 +71,15 @@ export default function AboutIntroSection({ intro = DEFAULT_ABOUT_INTRO, onNavig
               loading="lazy"
             />
           </div>
-          <div className={`absolute -bottom-8 bg-white rounded-xl shadow-xl border border-gray-100 px-7 py-6 w-[280px] ${preview ? 'left-10' : 'left-6 md:left-10'}`}>
-            <h4 className="font-bold text-[15px] mb-4">{intro.progress_title}</h4>
+          <div className={`absolute -bottom-8 bg-white dark:bg-slate-800 rounded-xl shadow-xl border border-gray-100 dark:border-slate-700 px-7 py-6 w-[280px] ${preview ? 'left-10' : 'left-6 md:left-10'}`}>
+            <h4 className="font-bold text-[15px] text-gray-900 dark:text-white mb-4">{intro.progress_title}</h4>
             <ProgressBars rows={intro.progress} animate={animate} />
           </div>
         </Reveal>
         <div className="min-w-0">
           <Reveal animate={animate}>
             <SubTitle>{intro.eyebrow}</SubTitle>
-            <h2 className={`${preview ? 'text-[42px]' : 'text-3xl md:text-[42px]'} font-extrabold tracking-tight leading-[1.18] mb-8`}>
+            <h2 className={`${preview ? 'text-[42px]' : 'text-3xl md:text-[42px]'} font-extrabold tracking-tight leading-[1.18] mb-8 text-gray-900 dark:text-white`}>
               {intro.headline}{' '}
               <span className="text-[#0284c7]">{intro.headline_accent}</span>
             </h2>
@@ -90,15 +90,15 @@ export default function AboutIntroSection({ intro = DEFAULT_ABOUT_INTRO, onNavig
               const card = intro[key]
               return (
                 <Reveal key={key} delay={index * 120} animate={animate}>
-                  <div className="bg-white rounded-xl border border-gray-200/80 p-6 h-full hover:border-[#0284c7]/50 transition-colors">
-                    <h3 className="text-lg font-bold mb-2.5 flex items-center gap-2">
+                  <div className="bg-white dark:bg-slate-800 rounded-xl border border-gray-200/80 dark:border-slate-700 p-6 h-full hover:border-[#0284c7]/50 transition-colors">
+                    <h3 className="text-lg font-bold mb-2.5 flex items-center gap-2 text-gray-900 dark:text-white">
                       <span className={`w-2 h-2 rounded-full ${dot}`} />
                       {card.title}
                     </h3>
-                    <p className="text-[13.5px] leading-relaxed text-[#364e52] mb-4">{card.description}</p>
+                    <p className="text-[13.5px] leading-relaxed text-[#364e52] dark:text-slate-300 mb-4">{card.description}</p>
                     <ul className="space-y-2.5">
                       {card.items.map((item, itemIndex) => (
-                        <li key={`${item}-${itemIndex}`} className="flex items-start gap-2 text-[13px] text-[#0c4a6e]">
+                        <li key={`${item}-${itemIndex}`} className="flex items-start gap-2 text-[13px] text-[#0c4a6e] dark:text-sky-300">
                           <CheckCircle2 size={15} className="text-[#0284c7] shrink-0 mt-0.5" />
                           {item}
                         </li>

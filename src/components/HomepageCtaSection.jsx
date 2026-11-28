@@ -12,7 +12,7 @@ export default function HomepageCtaSection({ configuration, onNavigate, preview 
   }
 
   return (
-    <section className={preview ? 'relative px-6 pb-12 md:pb-16 bg-gray-50' : 'relative px-6 pb-12 md:pb-16 bg-gray-50 overflow-hidden'}>
+    <section className={preview ? 'relative px-6 pb-12 md:pb-16 bg-gray-50 dark:bg-slate-900' : 'relative px-6 pb-12 md:pb-16 bg-gray-50 dark:bg-slate-900 overflow-hidden'}>
       <div
         className="absolute inset-0 opacity-50 pointer-events-none"
         style={{
@@ -22,16 +22,16 @@ export default function HomepageCtaSection({ configuration, onNavigate, preview 
         }}
       />
 
-      <div className="relative z-10 max-w-6xl mx-auto bg-white rounded-[2rem] shadow-2xl border border-gray-100 flex flex-col md:flex-row items-center justify-between p-6 md:p-10 lg:p-12 gap-8">
+      <div className="relative z-10 max-w-6xl mx-auto bg-white dark:bg-slate-950 rounded-[2rem] shadow-2xl border border-gray-100 dark:border-slate-800 flex flex-col md:flex-row items-center justify-between p-6 md:p-10 lg:p-12 gap-8">
         <div className="w-full md:w-3/5 flex flex-col items-center md:items-start text-center md:text-left">
           {title && (
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-[#0f172a] leading-tight mb-5">
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-[#0f172a] dark:text-white leading-tight mb-5">
               {title}
             </h2>
           )}
 
           {description && (
-            <p className="text-gray-500 text-base md:text-lg leading-relaxed mb-8 max-w-lg">
+            <p className="text-gray-500 dark:text-slate-400 text-base md:text-lg leading-relaxed mb-8 max-w-lg">
               {description}
             </p>
           )}

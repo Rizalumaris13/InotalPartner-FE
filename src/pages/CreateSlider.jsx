@@ -57,17 +57,17 @@ export default function CreateSlider({
   if (!isAdmin) {
     return (
       <div className="flex min-h-[400px] items-center justify-center">
-        <div className="max-w-md rounded-xl border border-red-200 bg-red-50 p-8 text-center">
+        <div className="max-w-md rounded-xl border border-red-200 dark:border-red-900/50 bg-red-50 dark:bg-red-950/40 p-8 text-center">
           <ShieldAlert
             size={42}
             className="mx-auto mb-4 text-red-500"
           />
 
-          <h2 className="text-lg font-bold text-red-700">
+          <h2 className="text-lg font-bold text-red-700 dark:text-red-400">
             Akses Ditolak
           </h2>
 
-          <p className="mt-2 text-sm text-red-600">
+          <p className="mt-2 text-sm text-red-600 dark:text-red-300">
             Hanya admin yang dapat membuat dan mengelola slider
             Landing Page.
           </p>
@@ -237,7 +237,7 @@ export default function CreateSlider({
 
       <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-xl font-extrabold tracking-tight text-gray-900">
+          <h1 className="text-xl font-extrabold tracking-tight text-gray-900 dark:text-white">
             {isEditing ? 'Edit Slider' : 'Create Slider'}
           </h1>
         </div>
@@ -245,7 +245,7 @@ export default function CreateSlider({
         <button
           type="button"
           onClick={onOpenList}
-          className="flex items-center justify-center gap-2 rounded-lg border border-gray-200 bg-white px-4 py-2.5 text-sm font-medium text-gray-700 transition hover:bg-gray-50"
+          className="flex items-center justify-center gap-2 rounded-lg border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-4 py-2.5 text-sm font-medium text-gray-700 dark:text-slate-200 transition hover:bg-gray-50 dark:hover:bg-slate-700"
         >
           <List size={17} />
           Lihat List Slider
@@ -253,7 +253,7 @@ export default function CreateSlider({
       </div>
 
       {error && (
-        <div className="mb-6 rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-700">
+        <div className="mb-6 rounded-lg border border-red-200 dark:border-red-900/50 bg-red-50 dark:bg-red-950/40 p-4 text-sm text-red-700 dark:text-red-300">
           <strong>Error: </strong>
           {error}
         </div>
@@ -263,9 +263,9 @@ export default function CreateSlider({
 
         <div className="space-y-6">
 
-          <section className="rounded-xl border border-gray-100 bg-white p-6 shadow-sm">
+          <section className="rounded-xl border border-gray-100 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm">
             <div className="mb-5">
-              <h2 className="text-base font-bold text-gray-900">
+              <h2 className="text-base font-bold text-gray-900 dark:text-white">
                 Judul
               </h2>
             </div>
@@ -275,17 +275,17 @@ export default function CreateSlider({
               value={title}
               onChange={(e) => updateDraft('title', e.target.value)}
               placeholder="Contoh: Kreativitas"
-              className="w-full rounded-lg border border-gray-200 px-4 py-3 text-lg font-semibold outline-none transition placeholder:font-normal focus:border-sky-500 focus:ring-2 focus:ring-sky-100"
+              className="w-full rounded-lg border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-4 py-3 text-lg font-semibold text-gray-900 dark:text-slate-100 outline-none transition placeholder:font-normal placeholder:text-gray-400 dark:placeholder:text-slate-500 focus:border-sky-500 focus:ring-2 focus:ring-sky-100 dark:focus:ring-sky-950/40"
             />
           </section>
 
-          <section className="rounded-xl border border-gray-100 bg-white p-6 shadow-sm">
+          <section className="rounded-xl border border-gray-100 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm">
             <div className="mb-5">
-              <h2 className="text-base font-bold text-gray-900">
+              <h2 className="text-base font-bold text-gray-900 dark:text-white">
                 Tombol Action
               </h2>
 
-                <p className="mt-1 text-sm text-gray-500">
+                <p className="mt-1 text-sm text-gray-500 dark:text-slate-400">
                     Kosongkan tombol yang tidak digunakan.
                 </p>
             </div>
@@ -297,7 +297,7 @@ export default function CreateSlider({
                   className=" p-4"
                 >
                   <div className="mb-3 flex items-center justify-between">
-                    <span className="text-sm font-bold text-gray-700">
+                    <span className="text-sm font-bold text-gray-700 dark:text-slate-200">
                       Tombol {index + 1}
                     </span>
 
@@ -305,7 +305,7 @@ export default function CreateSlider({
                       <button
                         type="button"
                         onClick={() => clearButton(index)}
-                        className="rounded-md p-1.5 text-gray-400 transition hover:bg-red-50 hover:text-red-500"
+                        className="rounded-md p-1.5 text-gray-400 dark:text-slate-500 transition hover:bg-red-50 dark:hover:bg-red-950/40 hover:text-red-500"
                         title="Kosongkan tombol"
                       >
                         <X size={16} />
@@ -315,7 +315,7 @@ export default function CreateSlider({
 
                   <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
                     <div>
-                      <label className="mb-1.5 block text-xs font-semibold text-gray-600">
+                      <label className="mb-1.5 block text-xs font-semibold text-gray-600 dark:text-slate-300">
                         Nama Tombol
                       </label>
 
@@ -330,19 +330,19 @@ export default function CreateSlider({
                           )
                         }
                         placeholder="Contoh: Gabung Sekarang"
-                        className="w-full rounded-lg border border-gray-200 bg-white px-3 py-2.5 text-sm outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-100"
+                        className="w-full rounded-lg border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2.5 text-sm text-gray-900 dark:text-slate-100 outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-100 dark:focus:ring-sky-950/40"
                       />
                     </div>
 
                     <div>
-                      <label className="mb-1.5 block text-xs font-semibold text-gray-600">
+                      <label className="mb-1.5 block text-xs font-semibold text-gray-600 dark:text-slate-300">
                         Link
                       </label>
 
                       <div className="relative">
                         <Link
                           size={15}
-                          className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
+                          className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 dark:text-slate-500"
                         />
 
                         <input
@@ -356,7 +356,7 @@ export default function CreateSlider({
                             )
                           }
                           placeholder="/register"
-                          className="w-full rounded-lg border border-gray-200 bg-white py-2.5 pl-9 pr-3 text-sm outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-100"
+                          className="w-full rounded-lg border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-800 py-2.5 pl-9 pr-3 text-sm text-gray-900 dark:text-slate-100 outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-100 dark:focus:ring-sky-950/40"
                         />
                       </div>
                     </div>
@@ -370,17 +370,17 @@ export default function CreateSlider({
 
         <aside className="space-y-6">
 
-          <section className="rounded-xl border border-gray-100 bg-white p-6 shadow-sm">
+          <section className="rounded-xl border border-gray-100 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm">
             <div className="mb-5 flex items-center gap-2">
-              <Image size={19} className="text-gray-500" />
+              <Image size={19} className="text-gray-500 dark:text-slate-400" />
 
-              <h2 className="font-bold text-gray-900">
+              <h2 className="font-bold text-gray-900 dark:text-white">
                 Image
               </h2>
             </div>
 
             {imagePreview ? (
-              <div className="relative overflow-hidden rounded-xl border border-gray-200">
+              <div className="relative overflow-hidden rounded-xl border border-gray-200 dark:border-slate-700">
                 <img
                   src={imagePreview}
                   alt="Slider preview"
@@ -390,15 +390,15 @@ export default function CreateSlider({
                 <button
                   type="button"
                   onClick={removeImage}
-                  className="absolute right-3 top-3 rounded-lg bg-white p-2 text-red-500 shadow-md transition hover:bg-red-50"
+                  className="absolute right-3 top-3 rounded-lg bg-white dark:bg-slate-800 p-2 text-red-500 shadow-md transition hover:bg-red-50 dark:hover:bg-red-950/40"
                   title="Hapus gambar"
                 >
                   <Trash2 size={18} />
                 </button>
 
                 {imageFile && (
-                  <div className="border-t border-gray-100 bg-white px-4 py-3">
-                    <p className="truncate text-sm font-medium text-gray-700">
+                  <div className="border-t border-gray-100 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-3">
+                    <p className="truncate text-sm font-medium text-gray-700 dark:text-slate-200">
                       {imageFile.name}
                     </p>
                   </div>
@@ -410,17 +410,17 @@ export default function CreateSlider({
                 onClick={() =>
                   fileInputRef.current?.click()
                 }
-                className="flex aspect-video w-full flex-col items-center justify-center rounded-xl border-2 border-dashed border-gray-200 bg-gray-50 px-4 transition hover:border-sky-400 hover:bg-sky-50/40"
+                className="flex aspect-video w-full flex-col items-center justify-center rounded-xl border-2 border-dashed border-gray-200 dark:border-slate-700 bg-gray-50 dark:bg-slate-800/60 px-4 transition hover:border-sky-400 dark:hover:border-sky-500 hover:bg-sky-50/40 dark:hover:bg-slate-800"
               >
-                <div className="mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-white text-sky-500 shadow-sm">
+                <div className="mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-white dark:bg-slate-800 text-sky-500 shadow-sm">
                   <Upload size={24} />
                 </div>
 
-                <p className="text-sm font-semibold text-gray-700">
+                <p className="text-sm font-semibold text-gray-700 dark:text-slate-200">
                   Click to upload image
                 </p>
 
-                <p className="mt-1 text-xs text-gray-400">
+                <p className="mt-1 text-xs text-gray-400 dark:text-slate-500">
                   PNG, JPG, WEBP — maksimal 5MB
                 </p>
               </button>
@@ -435,8 +435,8 @@ export default function CreateSlider({
             />
           </section>
 
-          <section className="rounded-xl border border-gray-100 bg-white p-6 shadow-sm">
-            <h2 className="mb-4 text-base font-bold text-gray-900">
+          <section className="rounded-xl border border-gray-100 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm">
+            <h2 className="mb-4 text-base font-bold text-gray-900 dark:text-white">
               Urutan Slider
             </h2>
 
@@ -448,10 +448,10 @@ export default function CreateSlider({
               onChange={(e) =>
                 updateDraft('order', e.target.value)
               }
-              className="w-full max-w-xs rounded-lg border border-gray-200 px-4 py-3 text-sm outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-100"
+              className="w-full max-w-xs rounded-lg border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-4 py-3 text-sm text-gray-900 dark:text-slate-100 outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-100 dark:focus:ring-sky-950/40"
             />
 
-            <p className="mt-2 text-xs text-gray-500">
+            <p className="mt-2 text-xs text-gray-500 dark:text-slate-400">
               Nomor urut harus unik. Dua slider tidak boleh menggunakan nomor urut yang sama.
             </p>
           </section>

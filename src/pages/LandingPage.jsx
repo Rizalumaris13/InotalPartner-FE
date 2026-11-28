@@ -43,7 +43,7 @@ function ScrollIndicator() {
   return (
     <div className="flex flex-col items-center gap-1 animate-bounce">
       <div className="w-6 h-10 rounded-full border-2 border-white/60 flex items-start justify-center pt-1.5">
-        <div className="w-1 h-2 bg-white/80 rounded-full animate-[scrollDot_1.5s_ease-in-out_infinite]" />
+        <div className="w-1 h-2 bg-white dark:bg-slate-900/80 rounded-full animate-[scrollDot_1.5s_ease-in-out_infinite]" />
       </div>
 
       <span className="text-white/50 text-xs tracking-widest uppercase">
@@ -62,7 +62,7 @@ function FloatingStat({
 }) {
   return (
     <div
-      className={`hidden sm:flex absolute z-10 flex-col items-center bg-white rounded-2xl shadow-xl px-5 py-3 min-w-[112px] ${className}`}
+      className={`hidden sm:flex absolute z-10 flex-col items-center bg-white dark:bg-slate-900 rounded-2xl shadow-xl px-5 py-3 min-w-[112px] ${className}`}
       style={{
         animation: `floatY 4.5s ease-in-out ${delay} infinite`,
         '--rot': rotate,
@@ -72,7 +72,7 @@ function FloatingStat({
         {value}
       </span>
 
-      <span className="text-gray-500 text-xs font-semibold tracking-wide mt-1.5 text-center">
+      <span className="text-gray-500 dark:text-slate-400 text-xs font-semibold tracking-wide mt-1.5 text-center">
         {label}
       </span>
     </div>
@@ -399,7 +399,7 @@ export default function LandingPage({ onNavigate }) {
   }, [testiIdx, testiTotal, testiMaxIdx])
 
   return (
-    <div className="min-h-screen bg-white text-gray-800 font-sans overflow-x-hidden">
+    <div className="min-h-screen bg-white dark:bg-slate-900 text-gray-800 dark:text-slate-100 font-sans overflow-x-hidden">
       <style>{`
         @keyframes scrollDot {
           0%, 100% {
@@ -511,7 +511,7 @@ export default function LandingPage({ onNavigate }) {
             {heroSlides.length > 1 && (
               <button
                 onClick={heroPrev}
-                className="absolute left-4 md:left-10 top-1/2 -translate-y-1/2 z-10 w-11 h-11 rounded-full bg-white/10 hover:bg-white/25 border border-white/20 flex items-center justify-center transition-all"
+                className="absolute left-4 md:left-10 top-1/2 -translate-y-1/2 z-10 w-11 h-11 rounded-full bg-white dark:bg-slate-900/10 hover:bg-white dark:bg-slate-900/25 border border-white/20 flex items-center justify-center transition-all"
                 aria-label="Sebelumnya"
               >
                 <ChevronLeft size={22} className="text-white" />
@@ -552,7 +552,7 @@ export default function LandingPage({ onNavigate }) {
                       className={`rounded-full transition-all ${
                         i === safeHeroIdx
                           ? 'w-6 h-2 bg-sky-400'
-                          : 'w-2 h-2 bg-white/30'
+                          : 'w-2 h-2 bg-white dark:bg-slate-900/30'
                       }`}
                     />
                   ))}
@@ -563,7 +563,7 @@ export default function LandingPage({ onNavigate }) {
             {heroSlides.length > 1 && (
               <button
                 onClick={heroNext}
-                className="absolute right-4 md:right-10 top-1/2 -translate-y-1/2 z-10 w-11 h-11 rounded-full bg-white/10 hover:bg-white/25 border border-white/20 flex items-center justify-center transition-all"
+                className="absolute right-4 md:right-10 top-1/2 -translate-y-1/2 z-10 w-11 h-11 rounded-full bg-white dark:bg-slate-900/10 hover:bg-white dark:bg-slate-900/25 border border-white/20 flex items-center justify-center transition-all"
                 aria-label="Berikutnya"
               >
                 <ChevronRight size={22} className="text-white" />
@@ -574,12 +574,12 @@ export default function LandingPage({ onNavigate }) {
 
         {heroLoading && (
           <div className="relative z-10 w-full max-w-4xl px-6 flex flex-col items-center text-center animate-pulse">
-            <div className="h-4 w-36 bg-white/20 rounded-full mb-4" />
-            <div className="h-10 sm:h-14 w-3/4 max-w-2xl bg-white/30 rounded-2xl mb-4" />
-            <div className="h-4 sm:h-5 w-1/2 max-w-lg bg-white/20 rounded-full mb-8" />
+            <div className="h-4 w-36 bg-white dark:bg-slate-900/20 rounded-full mb-4" />
+            <div className="h-10 sm:h-14 w-3/4 max-w-2xl bg-white dark:bg-slate-900/30 rounded-2xl mb-4" />
+            <div className="h-4 sm:h-5 w-1/2 max-w-lg bg-white dark:bg-slate-900/20 rounded-full mb-8" />
             <div className="flex gap-4">
-              <div className="h-11 w-36 bg-white/30 rounded-xl" />
-              <div className="h-11 w-32 bg-white/20 rounded-xl" />
+              <div className="h-11 w-36 bg-white dark:bg-slate-900/30 rounded-xl" />
+              <div className="h-11 w-32 bg-white dark:bg-slate-900/20 rounded-xl" />
             </div>
           </div>
         )}
@@ -602,10 +602,10 @@ export default function LandingPage({ onNavigate }) {
 
       <HomepageServicesSection services={services} />
 
-      <section className="landing-section px-6 bg-gray-50">
+      <section className="landing-section px-6 bg-gray-50 dark:bg-slate-800">
         <div className="max-w-6xl mx-auto">
           <div className="flex flex-wrap items-center justify-between gap-4 mb-8 md:mb-10">
-            <h2 className="text-3xl font-extrabold text-gray-900">
+            <h2 className="text-3xl font-extrabold text-gray-900 dark:text-white">
               Event Update
             </h2>
 
@@ -613,7 +613,7 @@ export default function LandingPage({ onNavigate }) {
               <button
                 onClick={eventC.prev}
                 disabled={!eventC.canPrev}
-                className="w-10 h-10 rounded-full border border-gray-200 flex items-center justify-center hover:border-sky-400 hover:text-sky-500 disabled:opacity-30 transition-all"
+                className="w-10 h-10 rounded-full border border-gray-200 dark:border-slate-700 flex items-center justify-center hover:border-sky-400 hover:text-sky-500 disabled:opacity-30 transition-all"
               >
                 <ChevronLeft size={18} />
               </button>
@@ -621,7 +621,7 @@ export default function LandingPage({ onNavigate }) {
               <button
                 onClick={eventC.next}
                 disabled={!eventC.canNext}
-                className="w-10 h-10 rounded-full border border-gray-200 flex items-center justify-center hover:border-sky-400 hover:text-sky-500 disabled:opacity-30 transition-all"
+                className="w-10 h-10 rounded-full border border-gray-200 dark:border-slate-700 flex items-center justify-center hover:border-sky-400 hover:text-sky-500 disabled:opacity-30 transition-all"
               >
                 <ChevronRight size={18} />
               </button>
@@ -633,7 +633,7 @@ export default function LandingPage({ onNavigate }) {
               {[...Array(3)].map((_, i) => (
                 <div
                   key={i}
-                  className="h-[400px] sm:h-[440px] rounded-3xl bg-slate-100 animate-pulse p-6 flex flex-col justify-between border border-slate-200/60"
+                  className="h-[400px] sm:h-[440px] rounded-3xl bg-slate-100 dark:bg-slate-800 animate-pulse p-6 flex flex-col justify-between border border-slate-200 dark:border-slate-700/60"
                 >
                   <div className="h-7 w-4/5 bg-slate-200 rounded-lg" />
                   <div className="space-y-3">
@@ -653,7 +653,7 @@ export default function LandingPage({ onNavigate }) {
 
           {!eventsLoading && !eventsError && eventItems.length === 0 && (
             <div className="flex items-center justify-center py-6 md:py-8">
-              <p className="text-gray-400">Belum ada event yang dipublikasikan.</p>
+              <p className="text-gray-400 dark:text-slate-400">Belum ada event yang dipublikasikan.</p>
             </div>
           )}
 
@@ -670,7 +670,7 @@ export default function LandingPage({ onNavigate }) {
                 {eventItems.map((ev) => (
                   <div
                     key={ev.id}
-                    className="group relative landing-carousel-item h-[400px] sm:h-[440px] rounded-3xl overflow-hidden shadow-md hover:shadow-2xl transition-shadow duration-300 cursor-pointer bg-gray-200"
+                    className="group relative landing-carousel-item h-[400px] sm:h-[440px] rounded-3xl overflow-hidden shadow-md hover:shadow-2xl transition-shadow duration-300 cursor-pointer bg-gray-200 dark:bg-slate-700"
                   >
                     {ev.img ? (
                       <img
@@ -679,7 +679,7 @@ export default function LandingPage({ onNavigate }) {
                         className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-110"
                       />
                     ) : (
-                      <div className="absolute inset-0 flex items-center justify-center text-gray-400 text-sm">
+                      <div className="absolute inset-0 flex items-center justify-center text-gray-400 dark:text-slate-400 text-sm">
                         Tidak ada gambar
                       </div>
                     )}
@@ -720,10 +720,10 @@ export default function LandingPage({ onNavigate }) {
         </div>
       </section>
 
-      <section className="px-6 pb-12 md:pb-16 bg-gray-50">
+      <section className="px-6 pb-12 md:pb-16 bg-gray-50 dark:bg-slate-800">
         <div className="max-w-6xl mx-auto">
           <div className="flex flex-wrap items-center justify-between gap-4 mb-8 md:mb-10">
-            <h2 className="text-3xl font-extrabold text-gray-900">
+            <h2 className="text-3xl font-extrabold text-gray-900 dark:text-white">
               Article
             </h2>
 
@@ -731,7 +731,7 @@ export default function LandingPage({ onNavigate }) {
               <button
                 onClick={articleC.prev}
                 disabled={!articleC.canPrev}
-                className="w-10 h-10 rounded-full border border-gray-200 flex items-center justify-center hover:border-sky-400 hover:text-sky-500 disabled:opacity-30 transition-all"
+                className="w-10 h-10 rounded-full border border-gray-200 dark:border-slate-700 flex items-center justify-center hover:border-sky-400 hover:text-sky-500 disabled:opacity-30 transition-all"
               >
                 <ChevronLeft size={18} />
               </button>
@@ -739,7 +739,7 @@ export default function LandingPage({ onNavigate }) {
               <button
                 onClick={articleC.next}
                 disabled={!articleC.canNext}
-                className="w-10 h-10 rounded-full border border-gray-200 flex items-center justify-center hover:border-sky-400 hover:text-sky-500 disabled:opacity-30 transition-all"
+                className="w-10 h-10 rounded-full border border-gray-200 dark:border-slate-700 flex items-center justify-center hover:border-sky-400 hover:text-sky-500 disabled:opacity-30 transition-all"
               >
                 <ChevronRight size={18} />
               </button>
@@ -751,7 +751,7 @@ export default function LandingPage({ onNavigate }) {
               {[...Array(3)].map((_, i) => (
                 <div
                   key={i}
-                  className="rounded-2xl bg-white border border-gray-100 shadow-sm overflow-hidden animate-pulse flex flex-col"
+                  className="rounded-2xl bg-white dark:bg-slate-900 border border-gray-100 dark:border-slate-800 shadow-sm overflow-hidden animate-pulse flex flex-col"
                 >
                   <div className="aspect-[16/10] bg-slate-200" />
                   <div className="p-5 flex flex-col flex-1 space-y-3">
@@ -773,7 +773,7 @@ export default function LandingPage({ onNavigate }) {
 
           {!articlesLoading && !articlesError && articleItems.length === 0 && (
             <div className="flex items-center justify-center py-6 md:py-8">
-              <p className="text-gray-400">Belum ada artikel yang dipublikasikan.</p>
+              <p className="text-gray-400 dark:text-slate-400">Belum ada artikel yang dipublikasikan.</p>
             </div>
           )}
 
@@ -790,9 +790,9 @@ export default function LandingPage({ onNavigate }) {
                 {articleItems.map((art) => (
                   <div
                     key={art.id}
-                    className={`group landing-carousel-item rounded-2xl overflow-hidden bg-white shadow-sm hover:shadow-xl transition-shadow duration-300 cursor-pointer flex flex-col ${articleItems.length === 1 ? 'md:flex-row' : ''}`}
+                    className={`group landing-carousel-item rounded-2xl overflow-hidden bg-white dark:bg-slate-900 shadow-sm hover:shadow-xl transition-shadow duration-300 cursor-pointer flex flex-col ${articleItems.length === 1 ? 'md:flex-row' : ''}`}
                   >
-                    <div className={`aspect-[16/10] bg-gray-100 overflow-hidden ${articleItems.length === 1 ? 'md:w-2/5 md:shrink-0' : ''}`}>
+                    <div className={`aspect-[16/10] bg-gray-100 dark:bg-slate-800 overflow-hidden ${articleItems.length === 1 ? 'md:w-2/5 md:shrink-0' : ''}`}>
                       {art.img ? (
                         <img
                           src={art.img}
@@ -800,7 +800,7 @@ export default function LandingPage({ onNavigate }) {
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                         />
                       ) : (
-                        <div className="w-full h-full flex items-center justify-center text-gray-400 text-sm">
+                        <div className="w-full h-full flex items-center justify-center text-gray-400 dark:text-slate-400 text-sm">
                           Tidak ada gambar
                         </div>
                       )}
@@ -815,11 +815,11 @@ export default function LandingPage({ onNavigate }) {
                         {art.title}
                       </h3>
 
-                      <p className="text-gray-500 text-sm leading-relaxed line-clamp-3 mb-3">
+                      <p className="text-gray-500 dark:text-slate-400 text-sm leading-relaxed line-clamp-3 mb-3">
                         {art.excerpt}
                       </p>
 
-                      <p className="text-gray-400 text-xs mt-auto">{art.date}</p>
+                      <p className="text-gray-400 dark:text-slate-400 text-xs mt-auto">{art.date}</p>
                     </div>
                   </div>
                 ))}
@@ -829,7 +829,7 @@ export default function LandingPage({ onNavigate }) {
         </div>
       </section>
 
-      <section className="landing-section px-6 bg-white">
+      <section className="landing-section px-6 bg-white dark:bg-slate-900">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-8 md:mb-10">
             <h2 className="text-3xl md:text-4xl lg:text-[40px] font-bold text-[#1a202c] leading-tight max-w-3xl mx-auto">
@@ -844,7 +844,7 @@ export default function LandingPage({ onNavigate }) {
               {[...Array(2)].map((_, i) => (
                 <div
                   key={i}
-                  className="flex flex-col sm:flex-row items-center sm:items-start gap-5 sm:gap-6 bg-slate-50/60 p-6 rounded-2xl border border-slate-100 animate-pulse"
+                  className="flex flex-col sm:flex-row items-center sm:items-start gap-5 sm:gap-6 bg-slate-50 dark:bg-slate-800/60 p-6 rounded-2xl border border-slate-100 dark:border-slate-800 animate-pulse"
                 >
                   <div className="w-24 h-24 sm:w-[110px] sm:h-[110px] shrink-0 rounded-[1.25rem] bg-slate-200" />
                   <div className="flex-1 w-full space-y-3 text-center sm:text-left">
@@ -867,7 +867,7 @@ export default function LandingPage({ onNavigate }) {
 
           {!testiLoading && !testiError && testimonials.length === 0 && (
             <div className="flex items-center justify-center py-6 md:py-8">
-              <p className="text-gray-400">Belum ada testimoni yang ditampilkan.</p>
+              <p className="text-gray-400 dark:text-slate-400">Belum ada testimoni yang ditampilkan.</p>
             </div>
           )}
 
@@ -896,7 +896,7 @@ export default function LandingPage({ onNavigate }) {
                         key={t.id}
                         className="landing-carousel-item flex flex-col sm:flex-row items-center sm:items-start gap-5 sm:gap-6"
                       >
-                        <div className="w-24 h-24 sm:w-[110px] sm:h-[110px] flex-shrink-0 rounded-[1.25rem] overflow-hidden shadow-sm bg-gray-100 flex items-center justify-center">
+                        <div className="w-24 h-24 sm:w-[110px] sm:h-[110px] flex-shrink-0 rounded-[1.25rem] overflow-hidden shadow-sm bg-gray-100 dark:bg-slate-800 flex items-center justify-center">
                           {photoSrc ? (
                             <img
                               src={photoSrc}
@@ -911,11 +911,11 @@ export default function LandingPage({ onNavigate }) {
                             />
                           ) : null}
                           <div
-                            className={`w-full h-full items-center justify-center bg-gray-100 text-gray-400 ${
+                            className={`w-full h-full items-center justify-center bg-gray-100 dark:bg-slate-800 text-gray-400 dark:text-slate-400 ${
                               photoSrc ? 'hidden' : 'flex'
                             }`}
                           >
-                            <User size={36} className="text-gray-400" />
+                            <User size={36} className="text-gray-400 dark:text-slate-400" />
                           </div>
                         </div>
 
@@ -929,7 +929,7 @@ export default function LandingPage({ onNavigate }) {
                           </p>
 
                           {subtitle && (
-                            <p className="text-gray-500 text-sm">
+                            <p className="text-gray-500 dark:text-slate-400 text-sm">
                               {subtitle}
                             </p>
                           )}
@@ -946,7 +946,7 @@ export default function LandingPage({ onNavigate }) {
                     type="button"
                     onClick={handleTestiPrev}
                     aria-label="Testimonial sebelumnya"
-                    className="w-10 h-10 rounded-full border border-gray-200 flex items-center justify-center text-gray-600 hover:border-sky-400 hover:text-sky-500 hover:bg-sky-50 transition-all focus:outline-none focus:ring-2 focus:ring-sky-400"
+                    className="w-10 h-10 rounded-full border border-gray-200 dark:border-slate-700 flex items-center justify-center text-gray-600 dark:text-slate-300 hover:border-sky-400 hover:text-sky-500 hover:bg-sky-50 dark:bg-sky-950/40 transition-all focus:outline-none focus:ring-2 focus:ring-sky-400"
                   >
                     <ChevronLeft size={18} />
                   </button>
@@ -960,7 +960,7 @@ export default function LandingPage({ onNavigate }) {
                         className={`rounded-full transition-all duration-300 focus:outline-none ${
                           i === testiIdx
                             ? 'w-3.5 h-3.5 bg-[#6366f1]'
-                            : 'w-3.5 h-3.5 bg-gray-200 hover:bg-gray-300'
+                            : 'w-3.5 h-3.5 bg-gray-200 dark:bg-slate-700 hover:bg-gray-300'
                         }`}
                         aria-label={`Ke slide ${i + 1}`}
                       />
@@ -971,7 +971,7 @@ export default function LandingPage({ onNavigate }) {
                     type="button"
                     onClick={handleTestiNext}
                     aria-label="Testimonial berikutnya"
-                    className="w-10 h-10 rounded-full border border-gray-200 flex items-center justify-center text-gray-600 hover:border-sky-400 hover:text-sky-500 hover:bg-sky-50 transition-all focus:outline-none focus:ring-2 focus:ring-sky-400"
+                    className="w-10 h-10 rounded-full border border-gray-200 dark:border-slate-700 flex items-center justify-center text-gray-600 dark:text-slate-300 hover:border-sky-400 hover:text-sky-500 hover:bg-sky-50 dark:bg-sky-950/40 transition-all focus:outline-none focus:ring-2 focus:ring-sky-400"
                   >
                     <ChevronRight size={18} />
                   </button>
@@ -984,7 +984,7 @@ export default function LandingPage({ onNavigate }) {
 
       <PublicPartnerSection />
 
-      <section className="relative px-6 pb-12 md:pb-16 bg-white overflow-hidden">
+      <section className="relative px-6 pb-12 md:pb-16 bg-white dark:bg-slate-900 overflow-hidden">
         <div
           className="absolute -top-24 -left-32 w-[480px] h-[480px] bg-gradient-to-br from-sky-200 to-sky-100 opacity-60 blur-3xl pointer-events-none"
           style={{
@@ -1019,7 +1019,7 @@ export default function LandingPage({ onNavigate }) {
               Saatnya Bersama Beraksi
             </h2>
 
-            <p className="text-gray-500 text-lg max-w-2xl mx-auto">
+            <p className="text-gray-500 dark:text-slate-400 text-lg max-w-2xl mx-auto">
               Indonesia butuh pemuda generasi masa depan emas 2045.
             </p>
           </div>
@@ -1046,9 +1046,9 @@ export default function LandingPage({ onNavigate }) {
         </div>
       </section>
 
-      <section className="landing-section px-6 bg-gray-50">
+      <section className="landing-section px-6 bg-gray-50 dark:bg-slate-800">
         <div className="max-w-7xl mx-auto">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 pb-4 border-b border-gray-200 gap-4">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 pb-4 border-b border-gray-200 dark:border-slate-700 gap-4">
             <div>
               <h2 className="text-3xl md:text-4xl font-extrabold text-[#0f172a]">
                 Informasi & Berita
@@ -1101,7 +1101,7 @@ export default function LandingPage({ onNavigate }) {
             !newsError &&
             newsItems.length === 0 && (
               <div className="flex items-center justify-center py-6 md:py-8">
-                <p className="text-gray-400">
+                <p className="text-gray-400 dark:text-slate-400">
                   Belum ada berita yang dipublikasikan.
                 </p>
               </div>
@@ -1112,7 +1112,7 @@ export default function LandingPage({ onNavigate }) {
             newsItems.length > 0 && (
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
                 <div className={`${newsItems.length > 1 ? 'lg:col-span-7' : 'lg:col-span-12'} group cursor-pointer`}>
-                  <div className="overflow-hidden rounded-xl mb-5 bg-gray-100">
+                  <div className="overflow-hidden rounded-xl mb-5 bg-gray-100 dark:bg-slate-800">
                     {newsItems[0].img ? (
                       <img
                         src={newsItems[0].img}
@@ -1120,7 +1120,7 @@ export default function LandingPage({ onNavigate }) {
                         className={`w-full aspect-[4/3] md:aspect-[16/9] ${newsItems.length > 1 ? 'lg:aspect-[4/3]' : ''} object-cover group-hover:scale-105 transition-transform duration-500`}
                       />
                     ) : (
-                      <div className={`w-full aspect-[4/3] md:aspect-[16/9] ${newsItems.length > 1 ? 'lg:aspect-[4/3]' : ''} flex items-center justify-center bg-gray-200 text-gray-400`}>
+                      <div className={`w-full aspect-[4/3] md:aspect-[16/9] ${newsItems.length > 1 ? 'lg:aspect-[4/3]' : ''} flex items-center justify-center bg-gray-200 dark:bg-slate-700 text-gray-400 dark:text-slate-400`}>
                         Tidak ada gambar
                       </div>
                     )}
@@ -1134,11 +1134,11 @@ export default function LandingPage({ onNavigate }) {
                     {newsItems[0].title}
                   </h3>
 
-                  <p className="text-gray-600 text-base leading-relaxed">
+                  <p className="text-gray-600 dark:text-slate-300 text-base leading-relaxed">
                     {newsItems[0].excerpt}
                   </p>
 
-                  <p className="text-gray-400 text-base mt-2">
+                  <p className="text-gray-400 dark:text-slate-400 text-base mt-2">
                     {newsItems[0].date}
                   </p>
                 </div>
@@ -1149,7 +1149,7 @@ export default function LandingPage({ onNavigate }) {
                       key={news.id}
                       className="flex gap-4 group cursor-pointer items-center sm:items-start"
                     >
-                      <div className="w-[120px] sm:w-[160px] aspect-[4/3] flex-shrink-0 overflow-hidden rounded-lg bg-gray-100">
+                      <div className="w-[120px] sm:w-[160px] aspect-[4/3] flex-shrink-0 overflow-hidden rounded-lg bg-gray-100 dark:bg-slate-800">
                         {news.img ? (
                           <img
                             src={news.img}
@@ -1157,7 +1157,7 @@ export default function LandingPage({ onNavigate }) {
                             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                           />
                         ) : (
-                          <div className="w-full h-full flex items-center justify-center bg-gray-200 text-gray-400 text-xs text-center px-2">
+                          <div className="w-full h-full flex items-center justify-center bg-gray-200 dark:bg-slate-700 text-gray-400 dark:text-slate-400 text-xs text-center px-2">
                             Tidak ada gambar
                           </div>
                         )}
@@ -1172,7 +1172,7 @@ export default function LandingPage({ onNavigate }) {
                           {news.title}
                         </h4>
 
-                        <p className="text-gray-400 text-base mt-2">
+                        <p className="text-gray-400 dark:text-slate-400 text-base mt-2">
                           {news.date}
                         </p>
                       </div>

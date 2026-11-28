@@ -31,13 +31,13 @@ const formatDate = (iso) =>
 
 const StatusBadge = ({ status }) => {
   const styles = {
-    draft: 'text-amber-700 bg-amber-100',
-    published: 'text-emerald-700 bg-emerald-100',
-    taken_down: 'text-red-700 bg-red-100',
+    draft: 'text-amber-700 bg-amber-100 dark:bg-amber-950/60 dark:text-amber-400 dark:border dark:border-amber-800',
+    published: 'text-emerald-700 bg-emerald-100 dark:bg-emerald-950/60 dark:text-emerald-400 dark:border dark:border-emerald-800',
+    taken_down: 'text-red-700 bg-red-100 dark:bg-red-950/60 dark:text-red-400 dark:border dark:border-red-800',
   };
   const labels = { draft: 'Draft', published: 'Dipublikasi', taken_down: 'Diturunkan' };
   return (
-    <span className={`px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider rounded-full ${styles[status] || 'text-gray-700 bg-gray-100'}`}>
+    <span className={`px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider rounded-full ${styles[status] || 'text-gray-700 dark:text-slate-300 bg-gray-100 dark:bg-slate-800'}`}>
       {labels[status] || status}
     </span>
   );
@@ -164,10 +164,10 @@ export default function PostListPage({ onEdit }) {
       {feedback}
       {/* Header */}
       <div className="mb-6">
-        <h1 className="text-xl font-extrabold text-gray-900 tracking-tight">
+        <h1 className="text-xl font-extrabold text-gray-900 dark:text-white tracking-tight">
           {isOperator ? 'Daftar Post Saya' : 'Review Post'}
         </h1>
-        <p className="text-sm text-gray-400 mt-0.5">
+        <p className="text-sm text-gray-400 dark:text-slate-400 mt-0.5">
           {isOperator
             ? 'Post yang sudah kamu simpan. Hanya post berstatus draft yang bisa diedit.'
             : 'Tinjau draft dari operator, lalu publikasikan ke Landing Page.'}
@@ -175,17 +175,17 @@ export default function PostListPage({ onEdit }) {
       </div>
 
       {/* Content Area */}
-      <div className="bg-white border border-gray-100 rounded-xl shadow-sm flex-1 flex flex-col overflow-hidden">
+      <div className="bg-white dark:bg-slate-900 border border-gray-100 dark:border-slate-800 rounded-xl shadow-sm flex-1 flex flex-col overflow-hidden">
         {/* Tabs tipe post */}
-        <div className="px-4 pt-3 border-b border-gray-100 flex gap-1">
+        <div className="px-4 pt-3 border-b border-gray-100 dark:border-slate-800 flex gap-1">
           {POST_TYPES.map((t) => (
             <button
               key={t.key}
               onClick={() => changePostType(t.key)}
               className={`px-4 py-2 text-sm font-medium border-b-2 -mb-px transition-colors ${
                 postType === t.key
-                  ? 'border-sky-500 text-sky-600'
-                  : 'border-transparent text-gray-500 hover:text-gray-800'
+                  ? 'border-sky-500 text-sky-600 dark:text-sky-400'
+                  : 'border-transparent text-gray-500 dark:text-slate-400 hover:text-gray-800 dark:hover:text-slate-200'
               }`}
             >
               {t.label}
@@ -194,15 +194,15 @@ export default function PostListPage({ onEdit }) {
         </div>
 
         {/* Toolbar */}
-        <div className="p-4 border-b border-gray-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="p-4 border-b border-gray-100 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="relative max-w-sm w-full">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" size={16} />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 dark:text-slate-500" size={16} />
             <input
               type="text"
               value={search}
               onChange={(e) => changeSearch(e.target.value)}
               placeholder="Cari judul post..."
-              className="w-full pl-9 pr-4 py-2 bg-gray-50 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:bg-white transition-colors"
+              className="w-full pl-9 pr-4 py-2 bg-gray-50 dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-lg text-sm text-gray-900 dark:text-slate-100 placeholder:text-gray-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:bg-white dark:focus:bg-slate-800 transition-colors"
             />
           </div>
           <div className="flex gap-1.5 flex-wrap">
@@ -212,8 +212,8 @@ export default function PostListPage({ onEdit }) {
                 onClick={() => changeStatusFilter(s.key)}
                 className={`px-3 py-1.5 text-xs font-medium rounded-full border transition-colors ${
                   statusFilter === s.key
-                    ? 'bg-sky-50 text-sky-600 border-sky-200'
-                    : 'bg-white text-gray-500 border-gray-200 hover:bg-gray-50'
+                    ? 'bg-sky-50 dark:bg-sky-950/60 text-sky-600 dark:text-sky-400 border-sky-200 dark:border-sky-800'
+                    : 'bg-white dark:bg-slate-800 text-gray-500 dark:text-slate-400 border-gray-200 dark:border-slate-700 hover:bg-gray-50 dark:hover:bg-slate-700'
                 }`}
               >
                 {s.label}
@@ -227,12 +227,12 @@ export default function PostListPage({ onEdit }) {
           {loading ? (
             <SkeletonTable rows={6} cols={5} />
           ) : error ? (
-            <div className="flex flex-col items-center justify-center h-40 text-red-500 gap-2">
+            <div className="flex flex-col items-center justify-center h-40 text-red-500 dark:text-red-400 gap-2">
               <ShieldAlert size={32} />
               <p className="text-sm font-medium">{error}</p>
             </div>
           ) : pageItems.length === 0 ? (
-            <div className="flex flex-col items-center justify-center h-40 text-gray-400 gap-2">
+            <div className="flex flex-col items-center justify-center h-40 text-gray-400 dark:text-slate-500 gap-2">
               <AlertCircle size={32} />
               <p className="text-sm">
                 {posts.length === 0 ? 'Belum ada post. Buat post pertama lewat menu Buat Post.' : 'Tidak ada post yang cocok dengan filter.'}
@@ -241,48 +241,48 @@ export default function PostListPage({ onEdit }) {
           ) : (
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="bg-gray-50/50 border-b border-gray-100">
-                  <th className="px-6 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wider">Judul</th>
-                  <th className="px-6 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wider">Kategori</th>
-                  {isAdmin && <th className="px-6 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wider">Penulis</th>}
-                  <th className="px-6 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wider">Status</th>
-                  <th className="px-6 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wider">Dibuat</th>
-                  <th className="px-6 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wider text-right">Aksi</th>
+                <tr className="bg-gray-50/50 dark:bg-slate-800/60 border-b border-gray-100 dark:border-slate-800">
+                  <th className="px-6 py-3 text-xs font-semibold text-gray-500 dark:text-slate-400 uppercase tracking-wider">Judul</th>
+                  <th className="px-6 py-3 text-xs font-semibold text-gray-500 dark:text-slate-400 uppercase tracking-wider">Kategori</th>
+                  {isAdmin && <th className="px-6 py-3 text-xs font-semibold text-gray-500 dark:text-slate-400 uppercase tracking-wider">Penulis</th>}
+                  <th className="px-6 py-3 text-xs font-semibold text-gray-500 dark:text-slate-400 uppercase tracking-wider">Status</th>
+                  <th className="px-6 py-3 text-xs font-semibold text-gray-500 dark:text-slate-400 uppercase tracking-wider">Dibuat</th>
+                  <th className="px-6 py-3 text-xs font-semibold text-gray-500 dark:text-slate-400 uppercase tracking-wider text-right">Aksi</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-gray-50">
+              <tbody className="divide-y divide-gray-50 dark:divide-slate-800">
                 {pageItems.map((p) => {
                   const cats = getPostCategories(p);
                   return (
-                    <tr key={p.id} className="hover:bg-sky-50/30 transition-colors">
+                    <tr key={p.id} className="hover:bg-sky-50/30 dark:hover:bg-slate-800/40 transition-colors">
                       <td className="px-6 py-4 max-w-xs">
-                        <p className="text-sm font-medium text-gray-900 truncate">{p.title}</p>
-                        <p className="text-xs text-gray-400 truncate">/{p.slug}</p>
+                        <p className="text-sm font-medium text-gray-900 dark:text-slate-100 truncate">{p.title}</p>
+                        <p className="text-xs text-gray-400 dark:text-slate-500 truncate">/{p.slug}</p>
                       </td>
                       <td className="px-6 py-4">
                         {cats.length ? (
                           <div className="flex flex-wrap gap-1">
                             {cats.map((c) => (
-                              <span key={c.id} className="px-2 py-0.5 text-[11px] font-medium text-sky-700 bg-sky-50 rounded-full">
+                              <span key={c.id} className="px-2 py-0.5 text-[11px] font-medium text-sky-700 dark:text-sky-300 bg-sky-50 dark:bg-sky-950/60 border border-sky-100 dark:border-sky-800 rounded-full">
                                 {c.name}
                               </span>
                             ))}
                           </div>
                         ) : (
-                          <span className="text-gray-300 italic text-sm">-</span>
+                          <span className="text-gray-300 dark:text-slate-600 italic text-sm">-</span>
                         )}
                       </td>
                       {isAdmin && (
-                        <td className="px-6 py-4 text-sm text-gray-600">{p.author?.full_name || '-'}</td>
+                        <td className="px-6 py-4 text-sm text-gray-600 dark:text-slate-400">{p.author?.full_name || '-'}</td>
                       )}
                       <td className="px-6 py-4">
                         <StatusBadge status={p.status} />
                       </td>
-                      <td className="px-6 py-4 text-sm text-gray-500 whitespace-nowrap">{formatDate(p.created_at)}</td>
+                      <td className="px-6 py-4 text-sm text-gray-500 dark:text-slate-400 whitespace-nowrap">{formatDate(p.created_at)}</td>
                       <td className="px-6 py-4 text-right space-x-1 whitespace-nowrap">
                         <button
                           onClick={() => setPreviewPost(p)}
-                          className={`${iconBtn} hover:text-sky-500 hover:bg-sky-50`}
+                          className={`${iconBtn} hover:text-sky-500 dark:hover:text-sky-400 hover:bg-sky-50 dark:hover:bg-slate-800`}
                           title="Preview post"
                         >
                           <Eye size={16} />
@@ -293,7 +293,7 @@ export default function PostListPage({ onEdit }) {
                             onClick={() => canEdit(p) && onEdit?.(postType, p)}
                             disabled={!canEdit(p)}
                             className={`${iconBtn} ${
-                              canEdit(p) ? 'hover:text-sky-500 hover:bg-sky-50' : 'text-gray-300 cursor-not-allowed'
+                              canEdit(p) ? 'hover:text-sky-500 dark:hover:text-sky-400 hover:bg-sky-50 dark:hover:bg-slate-800' : 'text-gray-300 dark:text-slate-700 cursor-not-allowed'
                             }`}
                             title={canEdit(p) ? 'Edit post' : 'Hanya post milikmu yang bisa diedit'}
                           >
@@ -304,7 +304,7 @@ export default function PostListPage({ onEdit }) {
                         {canPublish(p) && (
                           <button
                             onClick={() => handlePublish(p)}
-                            className={`${iconBtn} hover:text-emerald-600 hover:bg-emerald-50`}
+                            className={`${iconBtn} hover:text-emerald-600 dark:hover:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-950/40`}
                             title="Publikasikan ke Landing Page"
                           >
                             <Send size={16} />
@@ -314,7 +314,7 @@ export default function PostListPage({ onEdit }) {
                         {canTakedown(p) && (
                           <button
                             onClick={() => handleTakedown(p)}
-                            className={`${iconBtn} hover:text-red-500 hover:bg-red-50`}
+                            className={`${iconBtn} hover:text-red-500 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40`}
                             title="Turunkan dari Landing Page"
                           >
                             <ArrowDownCircle size={16} />
@@ -331,23 +331,23 @@ export default function PostListPage({ onEdit }) {
 
         {/* Pagination */}
         {!loading && !error && totalPages > 1 && (
-          <div className="p-4 border-t border-gray-100 flex items-center justify-between bg-gray-50/50">
-            <span className="text-xs text-gray-500">
-              Halaman <span className="font-semibold text-gray-700">{page}</span> dari{' '}
-              <span className="font-semibold text-gray-700">{totalPages}</span>
+          <div className="p-4 border-t border-gray-100 dark:border-slate-800 flex items-center justify-between bg-gray-50/50 dark:bg-slate-800/50">
+            <span className="text-xs text-gray-500 dark:text-slate-400">
+              Halaman <span className="font-semibold text-gray-700 dark:text-slate-200">{page}</span> dari{' '}
+              <span className="font-semibold text-gray-700 dark:text-slate-200">{totalPages}</span>
             </span>
             <div className="flex gap-1">
               <button
                 onClick={() => setPage((p) => Math.max(1, p - 1))}
                 disabled={page === 1}
-                className="px-3 py-1 text-xs font-medium text-gray-600 bg-white border border-gray-200 rounded hover:bg-gray-50 disabled:opacity-50"
+                className="px-3 py-1 text-xs font-medium text-gray-600 dark:text-slate-300 bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded hover:bg-gray-50 dark:hover:bg-slate-700 disabled:opacity-50"
               >
                 Prev
               </button>
               <button
                 onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
                 disabled={page === totalPages}
-                className="px-3 py-1 text-xs font-medium text-gray-600 bg-white border border-gray-200 rounded hover:bg-gray-50 disabled:opacity-50"
+                className="px-3 py-1 text-xs font-medium text-gray-600 dark:text-slate-300 bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded hover:bg-gray-50 dark:hover:bg-slate-700 disabled:opacity-50"
               >
                 Next
               </button>
@@ -358,10 +358,10 @@ export default function PostListPage({ onEdit }) {
 
       {/* Modal Preview — memakai komponen yang sama dengan CreatePost */}
       {previewPost && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm p-4">
-          <div className="bg-slate-50 rounded-xl shadow-xl w-full max-w-5xl max-h-[92vh] flex flex-col overflow-hidden">
-            <div className="px-6 py-3 bg-white border-b border-gray-100 flex items-center justify-between gap-3">
-              <div className="flex items-center gap-2 text-sm text-gray-500">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 dark:bg-black/60 backdrop-blur-sm p-4">
+          <div className="bg-slate-50 dark:bg-slate-950 rounded-xl shadow-xl w-full max-w-5xl max-h-[92vh] flex flex-col overflow-hidden border border-slate-200 dark:border-slate-800">
+            <div className="px-6 py-3 bg-white dark:bg-slate-900 border-b border-gray-100 dark:border-slate-800 flex items-center justify-between gap-3">
+              <div className="flex items-center gap-2 text-sm text-gray-500 dark:text-slate-400">
                 <StatusBadge status={previewPost.status} />
                 <span>oleh {previewPost.author?.full_name || '-'}</span>
               </div>
@@ -374,7 +374,7 @@ export default function PostListPage({ onEdit }) {
                     Publikasikan
                   </button>
                 )}
-                <button onClick={closePreview} className="p-2 text-gray-400 hover:text-gray-700" aria-label="Tutup">
+                <button onClick={closePreview} className="p-2 text-gray-400 hover:text-gray-700 dark:hover:text-slate-200" aria-label="Tutup">
                   <X size={18} />
                 </button>
               </div>

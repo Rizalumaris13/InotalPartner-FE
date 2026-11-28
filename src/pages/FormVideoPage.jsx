@@ -202,14 +202,14 @@ export default function FormVideoPage({
       {/* ── Breadcrumb & Action bar ────────────────────────────────────── */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <div className="flex items-center gap-1.5 text-xs text-gray-500 mb-1">
+          <div className="flex items-center gap-1.5 text-xs text-gray-500 dark:text-slate-400 mb-1">
             <span>About</span>
             <ChevronRight size={12} />
             <span>Video Profil</span>
             <ChevronRight size={12} />
-            <span className="text-gray-900 font-semibold">{isEditing ? 'Edit Video' : 'Tambah Video'}</span>
+            <span className="text-gray-900 dark:text-white font-semibold">{isEditing ? 'Edit Video' : 'Tambah Video'}</span>
           </div>
-          <h1 className="text-xl font-bold text-gray-900 tracking-tight">
+          <h1 className="text-xl font-bold text-gray-900 dark:text-white tracking-tight">
             {isEditing ? 'Edit Video Profil' : 'Tambah Video Profil Baru'}
           </h1>
         </div>
@@ -217,7 +217,7 @@ export default function FormVideoPage({
         <button
           type="button"
           onClick={onOpenList}
-          className="inline-flex items-center gap-2 px-3.5 py-2 border border-gray-200 bg-white text-gray-700 rounded-lg text-sm font-medium hover:bg-gray-50 transition self-start sm:self-auto shadow-sm"
+          className="inline-flex items-center gap-2 px-3.5 py-2 border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-gray-700 dark:text-slate-200 rounded-lg text-sm font-medium hover:bg-gray-50 dark:hover:bg-slate-800 dark:bg-slate-800 transition self-start sm:self-auto shadow-sm"
         >
           <List size={16} />
           Daftar Video
@@ -226,7 +226,7 @@ export default function FormVideoPage({
 
       {/* ── Banner Proteksi Non-Admin ──────────────────────────────────── */}
       {!isAdmin && (
-        <div className="flex items-center gap-3 p-4 bg-amber-50 border border-amber-200 rounded-2xl text-amber-800 text-xs">
+        <div className="flex items-center gap-3 p-4 bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900/50 rounded-2xl text-amber-800 dark:text-amber-300 text-xs">
           <ShieldAlert size={18} className="shrink-0 text-amber-600" />
           <span>
             Hanya <strong>Admin</strong> atau <strong>Super Admin</strong> yang
@@ -237,7 +237,7 @@ export default function FormVideoPage({
 
       {/* ── Notifikasi Error ───────────────────────────────────────────── */}
       {error && (
-        <div className="flex items-center justify-between p-4 bg-red-50 border border-red-200 rounded-2xl text-red-700 text-xs animate-in fade-in duration-200">
+        <div className="flex items-center justify-between p-4 bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900/50 rounded-2xl text-red-700 dark:text-red-300 text-xs animate-in fade-in duration-200">
           <div className="flex items-center gap-2">
             <AlertCircle size={16} className="shrink-0 text-red-600" />
             <span>{error}</span>
@@ -245,7 +245,7 @@ export default function FormVideoPage({
           <button
             type="button"
             onClick={() => setError('')}
-            className="text-red-500 hover:text-red-700 p-1"
+            className="text-red-500 hover:text-red-700 dark:text-red-300 p-1"
           >
             <X size={14} />
           </button>
@@ -256,10 +256,10 @@ export default function FormVideoPage({
       <form onSubmit={handleSubmit}>
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_380px]">
           {/* KOLOM KIRI: FORM INPUT */}
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden flex flex-col justify-between">
+          <div className="bg-white dark:bg-slate-900 rounded-xl border border-gray-100 dark:border-slate-800 shadow-sm overflow-hidden flex flex-col justify-between">
             <div className="p-6 sm:p-8 space-y-6">
               {loadingDetail ? (
-                <div className="py-16 text-center text-gray-400">
+                <div className="py-16 text-center text-gray-400 dark:text-slate-500">
                   <div className="w-8 h-8 border-2 border-sky-500 border-t-transparent rounded-full animate-spin mx-auto mb-3" />
                   <p className="text-xs font-medium">Memuat detail data video...</p>
                 </div>
@@ -268,14 +268,14 @@ export default function FormVideoPage({
                   {/* Input Judul Video */}
                   <div className="space-y-1.5">
                     <div className="flex items-center justify-between">
-                      <label className="text-xs font-semibold text-gray-700">
+                      <label className="text-xs font-semibold text-gray-700 dark:text-slate-200">
                         Judul Video <span className="text-red-500">*</span>
                       </label>
                       <span
                         className={`text-[11px] ${
                           title.length > 255
                             ? 'text-red-500 font-bold'
-                            : 'text-gray-400'
+                            : 'text-gray-400 dark:text-slate-500'
                         }`}
                       >
                         {title.length}/255 karakter
@@ -289,13 +289,13 @@ export default function FormVideoPage({
                       maxLength={255}
                       disabled={!isAdmin || saving}
                       required
-                      className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-gray-800 placeholder:text-gray-400 focus:outline-none focus:border-sky-500 focus:bg-white transition-colors"
+                      className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs text-gray-800 dark:text-slate-100 placeholder:text-gray-400 dark:text-slate-500 focus:outline-none focus:border-sky-500 focus:bg-white dark:bg-slate-900 transition-colors"
                     />
                   </div>
 
                   {/* Input URL Video YouTube */}
                   <div className="space-y-1.5">
-                    <label className="text-xs font-semibold text-gray-700">
+                    <label className="text-xs font-semibold text-gray-700 dark:text-slate-200">
                       URL Video YouTube <span className="text-red-500">*</span>
                     </label>
                     <input
@@ -305,16 +305,16 @@ export default function FormVideoPage({
                       onChange={(e) => setVideoUrl(e.target.value)}
                       disabled={!isAdmin || saving}
                       required
-                      className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-gray-800 font-mono placeholder:text-gray-400 focus:outline-none focus:border-sky-500 focus:bg-white transition-colors"
+                      className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs text-gray-800 dark:text-slate-100 font-mono placeholder:text-gray-400 dark:text-slate-500 focus:outline-none focus:border-sky-500 focus:bg-white dark:bg-slate-900 transition-colors"
                     />
-                    <p className="text-[11px] text-gray-400">
+                    <p className="text-[11px] text-gray-400 dark:text-slate-500">
                       Format didukung: tautan YouTube standar (watch?v=...), tautan pendek (youtu.be/...), shorts, atau embed.
                     </p>
                   </div>
 
                   {/* Input Deskripsi Video */}
                   <div className="space-y-1.5">
-                    <label className="text-xs font-semibold text-gray-700">
+                    <label className="text-xs font-semibold text-gray-700 dark:text-slate-200">
                       Deskripsi Video (Opsional)
                     </label>
                     <textarea
@@ -323,17 +323,17 @@ export default function FormVideoPage({
                       value={description}
                       onChange={(e) => setDescription(e.target.value)}
                       disabled={!isAdmin || saving}
-                      className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-gray-800 placeholder:text-gray-400 focus:outline-none focus:border-sky-500 focus:bg-white transition-colors resize-y"
+                      className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs text-gray-800 dark:text-slate-100 placeholder:text-gray-400 dark:text-slate-500 focus:outline-none focus:border-sky-500 focus:bg-white dark:bg-slate-900 transition-colors resize-y"
                     />
                   </div>
 
                   {/* Status Aktif */}
-                  <div className="flex items-center justify-between p-4 bg-slate-50 border border-slate-200/70 rounded-xl">
+                  <div className="flex items-center justify-between p-4 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700/70 rounded-xl">
                     <div>
-                      <p className="text-xs font-semibold text-gray-800">
+                      <p className="text-xs font-semibold text-gray-800 dark:text-slate-100">
                         Status Publikasi Video
                       </p>
-                      <p className="text-[11px] text-gray-500 mt-0.5">
+                      <p className="text-[11px] text-gray-500 dark:text-slate-400 mt-0.5">
                         Jika aktif, video ini akan ditampilkan pada section Video Profil di halaman publik.
                       </p>
                     </div>
@@ -345,7 +345,7 @@ export default function FormVideoPage({
                         disabled={!isAdmin || saving}
                         className="sr-only peer"
                       />
-                      <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-sky-500" />
+                      <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white dark:bg-slate-900 after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-sky-500" />
                     </label>
                   </div>
                 </>
@@ -353,12 +353,12 @@ export default function FormVideoPage({
             </div>
 
             {/* Form Actions Footer */}
-            <div className="px-6 md:px-8 py-4 bg-gray-50/80 border-t border-gray-100 flex items-center justify-end gap-3">
+            <div className="px-6 md:px-8 py-4 bg-gray-50 dark:bg-slate-800/80 border-t border-gray-100 dark:border-slate-800 flex items-center justify-end gap-3">
               <button
                 type="button"
                 onClick={onOpenList}
                 disabled={saving}
-                className="px-5 py-2.5 rounded-xl border border-gray-200 bg-white text-gray-700 text-sm font-semibold hover:bg-gray-50 transition shadow-sm disabled:opacity-50"
+                className="px-5 py-2.5 rounded-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-gray-700 dark:text-slate-200 text-sm font-semibold hover:bg-gray-50 dark:hover:bg-slate-800 dark:bg-slate-800 transition shadow-sm disabled:opacity-50"
               >
                 Batal
               </button>
@@ -379,13 +379,13 @@ export default function FormVideoPage({
 
           {/* KOLOM KANAN: PRATINJAU KARTU VIDEO PROFIL */}
           <aside className="space-y-4">
-            <section className="rounded-xl border border-gray-100 bg-white p-6 shadow-sm">
+            <section className="rounded-xl border border-gray-100 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm">
               <div className="mb-4">
                 <span className="text-xs font-bold uppercase tracking-wider text-sky-600 flex items-center gap-1.5">
                   <Video size={15} />
                   Pratinjau Video Profil
                 </span>
-                <p className="text-xs text-gray-500 mt-1">
+                <p className="text-xs text-gray-500 dark:text-slate-400 mt-1">
                   Tampilan kartu video yang muncul pada section Video Profil di halaman publik.
                 </p>
               </div>
@@ -408,7 +408,7 @@ export default function FormVideoPage({
                     />
                   ) : (
                     <div className="absolute inset-0 bg-[#0c4a6e] flex flex-col items-center justify-center p-6 text-center text-white/60">
-                      <div className="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center mb-2 text-sky-400">
+                      <div className="w-12 h-12 rounded-full bg-white dark:bg-slate-900/10 flex items-center justify-center mb-2 text-sky-400">
                         <Video size={24} />
                       </div>
                       <p className="text-xs font-medium text-white/80">Masukkan URL YouTube yang valid</p>
@@ -421,7 +421,7 @@ export default function FormVideoPage({
 
                   {/* Play Button Icon */}
                   <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                    <span className="relative grid place-items-center w-12 h-12 rounded-full bg-white/95 text-[#0c4a6e] shadow-lg transition-transform duration-300 group-hover:scale-110">
+                    <span className="relative grid place-items-center w-12 h-12 rounded-full bg-white dark:bg-slate-900/95 text-[#0c4a6e] shadow-lg transition-transform duration-300 group-hover:scale-110">
                       <Play size={18} className="fill-[#0c4a6e] ml-0.5" />
                     </span>
                   </div>
@@ -444,15 +444,15 @@ export default function FormVideoPage({
                 </div>
 
                 {/* Detail Meta Pratinjau */}
-                <div className="p-3.5 bg-slate-50 border border-slate-200/80 rounded-xl space-y-2 text-xs">
+                <div className="p-3.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700/80 rounded-xl space-y-2 text-xs">
                   {/* Status Publikasi */}
-                  <div className="flex items-center justify-between pb-2 border-b border-slate-200/60">
-                    <span className="text-gray-500 font-medium">Status Publikasi</span>
+                  <div className="flex items-center justify-between pb-2 border-b border-slate-200 dark:border-slate-700/60">
+                    <span className="text-gray-500 dark:text-slate-400 font-medium">Status Publikasi</span>
                     <span
                       className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full font-semibold text-[11px] ${
                         isActive
-                          ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-                          : 'bg-gray-100 text-gray-600 border border-gray-200'
+                          ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 border border-emerald-200 dark:border-emerald-900/50'
+                          : 'bg-gray-100 dark:bg-slate-800 text-gray-600 dark:text-slate-300 border border-gray-200 dark:border-slate-700'
                       }`}
                     >
                       <span
@@ -466,14 +466,14 @@ export default function FormVideoPage({
 
                   {/* Status URL YouTube */}
                   <div className="flex items-start justify-between gap-2 pt-0.5">
-                    <span className="text-gray-500 font-medium shrink-0">Sumber Video</span>
+                    <span className="text-gray-500 dark:text-slate-400 font-medium shrink-0">Sumber Video</span>
                     {detectedYouTubeId ? (
                       <div className="text-right min-w-0">
                         <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-600">
                           <CheckCircle2 size={13} />
                           YouTube ID: <span className="font-mono">{detectedYouTubeId}</span>
                         </span>
-                        <p className="text-[10px] text-gray-400 truncate max-w-[200px]" title={videoUrl}>
+                        <p className="text-[10px] text-gray-400 dark:text-slate-500 truncate max-w-[200px]" title={videoUrl}>
                           {videoUrl}
                         </p>
                       </div>

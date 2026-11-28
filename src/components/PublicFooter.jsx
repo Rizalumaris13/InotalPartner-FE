@@ -70,7 +70,7 @@ export default function PublicFooter({ onNavigate }) {
   ].filter((item) => Boolean(item.url && item.url.trim() !== ''))
 
   return (
-    <footer className="bg-[#0b1329] text-gray-400 border-t border-slate-800/80">
+    <footer className="bg-[#0b1329] dark:bg-slate-950 text-gray-400 dark:text-slate-400 border-t border-slate-800/80 dark:border-slate-800">
       <div className="max-w-7xl mx-auto px-6 lg:px-8 pt-14 pb-10">
         {/* ── 4 Kolom Utama Footer ───────────────────────────────────────── */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 mb-12">

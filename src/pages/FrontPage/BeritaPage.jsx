@@ -286,7 +286,7 @@ export default function BeritaPage({ onNavigate }) {
 
   return (
     <div
-      className="min-h-screen bg-white text-[#0c4a6e]"
+      className="min-h-screen bg-white dark:bg-slate-900 text-[#0c4a6e]"
       style={{
         fontFamily:
           "'Mona Sans', system-ui, sans-serif",
@@ -317,7 +317,7 @@ export default function BeritaPage({ onNavigate }) {
 
                 <Search
                   size={16}
-                  className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none"
+                  className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 dark:text-slate-400 pointer-events-none"
                 />
 
                 <input
@@ -331,7 +331,7 @@ export default function BeritaPage({ onNavigate }) {
                     setPage(1)
                   }}
                   placeholder="Cari judul, isi, atau kategori..."
-                  className="w-full pl-11 pr-4 py-3.5 rounded-xl border border-gray-200 bg-white text-[14px] placeholder:text-gray-400 focus:outline-none focus:border-[#0284c7] focus:ring-2 focus:ring-[#0284c7]/15 transition-all"
+                  className="w-full pl-11 pr-4 py-3.5 rounded-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-[14px] placeholder:text-gray-400 dark:text-slate-400 focus:outline-none focus:border-[#0284c7] focus:ring-2 focus:ring-[#0284c7]/15 transition-all"
                 />
 
               </div>
@@ -342,7 +342,7 @@ export default function BeritaPage({ onNavigate }) {
                   <button
                     type="button"
                     onClick={() => setSortOpen((prev) => !prev)}
-                    className="flex w-full items-center justify-between rounded-2xl border border-slate-200 bg-white px-5 py-3.5 text-sm font-semibold text-[#064C73] shadow-sm transition hover:border-[#008ACB] hover:shadow-md"
+                    className="flex w-full items-center justify-between rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-5 py-3.5 text-sm font-semibold text-[#064C73] shadow-sm transition hover:border-[#008ACB] hover:shadow-md"
                   >
                     <span>
                       {sortBy === 'terbaru' && 'Terbaru'}
@@ -359,7 +359,7 @@ export default function BeritaPage({ onNavigate }) {
                   </button>
 
                   {sortOpen && (
-                    <div className="absolute right-0 z-50 mt-2 w-full overflow-hidden rounded-2xl border border-slate-200 bg-white p-1.5 shadow-xl">
+                    <div className="absolute right-0 z-50 mt-2 w-full overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-1.5 shadow-xl">
                       {[
                         { value: 'terbaru', label: 'Terbaru' },
                         { value: 'terlama', label: 'Terlama' },
@@ -375,7 +375,7 @@ export default function BeritaPage({ onNavigate }) {
                           className={`w-full rounded-xl px-4 py-3 text-left text-sm font-medium transition ${
                             sortBy === option.value
                               ? 'bg-[#008ACB] text-white'
-                              : 'text-[#064C73] hover:bg-sky-50 hover:text-[#008ACB]'
+                              : 'text-[#064C73] hover:bg-sky-50 dark:bg-sky-950/40 hover:text-[#008ACB]'
                           }`}
                         >
                           {option.label}
@@ -414,7 +414,7 @@ export default function BeritaPage({ onNavigate }) {
                     className={`ml-1.5 text-[11px] ${
                       category === c.name
                         ? 'text-white/70'
-                        : 'text-gray-400'
+                        : 'text-gray-400 dark:text-slate-400'
                     }`}
                   >
                     {c.count}
@@ -440,7 +440,7 @@ export default function BeritaPage({ onNavigate }) {
 
               </h2>
 
-              <span className="text-[12px] text-gray-400">
+              <span className="text-[12px] text-gray-400 dark:text-slate-400">
                 {filtered.length} news
               </span>
 
@@ -450,9 +450,9 @@ export default function BeritaPage({ onNavigate }) {
 
               <div className="px-6 py-10 text-center">
 
-                <div className="mx-auto mb-4 h-8 w-8 animate-spin rounded-full border-2 border-gray-200 border-t-[#0284c7]" />
+                <div className="mx-auto mb-4 h-8 w-8 animate-spin rounded-full border-2 border-gray-200 dark:border-slate-700 border-t-[#0284c7]" />
 
-                <p className="text-sm text-gray-400">
+                <p className="text-sm text-gray-400 dark:text-slate-400">
                   Memuat berita...
                 </p>
 
@@ -460,13 +460,13 @@ export default function BeritaPage({ onNavigate }) {
 
             ) : newsError ? (
 
-              <div className="px-6 py-10 text-center border border-dashed border-red-200 rounded-2xl">
+              <div className="px-6 py-10 text-center border border-dashed border-red-200 dark:border-red-900/50 rounded-2xl">
 
                 <p className="text-red-500 font-bold text-lg mb-2">
                   Gagal memuat berita
                 </p>
 
-                <p className="text-sm text-gray-400 mb-5">
+                <p className="text-sm text-gray-400 dark:text-slate-400 mb-5">
                   {newsError}
                 </p>
 
@@ -483,7 +483,7 @@ export default function BeritaPage({ onNavigate }) {
 
             ) : visible.length === 0 ? (
 
-              <div className="text-center px-6 py-10 border border-dashed border-gray-200 rounded-2xl">
+              <div className="text-center px-6 py-10 border border-dashed border-gray-200 dark:border-slate-700 rounded-2xl">
 
                 <p className="text-[#0c4a6e] font-bold text-lg mb-2">
                   Nggak ada hasilnya
@@ -520,7 +520,7 @@ export default function BeritaPage({ onNavigate }) {
                   >
 
                     <article
-                      className={`group h-full min-w-0 bg-white border border-gray-200/80 rounded-xl overflow-hidden hover:border-[#0284c7]/50 transition-colors flex flex-col cursor-pointer ${visible.length === 1 ? 'md:flex-row' : ''}`}
+                      className={`group h-full min-w-0 bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-700/80 rounded-xl overflow-hidden hover:border-[#0284c7]/50 transition-colors flex flex-col cursor-pointer ${visible.length === 1 ? 'md:flex-row' : ''}`}
                       onClick={() => {
                         if (p.slug) {
                           onNavigate?.(
@@ -545,7 +545,7 @@ export default function BeritaPage({ onNavigate }) {
 
                           <div className="absolute inset-0 w-full h-full bg-[#F0F4F8] flex items-center justify-center">
 
-                            <span className="text-sm text-gray-400">
+                            <span className="text-sm text-gray-400 dark:text-slate-400">
                               Tidak ada gambar
                             </span>
 
@@ -557,7 +557,7 @@ export default function BeritaPage({ onNavigate }) {
                             {p.categories.map((name) => (
                               <span
                                 key={name}
-                                className="bg-white/95 backdrop-blur rounded-md px-2.5 py-1 text-[11px] font-bold text-[#0284c7]"
+                                className="bg-white dark:bg-slate-900/95 backdrop-blur rounded-md px-2.5 py-1 text-[11px] font-bold text-[#0284c7]"
                               >
                                 {name}
                               </span>
@@ -567,7 +567,7 @@ export default function BeritaPage({ onNavigate }) {
 
                       <div className="p-5 flex flex-col flex-1 min-w-0">
 
-                        <div className="flex flex-wrap items-center gap-2 text-[12px] text-gray-400 mb-3">
+                        <div className="flex flex-wrap items-center gap-2 text-[12px] text-gray-400 dark:text-slate-400 mb-3">
 
                           <span>
                             {formatDate(p.publishedAt)}
@@ -638,7 +638,7 @@ export default function BeritaPage({ onNavigate }) {
                     disabled={
                       currentPage === 1
                     }
-                    className="w-10 h-10 rounded-lg border border-gray-200 flex items-center justify-center text-[#0c4a6e] disabled:opacity-30 disabled:cursor-not-allowed hover:border-[#0284c7]/50 transition-colors"
+                    className="w-10 h-10 rounded-lg border border-gray-200 dark:border-slate-700 flex items-center justify-center text-[#0c4a6e] disabled:opacity-30 disabled:cursor-not-allowed hover:border-[#0284c7]/50 transition-colors"
                   >
                     <ChevronLeft
                       size={16}
@@ -662,7 +662,7 @@ export default function BeritaPage({ onNavigate }) {
                       className={`w-10 h-10 rounded-lg border text-[14px] font-bold transition-all ${
                         n === currentPage
                           ? 'bg-[#0284c7] border-[#0284c7] text-white'
-                          : 'border-gray-200 text-[#0c4a6e] hover:border-[#0284c7]/50'
+                          : 'border-gray-200 dark:border-slate-700 text-[#0c4a6e] hover:border-[#0284c7]/50'
                       }`}
                     >
                       {n}
@@ -683,7 +683,7 @@ export default function BeritaPage({ onNavigate }) {
                       currentPage ===
                       totalPages
                     }
-                    className="w-10 h-10 rounded-lg border border-gray-200 flex items-center justify-center text-[#0c4a6e] disabled:opacity-30 disabled:cursor-not-allowed hover:border-[#0284c7]/50 transition-colors"
+                    className="w-10 h-10 rounded-lg border border-gray-200 dark:border-slate-700 flex items-center justify-center text-[#0c4a6e] disabled:opacity-30 disabled:cursor-not-allowed hover:border-[#0284c7]/50 transition-colors"
                   >
                     <ChevronRight
                       size={16}
@@ -698,7 +698,7 @@ export default function BeritaPage({ onNavigate }) {
 
           <aside className="min-w-0 space-y-6 xl:sticky xl:top-24 xl:self-start">
 
-            <div className="bg-white border border-gray-200/80 rounded-xl overflow-hidden">
+            <div className="bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-700/80 rounded-xl overflow-hidden">
 
               <div className="bg-[#0c4a6e] px-5 py-3.5 flex items-center gap-2">
 
@@ -717,7 +717,7 @@ export default function BeritaPage({ onNavigate }) {
 
                 {popularNews.length === 0 ? (
 
-                  <div className="p-5 text-sm text-gray-400">
+                  <div className="p-5 text-sm text-gray-400 dark:text-slate-400">
                     Belum ada berita populer.
                   </div>
 
@@ -738,7 +738,7 @@ export default function BeritaPage({ onNavigate }) {
                           }
 
                         }}
-                        className="w-full text-left px-5 py-4 border-b border-gray-100 last:border-b-0 hover:bg-[#F0F4F8] transition-colors"
+                        className="w-full text-left px-5 py-4 border-b border-gray-100 dark:border-slate-800 last:border-b-0 hover:bg-[#F0F4F8] transition-colors"
                       >
 
                         <div className="flex gap-3 items-start">
@@ -757,7 +757,7 @@ export default function BeritaPage({ onNavigate }) {
 
                             {news.viewCount > 0 && (
 
-                              <div className="flex items-center gap-1.5 text-[11px] text-gray-400 mt-2">
+                              <div className="flex items-center gap-1.5 text-[11px] text-gray-400 dark:text-slate-400 mt-2">
 
                                 <Eye
                                   size={12}
@@ -789,7 +789,7 @@ export default function BeritaPage({ onNavigate }) {
 
             </div>
 
-            <div className="bg-white border border-gray-200/80 rounded-xl overflow-hidden">
+            <div className="bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-700/80 rounded-xl overflow-hidden">
 
               <div className="bg-[#0c4a6e] px-5 py-3.5 flex items-center gap-2">
 
@@ -825,7 +825,7 @@ export default function BeritaPage({ onNavigate }) {
                         {c.name}
                       </span>
 
-                      <span className="text-[11px] text-gray-400">
+                      <span className="text-[11px] text-gray-400 dark:text-slate-400">
                         {c.count}
                       </span>
 
@@ -857,7 +857,7 @@ export default function BeritaPage({ onNavigate }) {
                       'partnership'
                     )
                   }
-                  className="inline-flex items-center gap-2 bg-white text-[#0284c7] font-bold text-[13px] px-4 py-2.5 rounded-lg transition-transform hover:translate-y-[-1px]"
+                  className="inline-flex items-center gap-2 bg-white dark:bg-slate-900 text-[#0284c7] font-bold text-[13px] px-4 py-2.5 rounded-lg transition-transform hover:translate-y-[-1px]"
                 >
 
                   Hubungi Kami

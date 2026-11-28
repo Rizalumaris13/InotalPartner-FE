@@ -160,9 +160,9 @@ export default function ListAboutPage({ onAddNew, onEdit }) {
   if (!isAdmin) {
     return (
       <div className="flex min-h-[400px] items-center justify-center">
-        <div className="max-w-md rounded-xl border border-red-200 bg-red-50 p-8 text-center">
+        <div className="max-w-md rounded-xl border border-red-200 dark:border-red-900/50 bg-red-50 dark:bg-red-950/40 p-8 text-center">
           <ShieldAlert size={42} className="mx-auto mb-4 text-red-500" />
-          <h2 className="text-lg font-bold text-red-700">Akses Ditolak</h2>
+          <h2 className="text-lg font-bold text-red-700 dark:text-red-300">Akses Ditolak</h2>
           <p className="mt-2 text-sm text-red-600">
             Hanya admin dan super_admin yang dapat mengakses fitur pengelolaan About.
           </p>
@@ -171,14 +171,14 @@ export default function ListAboutPage({ onAddNew, onEdit }) {
     )
   }
 
-  const iconBtn = 'p-1.5 rounded-lg transition-colors text-gray-400'
+  const iconBtn = 'p-1.5 rounded-lg transition-colors text-gray-400 dark:text-slate-500'
 
   return (
     <div className="flex flex-col h-full relative space-y-5 pb-10">
       {/* ── Header ──────────────────────────────────────────────────────── */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-xl font-extrabold text-gray-900 tracking-tight">
+          <h1 className="text-xl font-extrabold text-gray-900 dark:text-white tracking-tight">
             List Anggota Tim
           </h1>
         </div>
@@ -195,31 +195,31 @@ export default function ListAboutPage({ onAddNew, onEdit }) {
 
       {/* ── Feedback Message ─────────────────────────────────────────────── */}
       {feedbackMessage && (
-        <div className="flex items-center gap-2 p-3 bg-emerald-50 border border-emerald-200 text-emerald-700 rounded-xl text-sm animate-in fade-in duration-200">
+        <div className="flex items-center gap-2 p-3 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900/50 text-emerald-700 rounded-xl text-sm animate-in fade-in duration-200">
           <CheckCircle2 size={16} className="shrink-0 text-emerald-500" />
           <span>{feedbackMessage}</span>
         </div>
       )}
 
       {/* ── Filter Bar ──────────────────────────────────────────────────── */}
-      <div className="bg-white p-4 rounded-2xl border border-sky-100 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div className="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-sky-100 dark:border-slate-800 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
         {/* Search */}
         <div className="relative w-full sm:w-80">
           <Search
             size={16}
-            className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400"
+            className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 dark:text-slate-500"
           />
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Cari nama, jabatan..."
-            className="w-full pl-9 pr-4 py-2 bg-gray-50/70 border border-gray-200 rounded-xl text-sm focus:outline-none focus:border-sky-400 focus:bg-white transition-all placeholder:text-gray-400"
+            className="w-full pl-9 pr-4 py-2 bg-gray-50 dark:bg-slate-800/70 border border-gray-200 dark:border-slate-700 rounded-xl text-sm focus:outline-none focus:border-sky-400 focus:bg-white dark:bg-slate-900 transition-all placeholder:text-gray-400 dark:text-slate-500"
           />
           {search && (
             <button
               onClick={() => setSearch('')}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 dark:text-slate-500 hover:text-gray-600 dark:text-slate-300"
             >
               <X size={14} />
             </button>
@@ -227,7 +227,7 @@ export default function ListAboutPage({ onAddNew, onEdit }) {
         </div>
 
         {/* Status Filter */}
-        <div className="flex items-center gap-1.5 p-1 bg-gray-50 border border-gray-200 rounded-xl self-stretch sm:self-auto overflow-x-auto">
+        <div className="flex items-center gap-1.5 p-1 bg-gray-50 dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-xl self-stretch sm:self-auto overflow-x-auto">
           {STATUS_FILTERS.map((f) => (
             <button
               key={f.key}
@@ -235,8 +235,8 @@ export default function ListAboutPage({ onAddNew, onEdit }) {
               onClick={() => setStatusFilter(f.key)}
               className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-all whitespace-nowrap ${
                 statusFilter === f.key
-                  ? 'bg-white text-sky-600 shadow-sm'
-                  : 'text-gray-500 hover:text-gray-800'
+                  ? 'bg-white dark:bg-slate-900 text-sky-600 shadow-sm'
+                  : 'text-gray-500 dark:text-slate-400 hover:text-gray-800 dark:text-slate-100'
               }`}
             >
               {f.label}
@@ -246,7 +246,7 @@ export default function ListAboutPage({ onAddNew, onEdit }) {
       </div>
 
       {/* ── Table Card ──────────────────────────────────────────────────── */}
-      <div className="bg-white rounded-2xl border border-sky-100 shadow-sm overflow-hidden flex flex-col flex-1">
+      <div className="bg-white dark:bg-slate-900 rounded-2xl border border-sky-100 dark:border-slate-800 shadow-sm overflow-hidden flex flex-col flex-1">
         <div className="overflow-x-auto">
           {loading ? (
             <SkeletonTable rows={5} cols={5} />
@@ -256,9 +256,9 @@ export default function ListAboutPage({ onAddNew, onEdit }) {
               <p className="text-sm font-medium">{error}</p>
             </div>
           ) : filteredMembers.length === 0 ? (
-            <div className="flex flex-col items-center justify-center h-52 text-gray-400 gap-2">
+            <div className="flex flex-col items-center justify-center h-52 text-gray-400 dark:text-slate-500 gap-2">
               <AlertCircle size={32} className="text-gray-300" />
-              <p className="text-sm font-medium text-gray-600">
+              <p className="text-sm font-medium text-gray-600 dark:text-slate-300">
                 {members.length === 0
                   ? 'Belum ada data anggota tim.'
                   : 'Tidak ada anggota tim yang cocok dengan filter.'}
@@ -277,23 +277,23 @@ export default function ListAboutPage({ onAddNew, onEdit }) {
           ) : (
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="bg-gray-50/60 border-b border-gray-100">
-                  <th className="px-6 py-3.5 text-xs font-semibold text-gray-500 uppercase tracking-wider w-20">
+                <tr className="bg-gray-50 dark:bg-slate-800/60 border-b border-gray-100 dark:border-slate-800">
+                  <th className="px-6 py-3.5 text-xs font-semibold text-gray-500 dark:text-slate-400 uppercase tracking-wider w-20">
                     Foto
                   </th>
-                  <th className="px-6 py-3.5 text-xs font-semibold text-gray-500 uppercase tracking-wider">
+                  <th className="px-6 py-3.5 text-xs font-semibold text-gray-500 dark:text-slate-400 uppercase tracking-wider">
                     Nama
                   </th>
-                  <th className="px-6 py-3.5 text-xs font-semibold text-gray-500 uppercase tracking-wider">
+                  <th className="px-6 py-3.5 text-xs font-semibold text-gray-500 dark:text-slate-400 uppercase tracking-wider">
                     Jabatan
                   </th>
-                  <th className="px-6 py-3.5 text-xs font-semibold text-gray-500 uppercase tracking-wider text-center">
+                  <th className="px-6 py-3.5 text-xs font-semibold text-gray-500 dark:text-slate-400 uppercase tracking-wider text-center">
                     Urutan
                   </th>
-                  <th className="px-6 py-3.5 text-xs font-semibold text-gray-500 uppercase tracking-wider">
+                  <th className="px-6 py-3.5 text-xs font-semibold text-gray-500 dark:text-slate-400 uppercase tracking-wider">
                     Status
                   </th>
-                  <th className="px-6 py-3.5 text-xs font-semibold text-gray-500 uppercase tracking-wider text-right">
+                  <th className="px-6 py-3.5 text-xs font-semibold text-gray-500 dark:text-slate-400 uppercase tracking-wider text-right">
                     Aksi
                   </th>
                 </tr>
@@ -306,7 +306,7 @@ export default function ListAboutPage({ onAddNew, onEdit }) {
                   >
                     {/* Foto */}
                     <td className="px-6 py-3.5">
-                      <div className="w-11 h-11 rounded-xl bg-slate-100 border border-slate-200 overflow-hidden flex items-center justify-center shrink-0">
+                      <div className="w-11 h-11 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 overflow-hidden flex items-center justify-center shrink-0">
                         {item.photo_url && !brokenImages[item.id] ? (
                           <img
                             src={resolveImageUrl(item.photo_url)}
@@ -322,21 +322,21 @@ export default function ListAboutPage({ onAddNew, onEdit }) {
 
                     {/* Nama */}
                     <td className="px-6 py-3.5">
-                      <p className="text-sm font-semibold text-gray-900">
+                      <p className="text-sm font-semibold text-gray-900 dark:text-white">
                         {item.name || '-'}
                       </p>
                     </td>
 
                     {/* Jabatan */}
                     <td className="px-6 py-3.5">
-                      <p className="text-sm text-gray-600">
+                      <p className="text-sm text-gray-600 dark:text-slate-300">
                         {item.position || '-'}
                       </p>
                     </td>
 
                     {/* Urutan */}
                     <td className="px-6 py-3.5 text-center">
-                      <span className="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700">
+                      <span className="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700">
                         #{item.display_order}
                       </span>
                     </td>
@@ -350,7 +350,7 @@ export default function ListAboutPage({ onAddNew, onEdit }) {
                         className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider transition-colors cursor-pointer ${
                           item.is_active
                             ? 'bg-emerald-100 text-emerald-700 hover:bg-emerald-200'
-                            : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                            : 'bg-gray-100 dark:bg-slate-800 text-gray-600 dark:text-slate-300 hover:bg-gray-200'
                         } ${updatingStatusId === item.id ? 'opacity-50 cursor-wait' : ''}`}
                         title="Klik untuk mengubah status"
                       >
@@ -377,7 +377,7 @@ export default function ListAboutPage({ onAddNew, onEdit }) {
                       <button
                         type="button"
                         onClick={() => handleDeleteClick(item)}
-                        className={`${iconBtn} hover:text-red-600 hover:bg-red-50`}
+                        className={`${iconBtn} hover:text-red-600 hover:bg-red-50 dark:bg-red-950/40`}
                         title="Hapus anggota"
                       >
                         <Trash2 size={16} />
@@ -392,7 +392,7 @@ export default function ListAboutPage({ onAddNew, onEdit }) {
 
         {/* Footer info */}
         {!loading && !error && filteredMembers.length > 0 && (
-          <div className="px-6 py-3 border-t border-gray-100 text-xs text-gray-400 flex items-center justify-between">
+          <div className="px-6 py-3 border-t border-gray-100 dark:border-slate-800 text-xs text-gray-400 dark:text-slate-500 flex items-center justify-between">
             <span>
               Menampilkan {filteredMembers.length} anggota
             </span>

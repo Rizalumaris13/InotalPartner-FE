@@ -69,6 +69,10 @@ export default function ProfilePage() {
   const [logoError, setLogoError] = useState('')
   const logoInputRef = useRef(null)
 
+  // Section Refs for scroll to incomplete sections
+  const personalSectionRef = useRef(null)
+  const companySectionRef = useRef(null)
+
   // Normalisasi Role
   const roleName =
     profileUser?.role ||
@@ -135,6 +139,81 @@ export default function ProfilePage() {
         .join('')
         .toUpperCase()
     : 'CO'
+
+  // ── Perhitungan Kelengkapan Profil (Profile Completion) ───────────────
+  // Field data aktual yang digunakan untuk perhitungan
+  const actualFullName = profileUser?.full_name || authUser?.full_name || ''
+  const actualEmail = profileUser?.email || authUser?.email || ''
+  const actualPhone = profileUser?.phone_number || ''
+  const actualAvatar = profileUser?.avatar_url || ''
+
+  const actualCompanyName = companyData?.company_name || profileUser?.company || authUser?.company || ''
+  const actualCompanyEmail = companyData?.email || ''
+  const actualCompanyPhone = companyData?.phone_number || ''
+  const actualCompanyAddress = companyData?.address || ''
+  const actualCompanyWebsite = companyData?.website || ''
+  const actualCompanyDesc = companyData?.description || ''
+  const actualCompanyLogo = companyData?.logo_url || ''
+
+  // A. Personal Information Checklist
+  // Wajib: Full Name (email selalu ada dari akun)
+  // Opsional: Phone Number, Profile Photo
+  const personalRequiredFields = [
+    { label: 'Full Name', filled: !!actualFullName?.trim() },
+  ]
+  const personalOptionalFields = [
+    { label: 'Phone Number', filled: !!actualPhone?.trim() },
+    { label: 'Profile Photo', filled: !!actualAvatar?.trim() },
+  ]
+  const isPersonalComplete = personalRequiredFields.every((f) => f.filled)
+
+  // B. Company Information Checklist
+  // Wajib: Company Name, Company Email
+  // Opsional: Company Phone, Company Address, Website, Description, Logo
+  const companyRequiredFields = isGuest
+    ? [
+        { label: 'Company Name', filled: !!actualCompanyName?.trim() },
+        { label: 'Company Email', filled: !!actualCompanyEmail?.trim() },
+      ]
+    : []
+  const companyOptionalFields = isGuest
+    ? [
+        { label: 'Company Phone', filled: !!actualCompanyPhone?.trim() },
+        { label: 'Company Address', filled: !!actualCompanyAddress?.trim() },
+        { label: 'Company Website', filled: !!actualCompanyWebsite?.trim() },
+        { label: 'Company Description', filled: !!actualCompanyDesc?.trim() },
+        { label: 'Company Logo', filled: !!actualCompanyLogo?.trim() },
+      ]
+    : []
+  const isCompanyComplete = !isGuest || companyRequiredFields.every((f) => f.filled)
+
+  // Evaluasi seluruh field wajib & total kelengkapan
+  const allRequiredFields = [...personalRequiredFields, ...companyRequiredFields]
+  const allOptionalFields = [...personalOptionalFields, ...companyOptionalFields]
+  const totalTrackedFields = [...allRequiredFields, ...allOptionalFields]
+
+  const totalFilled = totalTrackedFields.filter((f) => f.filled).length
+  const completionPercentage = Math.round((totalFilled / totalTrackedFields.length) * 100)
+  const isProfileFullyComplete = allRequiredFields.every((f) => f.filled)
+
+  // Kumpulan nama field wajib yang belum terisi
+  const missingRequiredPersonal = personalRequiredFields.filter((f) => !f.filled).map((f) => f.label)
+  const missingRequiredCompany = companyRequiredFields.filter((f) => !f.filled).map((f) => f.label)
+  const missingRequiredAll = [...missingRequiredPersonal, ...missingRequiredCompany]
+
+  // Handler Scroll ke bagian form yang belum lengkap
+  const handleScrollToIncomplete = () => {
+    if (!isEditing) {
+      setIsEditing(true)
+    }
+    setTimeout(() => {
+      if (!isPersonalComplete && personalSectionRef.current) {
+        personalSectionRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      } else if (!isCompanyComplete && companySectionRef.current) {
+        companySectionRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      }
+    }, 100)
+  }
 
   // ── Fetch Profile & Company Data ─────────────────────────────────────
   const loadProfileData = async () => {
@@ -326,10 +405,33 @@ export default function ProfilePage() {
   const handleSave = async (e) => {
     e.preventDefault()
 
-    // Validasi field wajib
+    // Validasi field wajib dan batasan karakter
     if (!formFullName.trim()) {
       setPersonalErrorMessage('Full name is required.')
       return
+    }
+    if (formFullName.trim().length > 100) {
+      setPersonalErrorMessage('Full name cannot exceed 100 characters.')
+      return
+    }
+
+    if (isGuest) {
+      if (formCompanyName.trim().length > 150) {
+        setCompanyErrorMessage('Company name cannot exceed 150 characters.')
+        return
+      }
+      if (formCompanyEmail.trim().length > 254) {
+        setCompanyErrorMessage('Company email cannot exceed 254 characters.')
+        return
+      }
+      if (formCompanyPhone.trim().length > 50) {
+        setCompanyErrorMessage('Company phone cannot exceed 50 characters.')
+        return
+      }
+      if (formCompanyWebsite.trim().length > 255) {
+        setCompanyErrorMessage('Company website cannot exceed 255 characters.')
+        return
+      }
     }
 
     setSaving(true)
@@ -470,15 +572,15 @@ export default function ProfilePage() {
       {/* ── Breadcrumb & Top Action Header ───────────────────────────────── */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <div className="flex items-center gap-1.5 text-xs text-gray-500 mb-1">
+          <div className="flex items-center gap-1.5 text-xs text-gray-500 dark:text-slate-400 mb-1">
             <span>Dashboard</span>
             <ChevronRight size={12} />
-            <span className="text-gray-900 font-medium">Profile</span>
+            <span className="text-gray-900 dark:text-slate-100 font-medium">Profile</span>
           </div>
-          <h1 className="text-xl sm:text-2xl font-bold text-gray-900 tracking-tight">
+          <h1 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white tracking-tight">
             Account Profile
           </h1>
-          <p className="text-xs text-gray-500 mt-0.5">
+          <p className="text-xs text-gray-500 dark:text-slate-400 mt-0.5">
             Manage your personal identity, contact details, and organization profile.
           </p>
         </div>
@@ -503,7 +605,7 @@ export default function ProfilePage() {
             type="button"
             onClick={handleCancel}
             disabled={saving}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-gray-200 bg-white text-xs font-semibold text-gray-700 hover:bg-slate-50 transition shadow-xs self-start sm:self-auto cursor-pointer disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-semibold text-gray-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 transition shadow-xs self-start sm:self-auto cursor-pointer disabled:opacity-50"
           >
             <X size={14} />
             <span>Cancel</span>
@@ -511,12 +613,72 @@ export default function ProfilePage() {
         )}
       </div>
 
+      {/* ── Profile Completion Reminder Banner ────────────────────────────── */}
+      {!isProfileFullyComplete && (
+        <div className="p-5 sm:p-6 rounded-2xl border border-amber-200 dark:border-amber-900/50 bg-gradient-to-r from-amber-50/90 via-amber-50/40 to-white dark:from-amber-950/40 dark:via-slate-900 dark:to-slate-900 shadow-xs space-y-4 animate-in fade-in duration-200">
+          <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+            <div className="space-y-1.5">
+              <div className="flex items-center gap-2">
+                <span className="grid place-items-center w-6 h-6 rounded-lg bg-amber-100 dark:bg-amber-950/80 text-amber-700 dark:text-amber-400 font-bold text-xs shrink-0">
+                  <AlertCircle size={14} />
+                </span>
+                <h2 className="text-sm sm:text-base font-bold text-gray-900 dark:text-slate-100">
+                  Lengkapi Profil Anda
+                </h2>
+              </div>
+              <p className="text-xs text-gray-600 dark:text-slate-400 leading-relaxed max-w-2xl">
+                Lengkapi informasi pribadi dan perusahaan agar profil Anda lebih informatif dan siap digunakan.
+              </p>
+            </div>
+
+            <button
+              type="button"
+              onClick={handleScrollToIncomplete}
+              className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold shadow-xs transition-colors cursor-pointer shrink-0 self-start sm:self-auto"
+            >
+              <span>Lengkapi Sekarang</span>
+              <ChevronRight size={14} />
+            </button>
+          </div>
+
+          {/* Progress Bar & Persentase */}
+          <div className="space-y-1.5 pt-1">
+            <div className="flex items-center justify-between text-xs">
+              <span className="font-medium text-gray-700 dark:text-slate-300">Tingkat Kelengkapan Profil</span>
+              <span className="font-bold text-amber-700 dark:text-amber-400">{completionPercentage}% Selesai</span>
+            </div>
+            <div className="w-full h-2.5 bg-amber-100/80 dark:bg-amber-950/50 rounded-full overflow-hidden">
+              <div
+                className="h-full bg-gradient-to-r from-amber-500 to-amber-600 rounded-full transition-all duration-500"
+                style={{ width: `${completionPercentage}%` }}
+              />
+            </div>
+          </div>
+
+          {/* Checklist Field yang Belum Lengkap */}
+          {missingRequiredAll.length > 0 && (
+            <div className="pt-2 border-t border-amber-200/60 dark:border-amber-900/40 flex flex-wrap items-center gap-2 text-xs">
+              <span className="text-gray-500 dark:text-slate-400 font-medium">Informasi wajib yang belum dilengkapi:</span>
+              {missingRequiredAll.map((field) => (
+                <span
+                  key={field}
+                  className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-white dark:bg-slate-800 border border-amber-300 dark:border-amber-800 text-amber-800 dark:text-amber-300 text-[11px] font-medium shadow-2xs"
+                >
+                  <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
+                  {field}
+                </span>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
+
       {/* ── Feedback Banner: Success ──────────────────────────────────────── */}
       {successMessage && (
-        <div className="p-4 rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-900 text-xs flex items-start gap-3 animate-in fade-in">
-          <CheckCircle2 size={16} className="text-emerald-600 shrink-0 mt-0.5" />
+        <div className="p-4 rounded-xl border border-emerald-200 dark:border-emerald-900/50 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-200 text-xs flex items-start gap-3 animate-in fade-in">
+          <CheckCircle2 size={16} className="text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
           <div className="leading-relaxed">
-            <span className="font-semibold block text-emerald-950 mb-0.5">Success</span>
+            <span className="font-semibold block text-emerald-950 dark:text-emerald-100 mb-0.5">Success</span>
             <span>{successMessage}</span>
           </div>
         </div>
@@ -524,10 +686,10 @@ export default function ProfilePage() {
 
       {/* ── Feedback Banner: Personal Error ───────────────────────────────── */}
       {personalErrorMessage && (
-        <div className="p-4 rounded-xl border border-red-200 bg-red-50 text-red-900 text-xs flex items-start gap-3 animate-in fade-in">
-          <AlertCircle size={16} className="text-red-600 shrink-0 mt-0.5" />
+        <div className="p-4 rounded-xl border border-red-200 dark:border-red-900/50 bg-red-50 dark:bg-red-950/40 text-red-900 dark:text-red-200 text-xs flex items-start gap-3 animate-in fade-in">
+          <AlertCircle size={16} className="text-red-600 dark:text-red-400 shrink-0 mt-0.5" />
           <div className="leading-relaxed">
-            <span className="font-semibold block text-red-950 mb-0.5">Personal Profile Error</span>
+            <span className="font-semibold block text-red-950 dark:text-red-100 mb-0.5">Personal Profile Error</span>
             <span>{personalErrorMessage}</span>
           </div>
         </div>
@@ -535,19 +697,19 @@ export default function ProfilePage() {
 
       {/* ── Feedback Banner: Company Error ────────────────────────────────── */}
       {companyErrorMessage && (
-        <div className="p-4 rounded-xl border border-amber-200 bg-amber-50 text-amber-900 text-xs flex items-start gap-3 animate-in fade-in">
-          <AlertCircle size={16} className="text-amber-600 shrink-0 mt-0.5" />
+        <div className="p-4 rounded-xl border border-amber-200 dark:border-amber-900/50 bg-amber-50 dark:bg-amber-950/40 text-amber-900 dark:text-amber-200 text-xs flex items-start gap-3 animate-in fade-in">
+          <AlertCircle size={16} className="text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
           <div className="leading-relaxed">
-            <span className="font-semibold block text-amber-950 mb-0.5">Company Profile Error</span>
+            <span className="font-semibold block text-amber-950 dark:text-amber-100 mb-0.5">Company Profile Error</span>
             <span>{companyErrorMessage}</span>
           </div>
         </div>
       )}
 
       {/* ── Main Unified Profile Container ───────────────────────────────── */}
-      <div className="bg-white border border-gray-200/80 rounded-2xl shadow-xs overflow-hidden">
+      <div className="bg-white dark:bg-slate-900 border border-gray-200/80 dark:border-slate-800 rounded-2xl shadow-xs overflow-hidden transition-colors">
         {/* ── 1. Profile Hero Header ─────────────────────────────────────── */}
-        <div className="p-6 sm:p-8 bg-gradient-to-r from-sky-50/80 via-white to-slate-50/60 border-b border-gray-100">
+        <div className="p-6 sm:p-8 bg-gradient-to-r from-sky-50/80 via-white to-slate-50/60 dark:from-slate-900 dark:via-slate-900 dark:to-slate-800/60 border-b border-gray-100 dark:border-slate-800">
           <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6 text-center sm:text-left">
             {/* Visual Avatar Focus */}
             <div className="relative shrink-0">
@@ -555,10 +717,10 @@ export default function ProfilePage() {
                 <img
                   src={resolveImageUrl(effectiveAvatar)}
                   alt={effectiveFullName || 'Profile Photo'}
-                  className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl object-cover border-2 border-white shadow-md ring-4 ring-sky-100"
+                  className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl object-cover border-2 border-white dark:border-slate-800 shadow-md ring-4 ring-sky-100 dark:ring-slate-800"
                 />
               ) : (
-                <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl bg-gradient-to-br from-sky-500 to-[#0c4a6e] text-white flex items-center justify-center font-extrabold text-3xl sm:text-4xl shadow-md border-2 border-white ring-4 ring-sky-100">
+                <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl bg-gradient-to-br from-sky-500 to-[#0c4a6e] text-white flex items-center justify-center font-extrabold text-3xl sm:text-4xl shadow-md border-2 border-white dark:border-slate-800 ring-4 ring-sky-100 dark:ring-slate-800">
                   {userInitials}
                 </div>
               )}
@@ -567,7 +729,7 @@ export default function ProfilePage() {
             {/* Profile Identity Details */}
             <div className="space-y-2 flex-1 min-w-0">
               <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2.5">
-                <h2 className="text-xl sm:text-2xl font-bold text-gray-900 truncate">
+                <h2 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white truncate">
                   {effectiveFullName || 'Account User'}
                 </h2>
                 <span
@@ -578,13 +740,13 @@ export default function ProfilePage() {
                 </span>
               </div>
 
-              <p className="text-xs sm:text-sm text-gray-500 flex items-center justify-center sm:justify-start gap-2">
-                <Mail size={14} className="text-gray-400 shrink-0" />
+              <p className="text-xs sm:text-sm text-gray-500 dark:text-slate-400 flex items-center justify-center sm:justify-start gap-2">
+                <Mail size={14} className="text-gray-400 dark:text-slate-500 shrink-0" />
                 <span className="truncate">{profileUser?.email || authUser?.email || 'No email registered'}</span>
               </p>
 
               {isGuest && (companyData?.company_name || formCompanyName || profileUser?.company) && (
-                <p className="text-xs text-sky-700 font-semibold flex items-center justify-center sm:justify-start gap-1.5 pt-0.5">
+                <p className="text-xs text-sky-700 dark:text-sky-400 font-semibold flex items-center justify-center sm:justify-start gap-1.5 pt-0.5">
                   <Building2 size={14} className="text-sky-500 shrink-0" />
                   <span>{companyData?.company_name || formCompanyName || profileUser?.company}</span>
                 </p>
@@ -600,27 +762,49 @@ export default function ProfilePage() {
             <div className={`grid grid-cols-1 ${isGuest ? 'lg:grid-cols-2' : ''} gap-8 lg:gap-10 items-start`}>
               
               {/* ── COLUMN 1: Personal Information ──────────────────────────── */}
-              <section className="space-y-6">
-                <div className="pb-3 border-b border-gray-100">
-                  <h3 className="text-sm font-bold text-gray-900 flex items-center gap-2">
-                    <User size={16} className="text-[#0284c7]" />
-                    Personal Information
-                  </h3>
-                  <p className="text-xs text-gray-500 mt-0.5">
-                    Your personal identity, profile avatar photo, and contact details.
-                  </p>
+              <section ref={personalSectionRef} className="space-y-6 scroll-mt-6">
+                <div className="pb-3 border-b border-gray-100 dark:border-slate-800 flex items-center justify-between gap-3">
+                  <div>
+                    <h3 className="text-sm font-bold text-gray-900 dark:text-slate-100 flex items-center gap-2">
+                      <User size={16} className="text-[#0284c7]" />
+                      Personal Information
+                    </h3>
+                    <p className="text-xs text-gray-500 dark:text-slate-400 mt-0.5">
+                      Your personal identity, profile avatar photo, and contact details.
+                    </p>
+                  </div>
+                  {/* Status Badge Kelengkapan */}
+                  <span
+                    className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold border ${
+                      isPersonalComplete
+                        ? 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-400 dark:border-emerald-800'
+                        : 'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/60 dark:text-amber-400 dark:border-amber-800'
+                    }`}
+                  >
+                    {isPersonalComplete ? (
+                      <>
+                        <CheckCircle2 size={12} className="text-emerald-600 dark:text-emerald-400" />
+                        <span>Lengkap</span>
+                      </>
+                    ) : (
+                      <>
+                        <AlertCircle size={12} className="text-amber-600 dark:text-amber-400" />
+                        <span>Belum Lengkap</span>
+                      </>
+                    )}
+                  </span>
                 </div>
 
                 {/* Photo Upload Area in Edit Mode */}
                 {isEditing && (
-                  <div className="p-4 sm:p-5 rounded-xl border border-gray-200/80 bg-slate-50/70 space-y-3">
+                  <div className="p-4 sm:p-5 rounded-xl border border-gray-200/80 dark:border-slate-700/80 bg-slate-50/70 dark:bg-slate-800/50 space-y-3">
                     <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                       <div className="flex items-center gap-4">
                         {previewAvatarUrl ? (
                           <img
                             src={resolveImageUrl(previewAvatarUrl)}
                             alt="Photo Preview"
-                            className="w-16 h-16 rounded-xl object-cover border border-gray-200 shadow-xs"
+                            className="w-16 h-16 rounded-xl object-cover border border-gray-200 dark:border-slate-700 shadow-xs"
                           />
                         ) : (
                           <div className="w-16 h-16 rounded-xl bg-gradient-to-br from-sky-500 to-[#0c4a6e] text-white flex items-center justify-center font-bold text-xl shadow-xs">
@@ -629,10 +813,10 @@ export default function ProfilePage() {
                         )}
 
                         <div className="space-y-0.5">
-                          <p className="text-xs font-semibold text-gray-800">
+                          <p className="text-xs font-semibold text-gray-800 dark:text-slate-200">
                             Profile Photo
                           </p>
-                          <p className="text-[11px] text-gray-500">
+                          <p className="text-[11px] text-gray-500 dark:text-slate-400">
                             Supported: JPEG, PNG, WebP (Max 5 MB).
                           </p>
                         </div>
@@ -651,9 +835,9 @@ export default function ProfilePage() {
                           type="button"
                           onClick={() => photoInputRef.current?.click()}
                           disabled={saving}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-gray-300 bg-white hover:bg-slate-50 text-xs font-semibold text-gray-700 transition cursor-pointer shadow-2xs disabled:opacity-50"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-gray-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-xs font-semibold text-gray-700 dark:text-slate-300 transition cursor-pointer shadow-2xs disabled:opacity-50"
                         >
-                          <UploadCloud size={14} className="text-sky-600" />
+                          <UploadCloud size={14} className="text-sky-600 dark:text-sky-400" />
                           <span>{previewAvatarUrl ? 'Change Photo' : 'Upload Photo'}</span>
                         </button>
 
@@ -662,7 +846,7 @@ export default function ProfilePage() {
                             type="button"
                             onClick={handleRemovePhoto}
                             disabled={saving}
-                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-red-200 bg-white hover:bg-red-50 text-xs font-semibold text-red-600 transition cursor-pointer shadow-2xs disabled:opacity-50"
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-red-200 dark:border-red-900/60 bg-white dark:bg-slate-800 hover:bg-red-50 dark:hover:bg-red-950/40 text-xs font-semibold text-red-600 dark:text-red-400 transition cursor-pointer shadow-2xs disabled:opacity-50"
                           >
                             <Trash2 size={13} />
                             <span>Remove</span>
@@ -672,7 +856,7 @@ export default function ProfilePage() {
                     </div>
 
                     {photoError && (
-                      <p className="text-xs text-red-600 font-medium flex items-center gap-1.5 pt-1">
+                      <p className="text-xs text-red-600 dark:text-red-400 font-medium flex items-center gap-1.5 pt-1">
                         <AlertCircle size={13} />
                         {photoError}
                       </p>
@@ -684,21 +868,40 @@ export default function ProfilePage() {
                 <div className="space-y-4">
                   {/* Full Name */}
                   <div className="space-y-1.5">
-                    <label className="text-xs font-semibold text-gray-700">
-                      Full Name <span className="text-red-500">*</span>
-                    </label>
+                    <div className="flex items-center justify-between">
+                      <label className="text-xs font-semibold text-gray-700 dark:text-slate-300">
+                        Full Name <span className="text-red-500">*</span>
+                      </label>
+                      {isEditing && (
+                        <span className={`text-[11px] font-medium ${formFullName.length > 100 ? 'text-red-500 font-semibold' : 'text-gray-400 dark:text-slate-500'}`}>
+                          {formFullName.length}/100
+                        </span>
+                      )}
+                    </div>
                     {isEditing ? (
-                      <input
-                        type="text"
-                        value={formFullName}
-                        onChange={(e) => setFormFullName(e.target.value)}
-                        placeholder="Enter your full name"
-                        required
-                        disabled={saving}
-                        className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-gray-800 placeholder:text-gray-400 focus:outline-none focus:border-sky-500 focus:bg-white transition-colors"
-                      />
+                      <>
+                        <input
+                          type="text"
+                          value={formFullName}
+                          maxLength={100}
+                          onChange={(e) => setFormFullName(e.target.value)}
+                          placeholder="Enter your full name"
+                          required
+                          disabled={saving}
+                          className={`w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border rounded-xl text-xs text-gray-800 dark:text-slate-100 placeholder:text-gray-400 dark:placeholder:text-slate-500 focus:outline-none focus:bg-white dark:focus:bg-slate-800 transition-colors ${
+                            formFullName.length > 100
+                              ? 'border-red-400 focus:border-red-500'
+                              : 'border-slate-200 dark:border-slate-700 focus:border-sky-500'
+                          }`}
+                        />
+                        {formFullName.length >= 100 && (
+                          <p className="text-[11px] text-amber-600 dark:text-amber-400 font-medium">
+                            Batas maksimal 100 karakter telah tercapai.
+                          </p>
+                        )}
+                      </>
                     ) : (
-                      <div className="px-4 py-2.5 bg-slate-50/80 border border-slate-100 rounded-xl text-xs font-medium text-gray-800">
+                      <div className="px-4 py-2.5 bg-slate-50/80 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700/60 rounded-xl text-xs font-medium text-gray-800 dark:text-slate-200">
                         {profileUser?.full_name || authUser?.full_name || '-'}
                       </div>
                     )}
@@ -707,10 +910,10 @@ export default function ProfilePage() {
                   {/* Email Address (Read-only) */}
                   <div className="space-y-1.5">
                     <div className="flex items-center justify-between">
-                      <label className="text-xs font-semibold text-gray-700">
+                      <label className="text-xs font-semibold text-gray-700 dark:text-slate-300">
                         Email Address
                       </label>
-                      <span className="text-[10px] text-gray-400 font-medium">
+                      <span className="text-[10px] text-gray-400 dark:text-slate-500 font-medium">
                         Read-only
                       </span>
                     </div>
@@ -719,16 +922,16 @@ export default function ProfilePage() {
                       value={profileUser?.email || authUser?.email || ''}
                       disabled
                       readOnly
-                      className="w-full px-4 py-2.5 bg-slate-100/70 border border-slate-200/60 rounded-xl text-xs text-gray-500 cursor-not-allowed select-all"
+                      className="w-full px-4 py-2.5 bg-slate-100/70 dark:bg-slate-800/40 border border-slate-200/60 dark:border-slate-700/50 rounded-xl text-xs text-gray-500 dark:text-slate-400 cursor-not-allowed select-all"
                     />
-                    <p className="text-[10.5px] text-gray-400">
+                    <p className="text-[10.5px] text-gray-400 dark:text-slate-500">
                       Email address is tied to your login identity and cannot be altered.
                     </p>
                   </div>
 
                   {/* Phone Number */}
                   <div className="space-y-1.5">
-                    <label className="text-xs font-semibold text-gray-700">
+                    <label className="text-xs font-semibold text-gray-700 dark:text-slate-300">
                       Phone Number
                     </label>
                     {isEditing ? (
@@ -738,12 +941,12 @@ export default function ProfilePage() {
                         onChange={(e) => setFormPhone(e.target.value)}
                         placeholder="e.g. +62 812 3456 7890"
                         disabled={saving}
-                        className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-gray-800 placeholder:text-gray-400 focus:outline-none focus:border-sky-500 focus:bg-white transition-colors"
+                        className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs text-gray-800 dark:text-slate-100 placeholder:text-gray-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-sky-500 focus:bg-white dark:focus:bg-slate-800 transition-colors"
                       />
                     ) : (
-                      <div className="px-4 py-2.5 bg-slate-50/80 border border-slate-100 rounded-xl text-xs text-gray-700">
+                      <div className="px-4 py-2.5 bg-slate-50/80 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700/60 rounded-xl text-xs text-gray-700 dark:text-slate-300">
                         {profileUser?.phone_number ? profileUser.phone_number : (
-                          <span className="text-gray-400 italic">Not set</span>
+                          <span className="text-gray-400 dark:text-slate-500 italic">Not set</span>
                         )}
                       </div>
                     )}
@@ -752,20 +955,20 @@ export default function ProfilePage() {
                   {/* Role (Read-only) */}
                   <div className="space-y-1.5">
                     <div className="flex items-center justify-between">
-                      <label className="text-xs font-semibold text-gray-700">
+                      <label className="text-xs font-semibold text-gray-700 dark:text-slate-300">
                         Role & Permissions
                       </label>
-                      <span className="text-[10px] text-gray-400 font-medium">
+                      <span className="text-[10px] text-gray-400 dark:text-slate-500 font-medium">
                         Read-only
                       </span>
                     </div>
-                    <div className="flex items-center justify-between px-4 py-2.5 bg-slate-100/70 border border-slate-200/60 rounded-xl text-xs text-gray-700 cursor-not-allowed">
+                    <div className="flex items-center justify-between px-4 py-2.5 bg-slate-100/70 dark:bg-slate-800/40 border border-slate-200/60 dark:border-slate-700/50 rounded-xl text-xs text-gray-700 dark:text-slate-300 cursor-not-allowed">
                       <span className="font-semibold">{roleBadge.label}</span>
-                      <span className="text-[11px] text-gray-400 font-mono">
+                      <span className="text-[11px] text-gray-400 dark:text-slate-500 font-mono">
                         {roleName}
                       </span>
                     </div>
-                    <p className="text-[10.5px] text-gray-400">
+                    <p className="text-[10.5px] text-gray-400 dark:text-slate-500">
                       Determined by administrative system governance.
                     </p>
                   </div>
@@ -774,26 +977,48 @@ export default function ProfilePage() {
 
               {/* ── COLUMN 2: Company Information (GUEST ONLY) ─────────────── */}
               {isGuest && (
-                <section className="space-y-6">
-                  <div className="pb-3 border-b border-gray-100">
-                    <h3 className="text-sm font-bold text-gray-900 flex items-center gap-2">
-                      <Building2 size={16} className="text-[#0284c7]" />
-                      Company Information
-                    </h3>
-                    <p className="text-xs text-gray-500 mt-0.5">
-                      Official organizational profile for registered partner companies.
-                    </p>
+                <section ref={companySectionRef} className="space-y-6 scroll-mt-6">
+                  <div className="pb-3 border-b border-gray-100 dark:border-slate-800 flex items-center justify-between gap-3">
+                    <div>
+                      <h3 className="text-sm font-bold text-gray-900 dark:text-slate-100 flex items-center gap-2">
+                        <Building2 size={16} className="text-[#0284c7]" />
+                        Company Information
+                      </h3>
+                      <p className="text-xs text-gray-500 dark:text-slate-400 mt-0.5">
+                        Official organizational profile for registered partner companies.
+                      </p>
+                    </div>
+                    {/* Status Badge Kelengkapan */}
+                    <span
+                      className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold border ${
+                        isCompanyComplete
+                          ? 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-400 dark:border-emerald-800'
+                          : 'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/60 dark:text-amber-400 dark:border-amber-800'
+                      }`}
+                    >
+                      {isCompanyComplete ? (
+                        <>
+                          <CheckCircle2 size={12} className="text-emerald-600 dark:text-emerald-400" />
+                          <span>Lengkap</span>
+                        </>
+                      ) : (
+                        <>
+                          <AlertCircle size={12} className="text-amber-600 dark:text-amber-400" />
+                          <span>Belum Lengkap</span>
+                        </>
+                      )}
+                    </span>
                   </div>
 
                   {/* Company Logo Display & Upload Area */}
-                  <div className="p-4 sm:p-5 rounded-xl border border-gray-200/80 bg-slate-50/70 space-y-3">
+                  <div className="p-4 sm:p-5 rounded-xl border border-gray-200/80 dark:border-slate-700/80 bg-slate-50/70 dark:bg-slate-800/50 space-y-3">
                     <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                       <div className="flex items-center gap-4">
                         {effectiveLogo ? (
                           <img
                             src={resolveImageUrl(effectiveLogo)}
                             alt="Company Logo Preview"
-                            className="w-16 h-16 rounded-xl object-contain bg-white p-1.5 border border-gray-200 shadow-xs"
+                            className="w-16 h-16 rounded-xl object-contain bg-white dark:bg-slate-900 p-1.5 border border-gray-200 dark:border-slate-700 shadow-xs"
                           />
                         ) : (
                           <div className="w-16 h-16 rounded-xl bg-gradient-to-br from-sky-500 to-[#0c4a6e] text-white flex items-center justify-center font-extrabold text-xl shadow-xs shrink-0">
@@ -802,13 +1027,13 @@ export default function ProfilePage() {
                         )}
 
                         <div className="space-y-0.5">
-                          <p className="text-xs font-semibold text-gray-800">
+                          <p className="text-xs font-semibold text-gray-800 dark:text-slate-200">
                             Company Logo
                           </p>
-                          <p className="text-[11px] text-gray-500 truncate max-w-[200px]">
+                          <p className="text-[11px] text-gray-500 dark:text-slate-400 truncate max-w-[200px]">
                             {effectiveCompanyName || 'Organization Brand Logo'}
                           </p>
-                          <span className="text-[10px] text-gray-400">
+                          <span className="text-[10px] text-gray-400 dark:text-slate-500">
                             Supported: JPEG, PNG, WebP (Max 5 MB).
                           </span>
                         </div>
@@ -828,9 +1053,9 @@ export default function ProfilePage() {
                             type="button"
                             onClick={() => logoInputRef.current?.click()}
                             disabled={saving}
-                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-gray-300 bg-white hover:bg-slate-50 text-xs font-semibold text-gray-700 transition cursor-pointer shadow-2xs disabled:opacity-50"
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-gray-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-xs font-semibold text-gray-700 dark:text-slate-300 transition cursor-pointer shadow-2xs disabled:opacity-50"
                           >
-                            <UploadCloud size={14} className="text-sky-600" />
+                            <UploadCloud size={14} className="text-sky-600 dark:text-sky-400" />
                             <span>{effectiveLogo ? 'Change Logo' : 'Upload Logo'}</span>
                           </button>
 
@@ -839,7 +1064,7 @@ export default function ProfilePage() {
                               type="button"
                               onClick={handleRemoveLogo}
                               disabled={saving}
-                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-red-200 bg-white hover:bg-red-50 text-xs font-semibold text-red-600 transition cursor-pointer shadow-2xs disabled:opacity-50"
+                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-red-200 dark:border-red-900/60 bg-white dark:bg-slate-800 hover:bg-red-50 dark:hover:bg-red-950/40 text-xs font-semibold text-red-600 dark:text-red-400 transition cursor-pointer shadow-2xs disabled:opacity-50"
                             >
                               <Trash2 size={13} />
                               <span>Remove</span>
@@ -850,7 +1075,7 @@ export default function ProfilePage() {
                     </div>
 
                     {logoError && (
-                      <p className="text-xs text-red-600 font-medium flex items-center gap-1.5 pt-1">
+                      <p className="text-xs text-red-600 dark:text-red-400 font-medium flex items-center gap-1.5 pt-1">
                         <AlertCircle size={13} />
                         {logoError}
                       </p>
@@ -861,22 +1086,41 @@ export default function ProfilePage() {
                   <div className="space-y-4">
                     {/* Company Name */}
                     <div className="space-y-1.5">
-                      <label className="text-xs font-semibold text-gray-700">
-                        Company Name
-                      </label>
+                      <div className="flex items-center justify-between">
+                        <label className="text-xs font-semibold text-gray-700 dark:text-slate-300">
+                          Company Name <span className="text-red-500">*</span>
+                        </label>
+                        {isEditing && (
+                          <span className={`text-[11px] font-medium ${formCompanyName.length > 150 ? 'text-red-500 font-semibold' : 'text-gray-400 dark:text-slate-500'}`}>
+                            {formCompanyName.length}/150
+                          </span>
+                        )}
+                      </div>
                       {isEditing ? (
-                        <input
-                          type="text"
-                          value={formCompanyName}
-                          onChange={(e) => setFormCompanyName(e.target.value)}
-                          placeholder="e.g. PT Inovasi Talenta Digital"
-                          disabled={saving}
-                          className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-gray-800 placeholder:text-gray-400 focus:outline-none focus:border-sky-500 focus:bg-white transition-colors"
-                        />
+                        <>
+                          <input
+                            type="text"
+                            value={formCompanyName}
+                            maxLength={150}
+                            onChange={(e) => setFormCompanyName(e.target.value)}
+                            placeholder="e.g. PT Inovasi Talenta Digital"
+                            disabled={saving}
+                            className={`w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border rounded-xl text-xs text-gray-800 dark:text-slate-100 placeholder:text-gray-400 dark:placeholder:text-slate-500 focus:outline-none focus:bg-white dark:focus:bg-slate-800 transition-colors ${
+                              formCompanyName.length > 150
+                                ? 'border-red-400 focus:border-red-500'
+                                : 'border-slate-200 dark:border-slate-700 focus:border-sky-500'
+                            }`}
+                          />
+                          {formCompanyName.length >= 150 && (
+                            <p className="text-[11px] text-amber-600 dark:text-amber-400 font-medium">
+                              Batas maksimal 150 karakter telah tercapai.
+                            </p>
+                          )}
+                        </>
                       ) : (
-                        <div className="px-4 py-2.5 bg-slate-50/80 border border-slate-100 rounded-xl text-xs font-semibold text-gray-800">
+                        <div className="px-4 py-2.5 bg-slate-50/80 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700/60 rounded-xl text-xs font-semibold text-gray-800 dark:text-slate-200">
                           {companyData?.company_name || profileUser?.company || authUser?.company || (
-                            <span className="text-gray-400 font-normal italic">Not set</span>
+                            <span className="text-gray-400 dark:text-slate-500 font-normal italic">Not set</span>
                           )}
                         </div>
                       )}
@@ -886,22 +1130,41 @@ export default function ProfilePage() {
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       {/* Company Email */}
                       <div className="space-y-1.5">
-                        <label className="text-xs font-semibold text-gray-700">
-                          Company Email
-                        </label>
+                        <div className="flex items-center justify-between">
+                          <label className="text-xs font-semibold text-gray-700 dark:text-slate-300">
+                            Company Email <span className="text-red-500">*</span>
+                          </label>
+                          {isEditing && (
+                            <span className={`text-[11px] font-medium ${formCompanyEmail.length > 254 ? 'text-red-500 font-semibold' : 'text-gray-400 dark:text-slate-500'}`}>
+                              {formCompanyEmail.length}/254
+                            </span>
+                          )}
+                        </div>
                         {isEditing ? (
-                          <input
-                            type="email"
-                            value={formCompanyEmail}
-                            onChange={(e) => setFormCompanyEmail(e.target.value)}
-                            placeholder="contact@company.com"
-                            disabled={saving}
-                            className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-gray-800 placeholder:text-gray-400 focus:outline-none focus:border-sky-500 focus:bg-white transition-colors"
-                          />
+                          <>
+                            <input
+                              type="email"
+                              value={formCompanyEmail}
+                              maxLength={254}
+                              onChange={(e) => setFormCompanyEmail(e.target.value)}
+                              placeholder="contact@company.com"
+                              disabled={saving}
+                              className={`w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border rounded-xl text-xs text-gray-800 dark:text-slate-100 placeholder:text-gray-400 dark:placeholder:text-slate-500 focus:outline-none focus:bg-white dark:focus:bg-slate-800 transition-colors ${
+                                formCompanyEmail.length > 254
+                                  ? 'border-red-400 focus:border-red-500'
+                                  : 'border-slate-200 dark:border-slate-700 focus:border-sky-500'
+                              }`}
+                            />
+                            {formCompanyEmail.length >= 254 && (
+                              <p className="text-[11px] text-amber-600 dark:text-amber-400 font-medium">
+                                Batas maksimal 254 karakter telah tercapai.
+                              </p>
+                            )}
+                          </>
                         ) : (
-                          <div className="px-4 py-2.5 bg-slate-50/80 border border-slate-100 rounded-xl text-xs text-gray-700 truncate">
+                          <div className="px-4 py-2.5 bg-slate-50/80 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700/60 rounded-xl text-xs text-gray-700 dark:text-slate-300 truncate">
                             {companyData?.email ? companyData.email : (
-                              <span className="text-gray-400 italic">Not set</span>
+                              <span className="text-gray-400 dark:text-slate-500 italic">Not set</span>
                             )}
                           </div>
                         )}
@@ -909,22 +1172,41 @@ export default function ProfilePage() {
 
                       {/* Company Phone */}
                       <div className="space-y-1.5">
-                        <label className="text-xs font-semibold text-gray-700">
-                          Company Phone
-                        </label>
+                        <div className="flex items-center justify-between">
+                          <label className="text-xs font-semibold text-gray-700 dark:text-slate-300">
+                            Company Phone
+                          </label>
+                          {isEditing && (
+                            <span className={`text-[11px] font-medium ${formCompanyPhone.length > 50 ? 'text-red-500 font-semibold' : 'text-gray-400 dark:text-slate-500'}`}>
+                              {formCompanyPhone.length}/50
+                            </span>
+                          )}
+                        </div>
                         {isEditing ? (
-                          <input
-                            type="tel"
-                            value={formCompanyPhone}
-                            onChange={(e) => setFormCompanyPhone(e.target.value)}
-                            placeholder="+62 21 555 1234"
-                            disabled={saving}
-                            className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-gray-800 placeholder:text-gray-400 focus:outline-none focus:border-sky-500 focus:bg-white transition-colors"
-                          />
+                          <>
+                            <input
+                              type="tel"
+                              value={formCompanyPhone}
+                              maxLength={50}
+                              onChange={(e) => setFormCompanyPhone(e.target.value)}
+                              placeholder="+62 21 555 1234"
+                              disabled={saving}
+                              className={`w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs text-gray-800 dark:text-slate-100 placeholder:text-gray-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-sky-500 focus:bg-white dark:focus:bg-slate-800 transition-colors ${
+                                formCompanyPhone.length > 50
+                                  ? 'border-red-400 focus:border-red-500'
+                                  : 'border-slate-200 dark:border-slate-700 focus:border-sky-500'
+                              }`}
+                            />
+                            {formCompanyPhone.length >= 50 && (
+                              <p className="text-[11px] text-amber-600 dark:text-amber-400 font-medium">
+                                Batas maksimal 50 karakter telah tercapai.
+                              </p>
+                            )}
+                          </>
                         ) : (
-                          <div className="px-4 py-2.5 bg-slate-50/80 border border-slate-100 rounded-xl text-xs text-gray-700">
+                          <div className="px-4 py-2.5 bg-slate-50/80 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700/60 rounded-xl text-xs text-gray-700 dark:text-slate-300">
                             {companyData?.phone_number ? companyData.phone_number : (
-                              <span className="text-gray-400 italic">Not set</span>
+                              <span className="text-gray-400 dark:text-slate-500 italic">Not set</span>
                             )}
                           </div>
                         )}
@@ -933,32 +1215,51 @@ export default function ProfilePage() {
 
                     {/* Company Website */}
                     <div className="space-y-1.5">
-                      <label className="text-xs font-semibold text-gray-700">
-                        Company Website
-                      </label>
+                      <div className="flex items-center justify-between">
+                        <label className="text-xs font-semibold text-gray-700 dark:text-slate-300">
+                          Company Website
+                        </label>
+                        {isEditing && (
+                          <span className={`text-[11px] font-medium ${formCompanyWebsite.length > 255 ? 'text-red-500 font-semibold' : 'text-gray-400 dark:text-slate-500'}`}>
+                            {formCompanyWebsite.length}/255
+                          </span>
+                        )}
+                      </div>
                       {isEditing ? (
-                        <input
-                          type="url"
-                          value={formCompanyWebsite}
-                          onChange={(e) => setFormCompanyWebsite(e.target.value)}
-                          placeholder="https://www.company.com"
-                          disabled={saving}
-                          className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-gray-800 placeholder:text-gray-400 focus:outline-none focus:border-sky-500 focus:bg-white transition-colors"
-                        />
+                        <>
+                          <input
+                            type="url"
+                            value={formCompanyWebsite}
+                            maxLength={255}
+                            onChange={(e) => setFormCompanyWebsite(e.target.value)}
+                            placeholder="https://www.company.com"
+                            disabled={saving}
+                            className={`w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border rounded-xl text-xs text-gray-800 dark:text-slate-100 placeholder:text-gray-400 dark:placeholder:text-slate-500 focus:outline-none focus:bg-white dark:focus:bg-slate-800 transition-colors ${
+                              formCompanyWebsite.length > 255
+                                ? 'border-red-400 focus:border-red-500'
+                                : 'border-slate-200 dark:border-slate-700 focus:border-sky-500'
+                            }`}
+                          />
+                          {formCompanyWebsite.length >= 255 && (
+                            <p className="text-[11px] text-amber-600 dark:text-amber-400 font-medium">
+                              Batas maksimal 255 karakter telah tercapai.
+                            </p>
+                          )}
+                        </>
                       ) : (
-                        <div className="px-4 py-2.5 bg-slate-50/80 border border-slate-100 rounded-xl text-xs text-gray-700">
+                        <div className="px-4 py-2.5 bg-slate-50/80 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700/60 rounded-xl text-xs text-gray-700 dark:text-slate-300">
                           {companyData?.website ? (
                             <a
                               href={companyData.website.startsWith('http') ? companyData.website : `https://${companyData.website}`}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="text-sky-600 hover:underline inline-flex items-center gap-1 font-medium"
+                              className="text-sky-600 dark:text-sky-400 hover:underline inline-flex items-center gap-1 font-medium"
                             >
                               <span className="truncate max-w-[280px]">{companyData.website}</span>
                               <Globe size={13} className="shrink-0" />
                             </a>
                           ) : (
-                            <span className="text-gray-400 italic">Not set</span>
+                            <span className="text-gray-400 dark:text-slate-500 italic">Not set</span>
                           )}
                         </div>
                       )}
@@ -966,7 +1267,7 @@ export default function ProfilePage() {
 
                     {/* Company Address */}
                     <div className="space-y-1.5">
-                      <label className="text-xs font-semibold text-gray-700">
+                      <label className="text-xs font-semibold text-gray-700 dark:text-slate-300">
                         Company Address
                       </label>
                       {isEditing ? (
@@ -976,12 +1277,12 @@ export default function ProfilePage() {
                           onChange={(e) => setFormCompanyAddress(e.target.value)}
                           placeholder="Enter the official business headquarters address..."
                           disabled={saving}
-                          className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-gray-800 placeholder:text-gray-400 focus:outline-none focus:border-sky-500 focus:bg-white transition-colors resize-y"
+                          className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs text-gray-800 dark:text-slate-100 placeholder:text-gray-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-sky-500 focus:bg-white dark:focus:bg-slate-800 transition-colors resize-y"
                         />
                       ) : (
-                        <div className="px-4 py-2.5 bg-slate-50/80 border border-slate-100 rounded-xl text-xs text-gray-700 whitespace-pre-line leading-relaxed">
+                        <div className="px-4 py-2.5 bg-slate-50/80 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700/60 rounded-xl text-xs text-gray-700 dark:text-slate-300 whitespace-pre-line leading-relaxed">
                           {companyData?.address ? companyData.address : (
-                            <span className="text-gray-400 italic">Not set</span>
+                            <span className="text-gray-400 dark:text-slate-500 italic">Not set</span>
                           )}
                         </div>
                       )}
@@ -989,7 +1290,7 @@ export default function ProfilePage() {
 
                     {/* Company Description */}
                     <div className="space-y-1.5">
-                      <label className="text-xs font-semibold text-gray-700">
+                      <label className="text-xs font-semibold text-gray-700 dark:text-slate-300">
                         Company Description
                       </label>
                       {isEditing ? (
@@ -999,12 +1300,12 @@ export default function ProfilePage() {
                           onChange={(e) => setFormCompanyDescription(e.target.value)}
                           placeholder="Brief overview of company business domain, products, and partnership focus..."
                           disabled={saving}
-                          className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-gray-800 placeholder:text-gray-400 focus:outline-none focus:border-sky-500 focus:bg-white transition-colors resize-y"
+                          className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs text-gray-800 dark:text-slate-100 placeholder:text-gray-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-sky-500 focus:bg-white dark:focus:bg-slate-800 transition-colors resize-y"
                         />
                       ) : (
-                        <div className="px-4 py-3 bg-slate-50/80 border border-slate-100 rounded-xl text-xs text-gray-700 leading-relaxed whitespace-pre-line">
+                        <div className="px-4 py-3 bg-slate-50/80 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700/60 rounded-xl text-xs text-gray-700 dark:text-slate-300 leading-relaxed whitespace-pre-line">
                           {companyData?.description ? companyData.description : (
-                            <span className="text-gray-400 italic">No description provided yet</span>
+                            <span className="text-gray-400 dark:text-slate-500 italic">No description provided yet</span>
                           )}
                         </div>
                       )}
@@ -1016,12 +1317,12 @@ export default function ProfilePage() {
 
             {/* ── Form Action Footer (Save & Cancel) ──────────────────────── */}
             {isEditing && (
-              <div className="pt-6 border-t border-gray-100 flex items-center justify-end gap-3">
+              <div className="pt-6 border-t border-gray-100 dark:border-slate-800 flex items-center justify-end gap-3">
                 <button
                   type="button"
                   onClick={handleCancel}
                   disabled={saving}
-                  className="px-4 py-2.5 rounded-xl border border-gray-200 bg-white text-xs font-semibold text-gray-700 hover:bg-slate-50 transition shadow-2xs cursor-pointer disabled:opacity-50"
+                  className="px-4 py-2.5 rounded-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-semibold text-gray-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 transition shadow-2xs cursor-pointer disabled:opacity-50"
                 >
                   Cancel
                 </button>

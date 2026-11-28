@@ -221,23 +221,23 @@ export default function CreatePost({ editingPost = null, onFinishEdit }) {
   );
 
   return (
-    <div className="bg-slate-50 text-slate-900">
+    <div className="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100">
       {feedback}
-      <header className="sticky top-0 z-30 border-b border-slate-200 bg-white">
+      <header className="sticky top-0 z-30 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
         <div className="mx-auto flex max-w-[1500px] items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
-          <h1 className="text-lg font-bold tracking-tight">{isEditing ? "Edit Post" : "Create Post"}</h1>
+          <h1 className="text-lg font-bold tracking-tight text-slate-900 dark:text-white">{isEditing ? "Edit Post" : "Create Post"}</h1>
 
           <div className="flex items-center gap-3">
             <div className="hidden items-center gap-2 pr-2 sm:flex">
-              <span className="text-sm font-medium text-slate-500">Status:</span>
+              <span className="text-sm font-medium text-slate-500 dark:text-slate-400">Status:</span>
               {statusBadge}
             </div>
 
-            <div className="hidden h-6 w-px bg-slate-200 sm:block"></div>
+            <div className="hidden h-6 w-px bg-slate-200 dark:bg-slate-800 sm:block"></div>
 
             <button
               onClick={() => setShowPreview(!showPreview)}
-              className="hidden items-center gap-2 rounded-lg border border-slate-200 px-4 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50 sm:flex"
+              className="hidden items-center gap-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-4 py-2.5 text-sm font-medium text-slate-700 dark:text-slate-200 transition hover:bg-slate-50 dark:hover:bg-slate-700 sm:flex"
             >
               <Eye size={17} />
               {showPreview ? "Edit Post" : "Preview"}
@@ -248,7 +248,7 @@ export default function CreatePost({ editingPost = null, onFinishEdit }) {
                 <button
                   onClick={() => onFinishEdit?.()}
                   disabled={isSaving}
-                  className="rounded-lg border border-slate-200 px-4 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50 disabled:opacity-50"
+                  className="rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-4 py-2.5 text-sm font-medium text-slate-700 dark:text-slate-200 transition hover:bg-slate-50 dark:hover:bg-slate-700 disabled:opacity-50"
                 >
                   Batal
                 </button>
@@ -276,14 +276,14 @@ export default function CreatePost({ editingPost = null, onFinishEdit }) {
         </div>
       </header>
 
-      <div className="border-b border-slate-200 bg-white px-4 py-3 sm:hidden">
+      <div className="border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-3 sm:hidden">
         <div className="mb-3 flex items-center justify-between">
-          <span className="text-sm font-medium text-slate-500">Status:</span>
+          <span className="text-sm font-medium text-slate-500 dark:text-slate-400">Status:</span>
           {statusBadge}
         </div>
         <button
           onClick={() => setShowPreview(!showPreview)}
-          className="flex w-full items-center justify-center gap-2 rounded-lg border border-slate-200 py-2.5 text-sm font-medium text-slate-700"
+          className="flex w-full items-center justify-center gap-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 py-2.5 text-sm font-medium text-slate-700 dark:text-slate-200"
         >
           <Eye size={17} />
           {showPreview ? "Edit Post" : "Preview Post"}
@@ -292,7 +292,7 @@ export default function CreatePost({ editingPost = null, onFinishEdit }) {
 
       <main className="mx-auto max-w-[1500px] px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
         {submitError && (
-          <div className="mb-6 rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-700">
+          <div className="mb-6 rounded-lg border border-red-200 dark:border-red-900/50 bg-red-50 dark:bg-red-950/40 p-4 text-sm text-red-700 dark:text-red-300">
             <strong>Error: </strong>
             {submitError}
           </div>
@@ -313,26 +313,26 @@ export default function CreatePost({ editingPost = null, onFinishEdit }) {
         ) : (
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
             <div className="min-w-0 space-y-6">
-              <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
-                <h2 className="mb-5 text-base font-bold">Content Editor</h2>
+              <section className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-sm sm:p-6">
+                <h2 className="mb-5 text-base font-bold text-slate-900 dark:text-white">Content Editor</h2>
                 <div className="mb-6">
-                  <label className="mb-2 block text-sm font-semibold text-slate-700">Post Title</label>
+                  <label className="mb-2 block text-sm font-semibold text-slate-700 dark:text-slate-300">Post Title</label>
                   <input
                     type="text"
                     value={title}
                     onChange={(e) => setTitle(e.target.value)}
                     placeholder="Enter your post title..."
-                    className="w-full rounded-lg border border-slate-200 px-4 py-3 text-lg font-semibold outline-none transition placeholder:font-normal focus:border-sky-500 focus:ring-2 focus:ring-sky-100"
+                    className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-4 py-3 text-lg font-semibold text-slate-900 dark:text-slate-100 outline-none transition placeholder:font-normal placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:border-sky-500 focus:ring-2 focus:ring-sky-100 dark:focus:ring-sky-950/40"
                   />
                 </div>
                 <div>
-                  <label className="mb-2 block text-sm font-semibold text-slate-700">Post Content</label>
-                  <div className="overflow-hidden rounded-lg border border-slate-200 focus-within:border-sky-500 focus-within:ring-2 focus-within:ring-sky-100">
-                    <div className="flex flex-wrap items-center gap-1 border-b border-slate-200 bg-slate-50 p-2">
+                  <label className="mb-2 block text-sm font-semibold text-slate-700 dark:text-slate-300">Post Content</label>
+                  <div className="overflow-hidden rounded-lg border border-slate-200 dark:border-slate-700 focus-within:border-sky-500 focus-within:ring-2 focus-within:ring-sky-100 dark:focus-within:ring-sky-950/40">
+                    <div className="flex flex-wrap items-center gap-1 border-b border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 p-2">
                       <EditorButton icon={<Bold size={17} />} label="Bold" onClick={() => insertFormatting("bold")} />
                       <EditorButton icon={<Italic size={17} />} label="Italic" onClick={() => insertFormatting("italic")} />
                       <EditorButton icon={<Underline size={17} />} label="Underline" onClick={() => insertFormatting("underline")} />
-                      <div className="mx-1 h-5 w-px bg-slate-200" />
+                      <div className="mx-1 h-5 w-px bg-slate-200 dark:bg-slate-700" />
                       <EditorButton icon={<List size={17} />} label="List" onClick={() => insertFormatting("list")} />
                       <EditorButton icon={<Link size={17} />} label="Link" onClick={() => insertFormatting("link")} />
                     </div>
@@ -342,7 +342,7 @@ export default function CreatePost({ editingPost = null, onFinishEdit }) {
                       onChange={(e) => setContent(e.target.value)}
                       placeholder="Start writing your post here..."
                       rows={12}
-                      className="block w-full resize-y border-0 px-4 py-4 text-sm leading-7 text-slate-700 outline-none focus:ring-0"
+                      className="block w-full resize-y border-0 bg-white dark:bg-slate-900 px-4 py-4 text-sm leading-7 text-slate-700 dark:text-slate-200 outline-none focus:ring-0 placeholder:text-slate-400 dark:placeholder:text-slate-500"
                     />
                   </div>
                 </div>
@@ -350,14 +350,14 @@ export default function CreatePost({ editingPost = null, onFinishEdit }) {
             </div>
 
             <aside className="min-w-0 space-y-6">
-              <section className="border border-slate-200 bg-white">
-                <div className="flex items-center justify-between px-5 py-4">
+              <section className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-sm">
+                <div className="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-800">
                   <div className="flex items-center gap-2">
-                    <Tag size={19} className="text-slate-500" />
-                    <h2 className="font-bold">Categories</h2>
+                    <Tag size={19} className="text-slate-500 dark:text-slate-400" />
+                    <h2 className="font-bold text-slate-900 dark:text-white">Categories</h2>
                   </div>
                 </div>
-                <div className="px-5 py-4">
+                <div className="pt-4">
                   <div className="space-y-3">
                     {categories.map((cat) => (
                       <label key={cat.id} className="flex cursor-pointer items-center gap-3">
@@ -365,27 +365,27 @@ export default function CreatePost({ editingPost = null, onFinishEdit }) {
                           type="checkbox"
                           checked={selectedCategoryIds.includes(cat.id)}
                           onChange={() => toggleCategory(cat.id)}
-                          className="h-5 w-5 cursor-pointer rounded-sm border-slate-300 text-sky-600 accent-sky-600"
+                          className="h-5 w-5 cursor-pointer rounded-sm border-slate-300 dark:border-slate-700 text-sky-600 accent-sky-600"
                         />
-                        <span className="text-sm text-slate-800">{cat.name}</span>
+                        <span className="text-sm text-slate-800 dark:text-slate-200">{cat.name}</span>
                       </label>
                     ))}
                   </div>
                   <button
                     type="button"
                     onClick={() => setShowAddCategory(!showAddCategory)}
-                    className="mt-6 rounded-md border border-sky-500 px-3 py-1.5 text-sm text-sky-600 hover:bg-sky-50"
+                    className="mt-6 rounded-md border border-sky-500 px-3 py-1.5 text-sm text-sky-600 dark:text-sky-400 hover:bg-sky-50 dark:hover:bg-sky-950/40"
                   >
                     Add Category
                   </button>
                   {showAddCategory && (
-                    <div className="mt-5 border-t border-slate-200 pt-5">
+                    <div className="mt-5 border-t border-slate-200 dark:border-slate-800 pt-5">
                       <input
                         type="text"
                         value={newCategoryName}
                         onChange={(e) => setNewCategoryName(e.target.value)}
                         placeholder="New Category"
-                        className="w-full border border-slate-400 px-3 py-3 text-sm outline-none focus:border-sky-500 focus:ring-1 focus:ring-sky-500"
+                        className="w-full border border-slate-400 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 px-3 py-3 text-sm outline-none focus:border-sky-500 focus:ring-1 focus:ring-sky-500"
                         onKeyDown={(e) => {
                           if (e.key === "Enter") {
                             e.preventDefault();
@@ -397,7 +397,7 @@ export default function CreatePost({ editingPost = null, onFinishEdit }) {
                         type="button"
                         onClick={addCategory}
                         disabled={!newCategoryName.trim()}
-                        className="mt-5 border border-sky-500 px-4 py-3 text-sm font-semibold text-sky-600 hover:bg-sky-50 disabled:opacity-40"
+                        className="mt-5 border border-sky-500 px-4 py-3 text-sm font-semibold text-sky-600 dark:text-sky-400 hover:bg-sky-50 dark:hover:bg-sky-950/40 disabled:opacity-40"
                       >
                         Add Category
                       </button>
@@ -406,34 +406,34 @@ export default function CreatePost({ editingPost = null, onFinishEdit }) {
                 </div>
               </section>
 
-              <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+              <section className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-sm sm:p-6">
                 <div className="mb-5 flex items-center justify-between">
-                  <h2 className="text-base font-bold">Featured Image</h2>
+                  <h2 className="text-base font-bold text-slate-900 dark:text-white">Featured Image</h2>
                 </div>
                 {featuredImage ? (
-                  <div className="relative overflow-hidden rounded-xl border border-slate-200">
+                  <div className="relative overflow-hidden rounded-xl border border-slate-200 dark:border-slate-700">
                     <img src={featuredImage} alt="Featured post" className="max-h-[360px] w-full object-cover" />
                     <button
                       onClick={removeImage}
-                      className="absolute right-3 top-3 rounded-lg bg-white p-2 text-red-500 shadow-md hover:bg-red-50"
+                      className="absolute right-3 top-3 rounded-lg bg-white dark:bg-slate-800 p-2 text-red-500 shadow-md hover:bg-red-50 dark:hover:bg-red-950/40"
                     >
                       <Trash2 size={18} />
                     </button>
                     {imageFile && (
-                      <div className="bg-white px-4 py-3">
-                        <p className="truncate text-sm font-medium text-slate-700">{imageFile.name}</p>
+                      <div className="bg-white dark:bg-slate-800 px-4 py-3">
+                        <p className="truncate text-sm font-medium text-slate-700 dark:text-slate-300">{imageFile.name}</p>
                       </div>
                     )}
                   </div>
                 ) : (
                   <button
                     onClick={() => fileInputRef.current?.click()}
-                    className="flex min-h-[220px] w-full flex-col items-center justify-center rounded-xl border-2 border-dashed border-slate-200 bg-slate-50 px-4 py-8 transition hover:border-sky-400 hover:bg-sky-50/40"
+                    className="flex min-h-[220px] w-full flex-col items-center justify-center rounded-xl border-2 border-dashed border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 px-4 py-8 transition hover:border-sky-400 hover:bg-sky-50/40 dark:hover:bg-sky-950/20"
                   >
-                    <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-white text-sky-500 shadow-sm">
+                    <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-white dark:bg-slate-800 text-sky-500 shadow-sm">
                       <Upload size={24} />
                     </div>
-                    <p className="text-sm font-semibold text-slate-700">Click to upload an image</p>
+                    <p className="text-sm font-semibold text-slate-700 dark:text-slate-300">Click to upload an image</p>
                   </button>
                 )}
                 <input
@@ -445,29 +445,29 @@ export default function CreatePost({ editingPost = null, onFinishEdit }) {
                 />
               </section>
 
-              <section className="border border-slate-200 bg-white">
-                <div className="flex items-center gap-2 bg-white px-5 py-5">
-                  <Hash size={19} className="text-slate-500" />
-                  <h2 className="font-bold">Tags</h2>
+              <section className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-sm">
+                <div className="flex items-center gap-2 pb-4 border-b border-slate-100 dark:border-slate-800">
+                  <Hash size={19} className="text-slate-500 dark:text-slate-400" />
+                  <h2 className="font-bold text-slate-900 dark:text-white">Tags</h2>
                 </div>
-                <div className="px-5 pb-5">
+                <div className="pt-4">
                   <textarea
                     value={tagInput}
                     onChange={(e) => setTagInput(e.target.value)}
                     onKeyDown={handleTagKeyDown}
                     rows={1}
                     placeholder="Press enter to add..."
-                    className="block w-full resize-none border border-sky-500 px-3 py-3 text-sm outline-none focus:border-sky-600 focus:ring-1 focus:ring-sky-500"
+                    className="block w-full resize-none border border-sky-500 dark:border-sky-600 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 px-3 py-3 text-sm outline-none focus:border-sky-600 focus:ring-1 focus:ring-sky-500"
                   />
                   {tags.length > 0 && (
                     <div className="mt-3 flex flex-wrap gap-2">
                       {tags.map((tag) => (
                         <span
                           key={tag}
-                          className="inline-flex items-center gap-2 rounded-full bg-sky-50 px-3 py-1.5 text-xs font-medium text-sky-700"
+                          className="inline-flex items-center gap-2 rounded-full bg-sky-50 dark:bg-sky-950/60 px-3 py-1.5 text-xs font-medium text-sky-700 dark:text-sky-300 border border-sky-100 dark:border-sky-800"
                         >
                           #{tag}
-                          <button type="button" onClick={() => removeTag(tag)} className="rounded-full hover:bg-sky-100">
+                          <button type="button" onClick={() => removeTag(tag)} className="rounded-full hover:bg-sky-100 dark:hover:bg-sky-900/40">
                             <X size={13} />
                           </button>
                         </span>
@@ -477,9 +477,9 @@ export default function CreatePost({ editingPost = null, onFinishEdit }) {
                 </div>
               </section>
 
-              <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+              <section className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-sm sm:p-6">
                 <div className="mb-5 flex items-center justify-between">
-                  <h2 className="text-base font-bold">Post Details</h2>
+                  <h2 className="text-base font-bold text-slate-900 dark:text-white">Post Details</h2>
                   {isEditing && <span className="text-xs text-slate-400">Tipe post tidak bisa diubah</span>}
                 </div>
                 <div className="grid grid-cols-3 gap-3">
@@ -490,8 +490,8 @@ export default function CreatePost({ editingPost = null, onFinishEdit }) {
                       disabled={isEditing && postType !== type}
                       className={`flex flex-col items-center justify-center gap-2 rounded-xl border p-3 text-center transition ${
                         postType === type
-                          ? "border-sky-500 bg-sky-50 text-sky-700 ring-1 ring-sky-500"
-                          : "border-slate-200 hover:border-slate-300 hover:bg-slate-50 disabled:opacity-40 disabled:hover:bg-transparent"
+                          ? "border-sky-500 bg-sky-50 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300 ring-1 ring-sky-500"
+                          : "border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:border-slate-300 dark:hover:border-slate-600 hover:bg-slate-50 dark:hover:bg-slate-700 disabled:opacity-40 disabled:hover:bg-transparent"
                       }`}
                     >
                       {type === "Event" ? <CalendarDays size={21} /> : type === "News" ? <Newspaper size={21} /> : <BookOpen size={21} />}
@@ -502,30 +502,30 @@ export default function CreatePost({ editingPost = null, onFinishEdit }) {
               </section>
 
               {postType === "Event" && (
-                <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+                <section className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-sm">
                   <div className="mb-4 flex items-center gap-2">
-                    <CalendarDays size={19} className="text-slate-500" />
-                    <h2 className="font-bold">Event Details</h2>
+                    <CalendarDays size={19} className="text-slate-500 dark:text-slate-400" />
+                    <h2 className="font-bold text-slate-900 dark:text-white">Event Details</h2>
                   </div>
                   <div className="space-y-4">
                     <input
                       type="date"
                       value={eventDate}
                       onChange={(e) => setEventDate(e.target.value)}
-                      className="w-full rounded-lg border border-slate-200 px-3 py-3 text-sm outline-none focus:border-sky-500"
+                      className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 px-3 py-3 text-sm outline-none focus:border-sky-500"
                     />
                     <input
                       type="time"
                       value={eventTime}
                       onChange={(e) => setEventTime(e.target.value)}
-                      className="w-full rounded-lg border border-slate-200 px-3 py-3 text-sm outline-none focus:border-sky-500"
+                      className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 px-3 py-3 text-sm outline-none focus:border-sky-500"
                     />
                     <input
                       type="text"
                       value={location}
                       onChange={(e) => setLocation(e.target.value)}
                       placeholder="Event location"
-                      className="w-full rounded-lg border border-slate-200 px-3 py-3 text-sm outline-none focus:border-sky-500"
+                      className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 px-3 py-3 text-sm outline-none focus:border-sky-500"
                     />
                   </div>
                 </section>
@@ -540,7 +540,7 @@ export default function CreatePost({ editingPost = null, onFinishEdit }) {
 
 function EditorButton({ icon, label, onClick }) {
   return (
-    <button type="button" onClick={onClick} title={label} className="rounded-md p-2 text-slate-500 hover:bg-slate-200">
+    <button type="button" onClick={onClick} title={label} className="rounded-md p-2 text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700">
       {icon}
     </button>
   );

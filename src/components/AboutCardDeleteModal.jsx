@@ -66,18 +66,18 @@ export default function AboutCardDeleteModal({ card, onClose, onDeleted }) {
       maxWidth="max-w-md"
     >
       <div className="p-6">
-        <span className="mb-4 grid h-11 w-11 place-items-center rounded-full bg-red-50 text-red-600">
+        <span className="mb-4 grid h-11 w-11 place-items-center rounded-full bg-red-50 dark:bg-red-950/60 text-red-600 dark:text-red-400">
           <Trash2 size={22} aria-hidden="true" />
         </span>
         <h2
           id="about-delete-title"
-          className="text-lg font-extrabold text-gray-900"
+          className="text-lg font-extrabold text-gray-900 dark:text-white"
         >
           Hapus Kartu?
         </h2>
         <p
           id="about-delete-description"
-          className="mt-2 break-words text-sm leading-relaxed text-gray-600"
+          className="mt-2 break-words text-sm leading-relaxed text-gray-600 dark:text-slate-400"
         >
           Kartu “{card.title}” akan dihapus dari halaman Tentang. Posisi kartu
           lain dirapikan otomatis.
@@ -85,7 +85,7 @@ export default function AboutCardDeleteModal({ card, onClose, onDeleted }) {
         {error && (
           <p
             role="alert"
-            className="mt-4 rounded-xl bg-red-50 p-3 text-sm leading-relaxed text-red-700"
+            className="mt-4 rounded-xl bg-red-50 dark:bg-red-950/40 p-3 text-sm leading-relaxed text-red-700 dark:text-red-300"
           >
             {error}
           </p>
@@ -96,7 +96,7 @@ export default function AboutCardDeleteModal({ card, onClose, onDeleted }) {
             type="button"
             onClick={close}
             disabled={busy}
-            className="rounded-xl border border-gray-200 px-4 py-2.5 text-sm font-semibold text-gray-600 hover:bg-gray-50 disabled:opacity-50"
+            className="rounded-xl border border-gray-200 dark:border-slate-700 px-4 py-2.5 text-sm font-semibold text-gray-600 dark:text-slate-300 hover:bg-gray-50 dark:hover:bg-slate-800 disabled:opacity-50"
           >
             {accepted ? 'Tutup dan Muat Ulang' : 'Batal'}
           </button>

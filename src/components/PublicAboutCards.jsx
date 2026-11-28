@@ -80,7 +80,7 @@ export default function PublicAboutCards({ onNavigate, preview = false }) {
       {result.status === 'preview' && (
         <p
           role="status"
-          className="mb-6 rounded-xl border border-sky-100 bg-sky-50 px-4 py-3 text-xs leading-relaxed text-sky-800"
+          className="mb-6 rounded-xl border border-sky-100 dark:border-sky-900/50 bg-sky-50 dark:bg-sky-950/40 px-4 py-3 text-xs leading-relaxed text-sky-800 dark:text-sky-300"
         >
           {result.message}
         </p>

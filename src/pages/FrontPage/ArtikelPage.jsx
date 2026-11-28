@@ -74,7 +74,7 @@ export default function ArtikelPage({ onNavigate }) {
   }, [])
 
   return (
-    <div className="min-h-screen bg-white text-[#0c4a6e]" style={{ fontFamily: "'Mona Sans', system-ui, sans-serif" }}>
+    <div className="min-h-screen bg-white dark:bg-slate-900 text-[#0c4a6e]" style={{ fontFamily: "'Mona Sans', system-ui, sans-serif" }}>
 
       <div className="h-[68px]">
         <PublicNavbar onNavigate={onNavigate} activePage="artikel" />
@@ -89,18 +89,18 @@ export default function ArtikelPage({ onNavigate }) {
 
             <div className="flex flex-col sm:flex-row sm:items-center gap-4 mb-6">
               <div className="relative flex-1">
-                <Search size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none" />
+                <Search size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 dark:text-slate-400 pointer-events-none" />
                 <input
                   type="text"
                   value={query}
                   onChange={(e) => { setQuery(e.target.value); setPage(1) }}
                   placeholder="Cari judul, isi, tag, atau penulis..."
-                  className="w-full pl-11 pr-4 py-3.5 rounded-xl border border-gray-200 bg-white text-[14px] placeholder:text-gray-400 focus:outline-none focus:border-[#0284c7] focus:ring-2 focus:ring-[#0284c7]/15 transition-all"
+                  className="w-full pl-11 pr-4 py-3.5 rounded-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-[14px] placeholder:text-gray-400 dark:text-slate-400 focus:outline-none focus:border-[#0284c7] focus:ring-2 focus:ring-[#0284c7]/15 transition-all"
                 />
               </div>
               <button
                 onClick={() => setSortNewest(v => !v)}
-                className="shrink-0 inline-flex items-center gap-2 px-4 py-3.5 rounded-xl border border-gray-200 bg-white text-[13.5px] font-semibold text-[#0c4a6e] hover:border-[#0284c7]/50 transition-colors"
+                className="shrink-0 inline-flex items-center gap-2 px-4 py-3.5 rounded-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-[13.5px] font-semibold text-[#0c4a6e] hover:border-[#0284c7]/50 transition-colors"
               >
                 {sortNewest ? 'Terbaru' : 'Terlama'}
                 <ChevronDown size={15} className={sortNewest ? 'rotate-180 transition-transform' : 'transition-transform'} />
@@ -119,7 +119,7 @@ export default function ArtikelPage({ onNavigate }) {
                   }`}
                 >
                   {c.name}
-                  <span className={`ml-1.5 text-[11px] ${category === c.name ? 'text-white/70' : 'text-gray-400'}`}>
+                  <span className={`ml-1.5 text-[11px] ${category === c.name ? 'text-white/70' : 'text-gray-400 dark:text-slate-400'}`}>
                     {c.count}
                   </span>
                 </button>
@@ -130,11 +130,11 @@ export default function ArtikelPage({ onNavigate }) {
               <h2 className="text-2xl md:text-3xl font-extrabold tracking-tight">
                 {category === 'Semua' ? 'Artikel Terbaru' : category}
               </h2>
-              <span className="text-[12px] text-gray-400">{filtered.length} tulisan</span>
+              <span className="text-[12px] text-gray-400 dark:text-slate-400">{filtered.length} tulisan</span>
             </div>
 
             {visible.length === 0 ? (
-              <div className="text-center px-6 py-10 border border-dashed border-gray-200 rounded-2xl">
+              <div className="text-center px-6 py-10 border border-dashed border-gray-200 dark:border-slate-700 rounded-2xl">
                 <p className="text-[#0c4a6e] font-bold text-lg mb-2">Nggak ada hasilnya</p>
                 <p className="text-[14px] text-[#364e52] mb-6">
                   Coba kata kunci lain atau ganti kategorinya.
@@ -150,7 +150,7 @@ export default function ArtikelPage({ onNavigate }) {
               <div className="space-y-6">
                 {visible.map((a, i) => (
                   <Reveal key={a.id} delay={(i % 2) * 80} className="h-full">
-                    <article className="group h-full bg-white border border-gray-200/80 rounded-xl overflow-hidden hover:border-[#0284c7]/50 transition-colors flex flex-col md:flex-row">
+                    <article className="group h-full bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-700/80 rounded-xl overflow-hidden hover:border-[#0284c7]/50 transition-colors flex flex-col md:flex-row">
                       <div className="relative aspect-[16/10] md:aspect-auto md:w-[240px] xl:w-[280px] md:shrink-0 overflow-hidden">
                         <img
                           src={a.image}
@@ -158,12 +158,12 @@ export default function ArtikelPage({ onNavigate }) {
                           className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                           loading="lazy"
                         />
-                        <span className="absolute left-3 top-3 bg-white/95 backdrop-blur rounded-md px-2.5 py-1 text-[11px] font-bold text-[#0284c7]">
+                        <span className="absolute left-3 top-3 bg-white dark:bg-slate-900/95 backdrop-blur rounded-md px-2.5 py-1 text-[11px] font-bold text-[#0284c7]">
                           {a.category}
                         </span>
                       </div>
                       <div className="p-5 md:p-6 flex flex-col flex-1 min-w-0">
-                        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] text-gray-400 mb-3">
+                        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] text-gray-400 dark:text-slate-400 mb-3">
                           <span>{formatDate(a.date)}</span>
                           <span className="w-1 h-1 rounded-full bg-gray-300" />
                           <span className="inline-flex items-center gap-1">
@@ -188,7 +188,7 @@ export default function ArtikelPage({ onNavigate }) {
                           ))}
                         </div>
                         <div className="mt-auto flex flex-wrap items-center justify-between gap-2">
-                          <span className="text-[12.5px] font-semibold text-gray-400">{a.author}</span>
+                          <span className="text-[12.5px] font-semibold text-gray-400 dark:text-slate-400">{a.author}</span>
                           <span className="inline-flex items-center gap-1.5 text-[12.5px] font-bold text-[#0284c7]">
                             Baca
                             <ArrowRight size={13} className="transition-transform duration-300 group-hover:translate-x-1" />
@@ -206,7 +206,7 @@ export default function ArtikelPage({ onNavigate }) {
                 <button
                   onClick={() => go(Math.max(1, currentPage - 1))}
                   disabled={currentPage === 1}
-                  className="w-10 h-10 rounded-lg border border-gray-200 flex items-center justify-center text-[#0c4a6e] disabled:opacity-30 disabled:cursor-not-allowed hover:border-[#0284c7]/50 transition-colors"
+                  className="w-10 h-10 rounded-lg border border-gray-200 dark:border-slate-700 flex items-center justify-center text-[#0c4a6e] disabled:opacity-30 disabled:cursor-not-allowed hover:border-[#0284c7]/50 transition-colors"
                 >
                   <ChevronLeft size={16} />
                 </button>
@@ -217,7 +217,7 @@ export default function ArtikelPage({ onNavigate }) {
                     className={`w-10 h-10 rounded-lg border text-[14px] font-bold transition-all ${
                       n === currentPage
                         ? 'bg-[#0284c7] border-[#0284c7] text-white'
-                        : 'border-gray-200 text-[#0c4a6e] hover:border-[#0284c7]/50'
+                        : 'border-gray-200 dark:border-slate-700 text-[#0c4a6e] hover:border-[#0284c7]/50'
                     }`}
                   >
                     {n}
@@ -226,7 +226,7 @@ export default function ArtikelPage({ onNavigate }) {
                 <button
                   onClick={() => go(Math.min(totalPages, currentPage + 1))}
                   disabled={currentPage === totalPages}
-                  className="w-10 h-10 rounded-lg border border-gray-200 flex items-center justify-center text-[#0c4a6e] disabled:opacity-30 disabled:cursor-not-allowed hover:border-[#0284c7]/50 transition-colors">
+                  className="w-10 h-10 rounded-lg border border-gray-200 dark:border-slate-700 flex items-center justify-center text-[#0c4a6e] disabled:opacity-30 disabled:cursor-not-allowed hover:border-[#0284c7]/50 transition-colors">
                   <ChevronRight size={16} />
                 </button>
               </div>
@@ -235,7 +235,7 @@ export default function ArtikelPage({ onNavigate }) {
 
           <aside className="min-w-0 space-y-6 xl:sticky xl:top-24 xl:self-start">
 
-            <div className="bg-white border border-gray-200/80 rounded-xl overflow-hidden">
+            <div className="bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-700/80 rounded-xl overflow-hidden">
               <div className="bg-[#0c4a6e] px-5 py-3.5 flex items-center gap-2">
                 <TrendingUp size={16} className="text-sky-400" />
                 <h3 className="text-white font-extrabold text-[13px] tracking-[0.12em] uppercase">
@@ -252,7 +252,7 @@ export default function ArtikelPage({ onNavigate }) {
                       <h4 className="text-[13.5px] font-bold leading-[1.4] text-[#0c4a6e] line-clamp-2">
                         {a.title}
                       </h4>
-                      <div className="flex items-center gap-2 text-[11px] text-gray-400 mt-1.5">
+                      <div className="flex items-center gap-2 text-[11px] text-gray-400 dark:text-slate-400 mt-1.5">
                         <span className="inline-flex items-center gap-1">
                           <Eye size={11} />
                           {a.views.toLocaleString('id-ID')}
@@ -266,7 +266,7 @@ export default function ArtikelPage({ onNavigate }) {
               </div>
             </div>
 
-            <div className="bg-white border border-gray-200/80 rounded-xl overflow-hidden">
+            <div className="bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-700/80 rounded-xl overflow-hidden">
               <div className="bg-[#0c4a6e] px-5 py-3.5 flex items-center gap-2">
                 <span className="text-white font-extrabold text-[13px] tracking-[0.12em] uppercase">
                   Kategori
@@ -280,13 +280,13 @@ export default function ArtikelPage({ onNavigate }) {
                     className="w-full inline-flex items-center justify-between text-[13.5px] font-semibold text-[#0c4a6e] hover:text-[#0284c7] transition-colors"
                   >
                     <span>{c.name}</span>
-                    <span className="text-[11px] text-gray-400">{c.count}</span>
+                    <span className="text-[11px] text-gray-400 dark:text-slate-400">{c.count}</span>
                   </button>
                 ))}
               </div>
             </div>
 
-            <div className="bg-white border border-gray-200/80 rounded-xl overflow-hidden">
+            <div className="bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-700/80 rounded-xl overflow-hidden">
               <div className="bg-[#0c4a6e] px-5 py-3.5 flex items-center gap-2">
                 <Tag size={16} className="text-sky-400" />
                 <h3 className="text-white font-extrabold text-[13px] tracking-[0.12em] uppercase">
@@ -301,7 +301,7 @@ export default function ArtikelPage({ onNavigate }) {
                     className="inline-flex items-center gap-1.5 bg-[#F0F4F8] hover:bg-[#0284c7]/10 text-[12px] font-semibold text-[#0c4a6e] px-3 py-1.5 rounded-lg transition-colors"
                   >
                     {t}
-                    <span className="text-[10px] text-gray-400">{n}</span>
+                    <span className="text-[10px] text-gray-400 dark:text-slate-400">{n}</span>
                   </button>
                 ))}
               </div>
@@ -316,7 +316,7 @@ export default function ArtikelPage({ onNavigate }) {
                 </p>
                 <button
                   onClick={() => onNavigate?.('partnership')}
-                  className="inline-flex items-center gap-2 bg-white text-[#0284c7] font-bold text-[13px] px-4 py-2.5 rounded-lg transition-transform hover:translateY(-1px)"
+                  className="inline-flex items-center gap-2 bg-white dark:bg-slate-900 text-[#0284c7] font-bold text-[13px] px-4 py-2.5 rounded-lg transition-transform hover:translateY(-1px)"
                 >
                   Kirim Usulan
                   <ArrowRight size={14} />

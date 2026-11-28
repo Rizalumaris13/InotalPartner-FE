@@ -17,7 +17,7 @@ import {
 } from '../utils/aboutCards'
 
 const inputClass =
-  'mt-2 w-full rounded-xl border border-gray-200 bg-white px-3.5 py-2.5 text-sm text-gray-800 outline-none transition focus:border-sky-400 focus:ring-2 focus:ring-sky-100'
+  'mt-2 w-full rounded-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-3.5 py-2.5 text-sm text-gray-800 dark:text-slate-100 outline-none transition focus:border-sky-400 focus:ring-2 focus:ring-sky-100 dark:focus:ring-sky-950/40'
 const fieldIds = {
   title: 'about-card-title',
   description: 'about-card-description',
@@ -31,7 +31,7 @@ function FieldError({ field, message }) {
     <p
       id={`${fieldIds[field]}-error`}
       role="alert"
-      className="mt-2 text-xs text-red-600"
+      className="mt-2 text-xs text-red-600 dark:text-red-400"
     >
       {message}
     </p>
@@ -163,15 +163,15 @@ export default function AboutCardFormModal({
       maxWidth="max-w-4xl"
     >
       <form onSubmit={save} noValidate>
-        <div className="flex items-start justify-between gap-4 border-b border-sky-100 px-6 py-5">
+        <div className="flex items-start justify-between gap-4 border-b border-sky-100 dark:border-slate-800 px-6 py-5">
           <div>
             <h2
               id="about-form-title"
-              className="text-lg font-extrabold text-gray-900"
+              className="text-lg font-extrabold text-gray-900 dark:text-white"
             >
               {card ? 'Edit Kartu' : 'Tambah Kartu'}
             </h2>
-            <p className="mt-1 text-xs text-gray-500">
+            <p className="mt-1 text-xs text-gray-500 dark:text-slate-400">
               Konten dan urutan untuk bagian “Pilih yang Terbaik”.
             </p>
           </div>
@@ -180,7 +180,7 @@ export default function AboutCardFormModal({
             aria-label="Tutup form kartu"
             onClick={close}
             disabled={saving}
-            className="rounded-lg p-2 text-gray-400 hover:bg-gray-50 disabled:opacity-50"
+            className="rounded-lg p-2 text-gray-400 hover:bg-gray-50 dark:hover:bg-slate-800 dark:hover:text-slate-200 disabled:opacity-50"
           >
             <X size={20} aria-hidden="true" />
           </button>
@@ -189,7 +189,7 @@ export default function AboutCardFormModal({
           {!canSave && (
             <p
               role="status"
-              className="rounded-xl border border-sky-100 bg-sky-50 px-4 py-3 text-sm text-sky-800"
+              className="rounded-xl border border-sky-100 dark:border-sky-900/50 bg-sky-50 dark:bg-sky-950/40 px-4 py-3 text-sm text-sky-800 dark:text-sky-300"
             >
               Form ini dapat ditinjau. Muat daftar dari backend terlebih dahulu
               sebelum menyimpan.
@@ -198,7 +198,7 @@ export default function AboutCardFormModal({
           {error && (
             <p
               role="alert"
-              className="rounded-xl border border-red-100 bg-red-50 px-4 py-3 text-sm leading-relaxed text-red-700"
+              className="rounded-xl border border-red-100 dark:border-red-900/50 bg-red-50 dark:bg-red-950/40 px-4 py-3 text-sm leading-relaxed text-red-700 dark:text-red-300"
             >
               {error}
             </p>
@@ -212,7 +212,7 @@ export default function AboutCardFormModal({
             <div>
               <label
                 htmlFor={fieldIds.title}
-                className="text-sm font-semibold text-gray-700"
+                className="text-sm font-semibold text-gray-700 dark:text-slate-200"
               >
                 Judul
               </label>
@@ -223,7 +223,7 @@ export default function AboutCardFormModal({
               />
               <p
                 id="about-card-title-help"
-                className="mt-2 text-xs text-gray-500"
+                className="mt-2 text-xs text-gray-500 dark:text-slate-400"
               >
                 {ABOUT_CARD_RULES.title.minLength}–
                 {ABOUT_CARD_RULES.title.maxLength} karakter, bukan HTML.
@@ -233,14 +233,14 @@ export default function AboutCardFormModal({
             <div>
               <label
                 htmlFor={fieldIds.description}
-                className="text-sm font-semibold text-gray-700"
+                className="text-sm font-semibold text-gray-700 dark:text-slate-200"
               >
                 Deskripsi
               </label>
               <textarea {...fieldProps('description')} rows={4} />
               <p
                 id="about-card-description-help"
-                className="mt-2 text-xs text-gray-500"
+                className="mt-2 text-xs text-gray-500 dark:text-slate-400"
               >
                 {ABOUT_CARD_RULES.description.minLength}–
                 {ABOUT_CARD_RULES.description.maxLength} karakter.
@@ -250,7 +250,7 @@ export default function AboutCardFormModal({
             <div>
               <label
                 htmlFor={fieldIds.icon}
-                className="text-sm font-semibold text-gray-700"
+                className="text-sm font-semibold text-gray-700 dark:text-slate-200"
               >
                 Ikon
               </label>
@@ -263,7 +263,7 @@ export default function AboutCardFormModal({
               </select>
               <p
                 id="about-card-icon-help"
-                className="mt-2 text-xs text-gray-500"
+                className="mt-2 text-xs text-gray-500 dark:text-slate-400"
               >
                 Ikon dipilih dari katalog; lihat hasilnya di pratinjau.
               </p>
@@ -272,7 +272,7 @@ export default function AboutCardFormModal({
             <div>
               <label
                 htmlFor={fieldIds.url}
-                className="text-sm font-semibold text-gray-700"
+                className="text-sm font-semibold text-gray-700 dark:text-slate-200"
               >
                 URL Tujuan
               </label>
@@ -283,7 +283,7 @@ export default function AboutCardFormModal({
               />
               <p
                 id="about-card-url-help"
-                className="mt-2 text-xs leading-relaxed text-gray-500"
+                className="mt-2 text-xs leading-relaxed text-gray-500 dark:text-slate-400"
               >
                 Route publik seperti #program dibuka di halaman yang sama. URL
                 http/https dibuka di tab baru.
@@ -293,7 +293,7 @@ export default function AboutCardFormModal({
             <div>
               <label
                 htmlFor={fieldIds.sort_order}
-                className="text-sm font-semibold text-gray-700"
+                className="text-sm font-semibold text-gray-700 dark:text-slate-200"
               >
                 Posisi Tampil
               </label>
@@ -306,7 +306,7 @@ export default function AboutCardFormModal({
               />
               <p
                 id="about-card-position-help"
-                className="mt-2 text-xs leading-relaxed text-gray-500"
+                className="mt-2 text-xs leading-relaxed text-gray-500 dark:text-slate-400"
               >
                 Pilih posisi 1–{maxPosition}. Kartu lainnya bergeser otomatis;
                 angka 01, 02, dan seterusnya mengikuti posisi.
@@ -317,24 +317,24 @@ export default function AboutCardFormModal({
           <section aria-labelledby="about-preview-title" className="min-w-0">
             <h3
               id="about-preview-title"
-              className="mb-3 text-sm font-semibold text-gray-700"
+              className="mb-3 text-sm font-semibold text-gray-700 dark:text-slate-200"
             >
               Pratinjau kartu
             </h3>
-            <div className="max-h-[520px] overflow-y-auto rounded-xl bg-sky-50/30 p-2 text-[#0c4a6e]">
+            <div className="max-h-[520px] overflow-y-auto rounded-xl bg-sky-50/30 dark:bg-slate-800/50 p-2 text-[#0c4a6e] dark:text-sky-300">
               <AboutCard card={previewCard} preview />
             </div>
-            <p className="mt-3 text-xs text-gray-500">
+            <p className="mt-3 text-xs text-gray-500 dark:text-slate-400">
               Pratinjau tidak membuka tautan dan belum menyimpan data.
             </p>
           </section>
         </div>
-        <div className="flex flex-wrap justify-end gap-3 border-t border-sky-100 px-6 py-4">
+        <div className="flex flex-wrap justify-end gap-3 border-t border-sky-100 dark:border-slate-800 px-6 py-4">
           <button
             type="button"
             onClick={close}
             disabled={saving}
-            className="rounded-xl border border-gray-200 px-4 py-2.5 text-sm font-semibold text-gray-600 hover:bg-gray-50 disabled:opacity-50"
+            className="rounded-xl border border-gray-200 dark:border-slate-700 px-4 py-2.5 text-sm font-semibold text-gray-600 dark:text-slate-300 hover:bg-gray-50 dark:hover:bg-slate-800 disabled:opacity-50"
           >
             {savedRecord ? 'Tutup dan Muat Ulang' : 'Batal'}
           </button>

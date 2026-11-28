@@ -151,7 +151,7 @@ export default function ListJoinInvitationPage({ onAddNew, onEdit }) {
       {/* ── Header Halaman ────────────────────────────────────────────── */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-xl font-bold text-gray-900 tracking-tight flex items-center gap-2">
+          <h1 className="text-xl font-bold text-gray-900 dark:text-white tracking-tight flex items-center gap-2">
             Daftar Ajakan Bergabung
           </h1>
         </div>
@@ -170,7 +170,7 @@ export default function ListJoinInvitationPage({ onAddNew, onEdit }) {
 
       {/* ── Banner Proteksi Non-Admin ──────────────────────────────────── */}
       {!isAdmin && (
-        <div className="p-4 rounded-xl border border-amber-200 bg-amber-50/70 text-amber-800 text-sm flex items-start gap-3">
+        <div className="p-4 rounded-xl border border-amber-200 dark:border-amber-900/50 bg-amber-50 dark:bg-amber-950/40/70 text-amber-800 dark:text-amber-300 text-sm flex items-start gap-3">
           <ShieldAlert className="w-5 h-5 flex-shrink-0 text-amber-600 mt-0.5" />
           <div>
             <p className="font-semibold">Mode Baca Saja</p>
@@ -184,32 +184,32 @@ export default function ListJoinInvitationPage({ onAddNew, onEdit }) {
 
       {/* ── Feedback Message ───────────────────────────────────────────── */}
       {feedbackMessage && (
-        <div className="p-3 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-lg text-xs flex items-center gap-2">
+        <div className="p-3 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900/50 text-emerald-800 dark:text-emerald-300 rounded-lg text-xs flex items-center gap-2">
           <CheckCircle2 size={16} className="text-emerald-600 flex-shrink-0" />
           <span>{feedbackMessage}</span>
         </div>
       )}
 
       {/* ── Search & Filter Bar ────────────────────────────────────────── */}
-      <div className="bg-white p-4 rounded-xl border border-gray-100 shadow-sm flex flex-col md:flex-row gap-4 justify-between items-stretch md:items-center">
+      <div className="bg-white dark:bg-slate-900 p-4 rounded-xl border border-gray-100 dark:border-slate-800 shadow-sm flex flex-col md:flex-row gap-4 justify-between items-stretch md:items-center">
         {/* Search */}
         <div className="relative flex-1">
           <Search
             size={16}
-            className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
+            className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 dark:text-slate-500"
           />
           <input
             type="text"
             placeholder="Cari label, judul, atau tombol..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full pl-9 pr-4 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-transparent"
+            className="w-full pl-9 pr-4 py-2 border border-gray-200 dark:border-slate-700 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-transparent"
           />
         </div>
 
         {/* Filter Status */}
         <div className="flex items-center gap-2 overflow-x-auto pb-1 md:pb-0">
-          <span className="text-xs font-semibold text-gray-400 uppercase tracking-wider whitespace-nowrap mr-1">
+          <span className="text-xs font-semibold text-gray-400 dark:text-slate-500 uppercase tracking-wider whitespace-nowrap mr-1">
             Status:
           </span>
           {STATUS_FILTERS.map((f) => (
@@ -219,7 +219,7 @@ export default function ListJoinInvitationPage({ onAddNew, onEdit }) {
               onClick={() => setStatusFilter(f.key)}
               className={`px-3 py-1.5 rounded-lg text-xs font-medium transition whitespace-nowrap ${statusFilter === f.key
                 ? 'bg-sky-600 text-white shadow-sm'
-                : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                : 'bg-gray-100 dark:bg-slate-800 text-gray-600 dark:text-slate-300 hover:bg-gray-200'
                 }`}
             >
               {f.label}
@@ -229,9 +229,9 @@ export default function ListJoinInvitationPage({ onAddNew, onEdit }) {
       </div>
 
       {/* ── Data List Table / Cards ────────────────────────────────────── */}
-      <div className="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden">
+      <div className="bg-white dark:bg-slate-900 rounded-xl border border-gray-100 dark:border-slate-800 shadow-sm overflow-hidden">
         {loading ? (
-          <div className="p-12 text-center text-gray-500 text-sm flex flex-col items-center justify-center gap-2">
+          <div className="p-12 text-center text-gray-500 dark:text-slate-400 text-sm flex flex-col items-center justify-center gap-2">
             <div className="w-6 h-6 border-2 border-sky-600 border-t-transparent rounded-full animate-spin" />
             <span>Memuat data Ajakan Bergabung...</span>
           </div>
@@ -248,7 +248,7 @@ export default function ListJoinInvitationPage({ onAddNew, onEdit }) {
             </button>
           </div>
         ) : filteredCTAs.length === 0 ? (
-          <div className="p-12 text-center text-gray-400 text-sm flex flex-col items-center gap-2">
+          <div className="p-12 text-center text-gray-400 dark:text-slate-500 text-sm flex flex-col items-center gap-2">
             <Megaphone size={32} className="text-gray-300" />
             <span>Tidak ada data Ajakan Bergabung yang ditemukan.</span>
             {search && (
@@ -264,7 +264,7 @@ export default function ListJoinInvitationPage({ onAddNew, onEdit }) {
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className="bg-gray-50 border-b border-gray-100 text-gray-600 text-xs font-semibold uppercase tracking-wider">
+              <thead className="bg-gray-50 dark:bg-slate-800 border-b border-gray-100 dark:border-slate-800 text-gray-600 dark:text-slate-300 text-xs font-semibold uppercase tracking-wider">
                 <tr>
                   <th className="py-3.5 px-4 w-12 text-center">No</th>
                   <th className="py-3.5 px-4">Konten Ajakan Bergabung</th>
@@ -275,13 +275,13 @@ export default function ListJoinInvitationPage({ onAddNew, onEdit }) {
                   )}
                 </tr>
               </thead>
-              <tbody className="divide-y divide-gray-100 text-gray-700">
+              <tbody className="divide-y divide-gray-100 text-gray-700 dark:text-slate-200">
                 {filteredCTAs.map((item, index) => (
                   <tr
                     key={item.id}
-                    className="hover:bg-gray-50/60 transition group"
+                    className="hover:bg-gray-50 dark:hover:bg-slate-800 dark:bg-slate-800/60 transition group"
                   >
-                    <td className="py-4 px-4 text-center text-xs text-gray-400 font-mono">
+                    <td className="py-4 px-4 text-center text-xs text-gray-400 dark:text-slate-500 font-mono">
                       {index + 1}
                     </td>
 
@@ -291,7 +291,7 @@ export default function ListJoinInvitationPage({ onAddNew, onEdit }) {
                         <span className="inline-block text-[10px] font-bold uppercase tracking-wider text-sky-700 bg-sky-50 px-2 py-0.5 rounded-full w-fit">
                           {item.section_label || 'Ajakan Bergabung'}
                         </span>
-                        <h4 className="font-semibold text-gray-900 text-sm leading-snug line-clamp-2">
+                        <h4 className="font-semibold text-gray-900 dark:text-white text-sm leading-snug line-clamp-2">
                           {item.title}
                         </h4>
                       </div>
@@ -300,16 +300,16 @@ export default function ListJoinInvitationPage({ onAddNew, onEdit }) {
                     {/* Tombol & URL */}
                     <td className="py-4 px-4 max-w-xs">
                       <div className="space-y-1">
-                        <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-gray-100 text-gray-800 text-xs font-medium">
+                        <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-gray-100 dark:bg-slate-800 text-gray-800 dark:text-slate-100 text-xs font-medium">
                           <span>{item.button_text}</span>
                         </div>
-                        <div className="flex items-center gap-1 text-[11px] text-gray-500 font-mono truncate">
+                        <div className="flex items-center gap-1 text-[11px] text-gray-500 dark:text-slate-400 font-mono truncate">
                           <span className="truncate">{item.button_url}</span>
                           <a
                             href={item.button_url}
                             target="_blank"
                             rel="noreferrer"
-                            className="text-gray-400 hover:text-sky-600"
+                            className="text-gray-400 dark:text-slate-500 hover:text-sky-600"
                             title="Buka tautan"
                           >
                             <ExternalLink size={12} />
@@ -325,8 +325,8 @@ export default function ListJoinInvitationPage({ onAddNew, onEdit }) {
                         disabled={!isAdmin || updatingStatusId === item.id}
                         onClick={() => handleToggleStatus(item)}
                         className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold transition ${item.is_active
-                          ? 'bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100'
-                          : 'bg-gray-100 text-gray-500 border border-gray-200 hover:bg-gray-200'
+                          ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 border border-emerald-200 dark:border-emerald-900/50 hover:bg-emerald-100'
+                          : 'bg-gray-100 dark:bg-slate-800 text-gray-500 dark:text-slate-400 border border-gray-200 dark:border-slate-700 hover:bg-gray-200'
                           } ${!isAdmin ? 'cursor-default' : 'cursor-pointer'} ${updatingStatusId === item.id ? 'opacity-50' : ''
                           }`}
                         title={
@@ -342,7 +342,7 @@ export default function ListJoinInvitationPage({ onAddNew, onEdit }) {
                           </>
                         ) : (
                           <>
-                            <XCircle size={12} className="text-gray-400" />
+                            <XCircle size={12} className="text-gray-400 dark:text-slate-500" />
                             <span>Nonaktif</span>
                           </>
                         )}
@@ -356,7 +356,7 @@ export default function ListJoinInvitationPage({ onAddNew, onEdit }) {
                           <button
                             type="button"
                             onClick={() => onEdit && onEdit(item)}
-                            className="p-1.5 text-gray-500 hover:text-sky-600 hover:bg-sky-50 rounded-lg transition"
+                            className="p-1.5 text-gray-500 dark:text-slate-400 hover:text-sky-600 hover:bg-sky-50 rounded-lg transition"
                             title="Edit Ajakan Bergabung"
                           >
                             <Edit size={16} />
@@ -364,7 +364,7 @@ export default function ListJoinInvitationPage({ onAddNew, onEdit }) {
                           <button
                             type="button"
                             onClick={() => handleDelete(item.id, item.title)}
-                            className="p-1.5 text-gray-500 hover:text-red-600 hover:bg-red-50 rounded-lg transition"
+                            className="p-1.5 text-gray-500 dark:text-slate-400 hover:text-red-600 hover:bg-red-50 dark:bg-red-950/40 rounded-lg transition"
                             title="Hapus Ajakan Bergabung"
                           >
                             <Trash2 size={16} />

@@ -101,13 +101,13 @@ export default function CompanyInputPage({ activeNav, role }) {
 
   if (!COMPANY_ROLES.includes(currentRole))
     return (
-      <p className="rounded-2xl border border-gray-200 bg-white p-6 text-sm text-gray-600">
+      <p className="rounded-2xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-6 text-sm text-gray-600 dark:text-slate-300">
         Menu perusahaan tidak tersedia untuk akun ini.
       </p>
     )
   if (!menu)
     return (
-      <p className="text-sm text-gray-600">
+      <p className="text-sm text-gray-600 dark:text-slate-300">
         Pilih jenis peluang perusahaan melalui sidebar.
       </p>
     )

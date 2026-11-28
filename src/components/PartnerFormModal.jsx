@@ -13,7 +13,7 @@ import {
 } from '../utils/partners'
 
 const inputClass =
-  'mt-2 w-full rounded-xl border border-gray-200 bg-white px-3.5 py-2.5 text-sm text-gray-800 outline-none transition focus:border-sky-400 focus:ring-2 focus:ring-sky-100'
+  'mt-2 w-full rounded-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-3.5 py-2.5 text-sm text-gray-800 dark:text-slate-100 outline-none transition focus:border-sky-400 focus:ring-2 focus:ring-sky-100 dark:focus:ring-sky-950/40'
 const fieldIds = {
   name: 'partner-name',
   logo_url: 'partner-logo',
@@ -23,7 +23,7 @@ const fieldIds = {
 
 function FieldError({ id, message }) {
   return message ? (
-    <p id={id} role="alert" className="mt-2 text-xs text-red-600">
+    <p id={id} role="alert" className="mt-2 text-xs text-red-600 dark:text-red-400">
       {message}
     </p>
   ) : null
@@ -124,15 +124,15 @@ export default function PartnerFormModal({
       initialFocusRef={nameRef}
     >
       <form onSubmit={save} noValidate>
-        <div className="flex items-start justify-between gap-4 border-b border-sky-100 px-6 py-5">
+        <div className="flex items-start justify-between gap-4 border-b border-sky-100 dark:border-slate-800 px-6 py-5">
           <div>
             <h2
               id="partner-form-title"
-              className="text-lg font-extrabold text-gray-900"
+              className="text-lg font-extrabold text-gray-900 dark:text-white"
             >
               {partner ? 'Edit Mitra' : 'Tambah Mitra'}
             </h2>
-            <p className="mt-1 text-xs text-gray-500">
+            <p className="mt-1 text-xs text-gray-500 dark:text-slate-400">
               Atur identitas dan tampilan mitra di beranda.
             </p>
           </div>
@@ -141,7 +141,7 @@ export default function PartnerFormModal({
             aria-label="Tutup form mitra"
             onClick={onClose}
             disabled={busy}
-            className="rounded-lg p-1.5 text-gray-400 hover:bg-gray-50 hover:text-gray-700 disabled:opacity-50"
+            className="rounded-lg p-1.5 text-gray-400 hover:bg-gray-50 dark:hover:bg-slate-800 hover:text-gray-700 dark:hover:text-slate-200 disabled:opacity-50"
           >
             <X size={20} />
           </button>
@@ -150,7 +150,7 @@ export default function PartnerFormModal({
           {error && (
             <p
               role="alert"
-              className="rounded-xl border border-red-100 bg-red-50 px-4 py-3 text-sm text-red-700"
+              className="rounded-xl border border-red-100 dark:border-red-900/50 bg-red-50 dark:bg-red-950/40 px-4 py-3 text-sm text-red-700 dark:text-red-300"
             >
               {error}
             </p>
@@ -158,7 +158,7 @@ export default function PartnerFormModal({
           <div>
             <label
               htmlFor="partner-name"
-              className="text-sm font-semibold text-gray-700"
+              className="text-sm font-semibold text-gray-700 dark:text-slate-200"
             >
               Nama Mitra
             </label>
@@ -179,7 +179,7 @@ export default function PartnerFormModal({
           <div>
             <label
               htmlFor="partner-logo"
-              className="text-sm font-semibold text-gray-700"
+              className="text-sm font-semibold text-gray-700 dark:text-slate-200"
             >
               URL Logo
             </label>
@@ -192,7 +192,7 @@ export default function PartnerFormModal({
               aria-describedby={`partner-logo-help${errors.logo_url ? ' partner-logo-error' : ''}`}
               className={inputClass}
             />
-            <p id="partner-logo-help" className="mt-2 text-xs text-gray-500">
+            <p id="partner-logo-help" className="mt-2 text-xs text-gray-500 dark:text-slate-400">
               Opsional. Tanpa logo, nama mitra tetap ditampilkan.
             </p>
             <FieldError id="partner-logo-error" message={errors.logo_url} />
@@ -208,34 +208,34 @@ export default function PartnerFormModal({
               />
               <label
                 htmlFor="partner-logo-file"
-                className={`inline-flex items-center gap-2 rounded-xl border border-sky-100 bg-sky-50 px-3.5 py-2.5 text-xs font-semibold text-sky-700 peer-focus:ring-2 peer-focus:ring-sky-400 ${busy ? 'opacity-50' : 'cursor-pointer hover:bg-sky-100'}`}
+                className={`inline-flex items-center gap-2 rounded-xl border border-sky-100 dark:border-sky-900/60 bg-sky-50 dark:bg-sky-950/40 px-3.5 py-2.5 text-xs font-semibold text-sky-700 dark:text-sky-300 peer-focus:ring-2 peer-focus:ring-sky-400 ${busy ? 'opacity-50' : 'cursor-pointer hover:bg-sky-100 dark:hover:bg-sky-900/60'}`}
               >
                 <Upload size={15} />
                 Unggah Logo
               </label>
               <p
                 id="partner-upload-help"
-                className="mt-2 text-xs text-gray-500"
+                className="mt-2 text-xs text-gray-500 dark:text-slate-400"
               >
                 JPG, PNG, atau WEBP. Maksimal 5 MB.
               </p>
               {uploading && (
-                <p role="status" className="mt-2 text-xs text-sky-700">
+                <p role="status" className="mt-2 text-xs text-sky-700 dark:text-sky-400">
                   Mengunggah logo...
                 </p>
               )}
               <FieldError id="partner-upload-error" message={uploadError} />
             </div>
-            <div className="mt-4 flex items-center gap-4 rounded-xl border border-sky-100 bg-sky-50/30 p-4">
-              <div className="h-20 w-20 shrink-0 rounded-xl border border-sky-100 bg-white p-3">
+            <div className="mt-4 flex items-center gap-4 rounded-xl border border-sky-100 dark:border-slate-800 bg-sky-50/30 dark:bg-slate-800/40 p-4">
+              <div className="h-20 w-20 shrink-0 rounded-xl border border-sky-100 dark:border-slate-700 bg-white dark:bg-slate-800 p-3">
                 <PartnerLogo
                   name={form.name.trim() || 'Nama Mitra'}
                   url={form.logo_url}
                 />
               </div>
               <div className="min-w-0">
-                <p className="text-xs text-gray-500">Pratinjau logo</p>
-                <p className="mt-1 break-words text-sm font-semibold text-gray-800">
+                <p className="text-xs text-gray-500 dark:text-slate-400">Pratinjau logo</p>
+                <p className="mt-1 break-words text-sm font-semibold text-gray-800 dark:text-slate-100">
                   {form.name.trim() || 'Nama Mitra'}
                 </p>
               </div>
@@ -244,7 +244,7 @@ export default function PartnerFormModal({
           <div>
             <label
               htmlFor="partner-website"
-              className="text-sm font-semibold text-gray-700"
+              className="text-sm font-semibold text-gray-700 dark:text-slate-200"
             >
               Tautan Situs
             </label>
@@ -260,7 +260,7 @@ export default function PartnerFormModal({
               aria-describedby={`partner-website-help${errors.website_url ? ' partner-website-error' : ''}`}
               className={inputClass}
             />
-            <p id="partner-website-help" className="mt-2 text-xs text-gray-500">
+            <p id="partner-website-help" className="mt-2 text-xs text-gray-500 dark:text-slate-400">
               Opsional. Dibuka di tab baru saat mitra diklik.
             </p>
             <FieldError
@@ -271,7 +271,7 @@ export default function PartnerFormModal({
           <div>
             <label
               htmlFor="partner-order"
-              className="text-sm font-semibold text-gray-700"
+              className="text-sm font-semibold text-gray-700 dark:text-slate-200"
             >
               Urutan Tampil
             </label>
@@ -290,12 +290,12 @@ export default function PartnerFormModal({
               aria-describedby={`partner-order-help${errors.sort_order ? ' partner-order-error' : ''}`}
               className={inputClass}
             />
-            <p id="partner-order-help" className="mt-2 text-xs text-gray-500">
+            <p id="partner-order-help" className="mt-2 text-xs text-gray-500 dark:text-slate-400">
               Angka lebih kecil ditampilkan lebih dulu.
             </p>
             <FieldError id="partner-order-error" message={errors.sort_order} />
           </div>
-          <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-sky-100 bg-sky-50/50 p-4">
+          <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-sky-100 dark:border-slate-800 bg-sky-50/50 dark:bg-slate-800/40 p-4">
             <input
               type="checkbox"
               aria-labelledby="partner-active-label"
@@ -309,25 +309,25 @@ export default function PartnerFormModal({
             <span>
               <span
                 id="partner-active-label"
-                className="text-sm font-semibold text-gray-800"
+                className="text-sm font-semibold text-gray-800 dark:text-slate-200"
               >
                 Tampilkan di beranda
               </span>
               <span
                 id="partner-active-help"
-                className="mt-1 block text-xs text-gray-500"
+                className="mt-1 block text-xs text-gray-500 dark:text-slate-400"
               >
                 Mitra nonaktif hanya terlihat di dashboard admin.
               </span>
             </span>
           </label>
         </fieldset>
-        <div className="flex justify-end gap-3 border-t border-sky-100 px-6 py-4">
+        <div className="flex justify-end gap-3 border-t border-sky-100 dark:border-slate-800 px-6 py-4">
           <button
             type="button"
             onClick={onClose}
             disabled={busy}
-            className="rounded-xl border border-gray-200 px-4 py-2.5 text-sm font-semibold text-gray-600 hover:bg-gray-50 disabled:opacity-50"
+            className="rounded-xl border border-gray-200 dark:border-slate-700 px-4 py-2.5 text-sm font-semibold text-gray-600 dark:text-slate-300 hover:bg-gray-50 dark:hover:bg-slate-800 disabled:opacity-50"
           >
             Batal
           </button>
