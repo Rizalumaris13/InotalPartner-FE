@@ -6,7 +6,10 @@ export function validateCompanyDraft(menu, draft) {
   const errors = {}
   const fields = menu.sections.flatMap((section) => section.fields)
   for (const field of fields) {
-    const value = draft[field.key].trim()
+    if (['companyProjects', 'companyInvestments', 'companyJobs', 'companyInternships'].includes(menu.key) && ['company', 'location', 'contact_email'].includes(field.key)) {
+      continue
+    }
+    const value = (draft[field.key] || '').trim()
     if (!value) {
       if (field.required) errors[field.key] = `${field.label} wajib diisi.`
       continue

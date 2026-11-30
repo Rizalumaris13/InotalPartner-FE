@@ -183,6 +183,7 @@ export default function CompanyForm({
   onSave,
   onSubmit,
   onCancel,
+  companyProfile = null,
 }) {
   const [draft, setDraft] = useState(initialDraft)
   const [errors, setErrors] = useState({})
@@ -190,15 +191,21 @@ export default function CompanyForm({
   const [confirmSubmitOpen, setConfirmSubmitOpen] = useState(false)
 
   const isPending = status === 'pending'
-  const isSupportedModule = ['companyCollaborations', 'companyProjects'].includes(menu.key)
+  const isSupportedModule = ['companyCollaborations', 'companyProjects', 'companyInvestments', 'companyJobs', 'companyInternships'].includes(menu.key)
+  const isProjectOrInvestmentModule = ['companyProjects', 'companyInvestments', 'companyJobs', 'companyInternships'].includes(menu.key)
+  const profileFieldKeys = ['company', 'location', 'contact_email']
 
   const fields = menu.sections.flatMap((section) => section.fields)
-  const completed = fields.filter(
-    (field) => field.required && draft[field.key].trim(),
+  const countableFields = isProjectOrInvestmentModule
+    ? fields.filter((f) => !profileFieldKeys.includes(f.key))
+    : fields
+  const completed = countableFields.filter(
+    (field) => field.required && (draft[field.key] || '').trim(),
   ).length
-  const total = fields.filter((field) => field.required).length
+  const total = countableFields.filter((field) => field.required).length
 
   const updateDraft = (key, value) => {
+    if (isProjectOrInvestmentModule && profileFieldKeys.includes(key)) return
     const nextDraft = { ...draft, [key]: value }
     setDraft(nextDraft)
     if (submitted) setErrors(validateCompanyDraft(menu, nextDraft))
@@ -292,38 +299,70 @@ export default function CompanyForm({
               Tanda <span className="text-sky-600 dark:text-sky-400">*</span> wajib diisi
             </span>
           </div>
-          {menu.sections.map((section, index) => (
-            <section
-              key={section.title}
-              className="rounded-2xl border border-sky-100 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm"
-            >
-              <div className="flex items-start gap-3 border-b border-gray-100 dark:border-slate-800 px-5 py-4">
-                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-sky-50 dark:bg-sky-950/60 text-xs font-bold text-sky-600 dark:text-sky-400">
-                  {String(index + 1).padStart(2, '0')}
-                </span>
-                <div>
-                  <h2 className="text-sm font-bold text-gray-800 dark:text-slate-100">
-                    {section.title}
-                  </h2>
-                  <p className="mt-1 text-xs leading-relaxed text-gray-500 dark:text-slate-400">
-                    {section.description}
-                  </p>
+          {menu.sections.map((section, index) => {
+            const isFirstSection = index === 0
+            const sectionFields = isProjectOrInvestmentModule && isFirstSection && companyProfile
+              ? section.fields.filter((f) => !profileFieldKeys.includes(f.key))
+              : section.fields
+
+            return (
+              <section
+                key={section.title}
+                className="rounded-2xl border border-sky-100 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm"
+              >
+                <div className="flex items-start gap-3 border-b border-gray-100 dark:border-slate-800 px-5 py-4">
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-sky-50 dark:bg-sky-950/60 text-xs font-bold text-sky-600 dark:text-sky-400">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                  <div>
+                    <h2 className="text-sm font-bold text-gray-800 dark:text-slate-100">
+                      {section.title}
+                    </h2>
+                    <p className="mt-1 text-xs leading-relaxed text-gray-500 dark:text-slate-400">
+                      {section.description}
+                    </p>
+                  </div>
                 </div>
-              </div>
-              <div className="grid grid-cols-1 gap-x-5 gap-y-5 p-5 sm:grid-cols-2">
-                {section.fields.map((field) => (
-                  <CompanyField
-                    key={field.key}
-                    field={field}
-                    menuKey={menu.key}
-                    value={draft[field.key]}
-                    error={errors[field.key]}
-                    onChange={updateDraft}
-                  />
-                ))}
-              </div>
-            </section>
-          ))}
+                {isProjectOrInvestmentModule && isFirstSection && companyProfile && (
+                  <div className="mx-5 mt-5 rounded-xl border border-sky-100 dark:border-slate-700 bg-sky-50/60 dark:bg-slate-800/60 p-4">
+                    <p className="mb-3 text-[10px] font-bold uppercase tracking-widest text-sky-600 dark:text-sky-400">
+                      Identitas Perusahaan (dari Company Profile)
+                    </p>
+                    <div className="space-y-2">
+                      {[
+                        [Building2, companyProfile.company_name, 'Nama perusahaan'],
+                        [MapPin, companyProfile.address, 'Alamat perusahaan'],
+                        [Mail, companyProfile.email, 'Email narahubung'],
+                      ].map(([Icon, value, label]) => (
+                        <div key={label} className="flex min-w-0 items-center gap-2.5 text-sm">
+                          <Icon size={15} className="shrink-0 text-sky-500 dark:text-sky-400" />
+                          <span className="min-w-0 break-words font-medium text-gray-800 dark:text-slate-200">
+                            {(value || '').trim() || label}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                    <p className="mt-3 flex items-start gap-1.5 text-[11px] leading-relaxed text-gray-500 dark:text-slate-400">
+                      <LockKeyhole size={12} className="mt-0.5 shrink-0" />
+                      Data ini otomatis dari profil perusahaan dan tidak dapat diubah di formulir peluang.
+                    </p>
+                  </div>
+                )}
+                <div className="grid grid-cols-1 gap-x-5 gap-y-5 p-5 sm:grid-cols-2">
+                  {sectionFields.map((field) => (
+                    <CompanyField
+                      key={field.key}
+                      field={field}
+                      menuKey={menu.key}
+                      value={draft[field.key]}
+                      error={errors[field.key]}
+                      onChange={updateDraft}
+                    />
+                  ))}
+                </div>
+              </section>
+            )
+          })}
           {submitted &&
             (Object.keys(errors).length ? (
               <p
@@ -411,7 +450,7 @@ export default function CompanyForm({
             >
               {isPending ? 'Kembali ke Daftar' : 'Batal'}
             </button>
-            {!['companyCollaborations', 'companyProjects'].includes(menu.key) && (
+            {!['companyCollaborations', 'companyProjects', 'companyInvestments', 'companyJobs', 'companyInternships'].includes(menu.key) && (
               <p className="w-full text-xs text-gray-500 dark:text-slate-400">
                 Draf hanya tersimpan di halaman ini; penyimpanan ke backend belum
                 tersedia.

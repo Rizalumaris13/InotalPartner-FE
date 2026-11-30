@@ -44,6 +44,7 @@ import HomepageServicesPage from './HomepageServicesPage'
 import HomepageCtaPage from './HomepageCtaPage'
 import { PAGE_BANNER_PAGES } from '../data/pageBanners'
 import CompanyInputPage from './CompanyInputPage'
+import AdminReviewDialog from '../components/AdminReviewDialog'
 
 import { useAuth } from '../hooks/useAuth'
 
@@ -65,6 +66,10 @@ export default function DashboardPage({ onNavigate, initialSubPage = null }) {
   const [activeNav, setActiveNav] = useState(() => initialSubPage || 'dashboard')
   const [sidebarOpen, setSidebarOpen] = useState(false)
   const [editing, setEditing] = useState(EMPTY_EDITING)
+  // Deep-link dari klik notifikasi: { key: 'companyCollaborations', id: '42' }
+  const [companyInitialView, setCompanyInitialView] = useState(null)
+  // Target review pengajuan untuk Admin/Super Admin saat klik notifikasi
+  const [adminReviewTarget, setAdminReviewTarget] = useState(null)
   const {
     post: editingPost,
     slider: editingSlider,
@@ -96,6 +101,27 @@ export default function DashboardPage({ onNavigate, initialSubPage = null }) {
     const targetHash = key === 'dashboard' ? 'dashboard' : `dashboard/${key}`
     if (window.location.hash !== `#${targetHash}`) {
       window.location.hash = targetHash
+    }
+  }
+
+  // Dipanggil dari Topbar saat notifikasi diklik — navigasi langsung ke detail entry
+  const COMPANY_NAV_KEYS = ['companyCollaborations', 'companyProjects', 'companyInvestments', 'companyJobs', 'companyInternships']
+  const handleNotificationNavigate = (targetKey, targetId) => {
+    const roleName = typeof user?.role === 'object' ? user?.role?.name : user?.role
+    const isAdminOrSuperAdmin = roleName === 'admin' || roleName === 'super_admin'
+
+    if (COMPANY_NAV_KEYS.includes(targetKey)) {
+      if (isAdminOrSuperAdmin && targetId) {
+        // Admin / Super Admin: Buka modal review detail pengajuan secara read-only
+        setAdminReviewTarget({ module: targetKey, id: String(targetId) })
+      } else {
+        // Company role: arahkan ke sub-halaman company dan buka modal detail
+        setCompanyInitialView(targetId ? { key: targetKey, id: String(targetId) } : null)
+        handleNav(targetKey)
+      }
+    } else {
+      setCompanyInitialView(null)
+      handleNav(targetKey)
     }
   }
 
@@ -146,7 +172,7 @@ export default function DashboardPage({ onNavigate, initialSubPage = null }) {
             </div>
 
             <div className="grid grid-cols-1 xl:grid-cols-5 gap-5">
-              <ActivePartnersList />
+              <ActivePartnersList role={user?.role} />
               <CollaborationProjectsList />
             </div>
           </>
@@ -161,7 +187,14 @@ export default function DashboardPage({ onNavigate, initialSubPage = null }) {
       case 'companyJobs':
       case 'companyCollaborations':
       case 'companyProjects':
-        return <CompanyInputPage activeNav={activeNav === 'company' ? 'companyInternships' : activeNav} role={user?.role} />
+        return (
+          <CompanyInputPage
+            activeNav={activeNav === 'company' ? 'companyInternships' : activeNav}
+            role={user?.role}
+            onNavigateProfile={() => handleNav('profile')}
+            initialView={companyInitialView}
+          />
+        )
       case 'users':
         return <UserPage />
 
@@ -446,12 +479,21 @@ export default function DashboardPage({ onNavigate, initialSubPage = null }) {
           user={user}
           setActiveNav={handleNav}
           onNavigate={onNavigate}
+          onNotificationNavigate={handleNotificationNavigate}
         />
 
         <main className="flex-1 overflow-y-auto p-5 lg:p-6 bg-slate-50 dark:bg-slate-950 text-gray-900 dark:text-slate-100 transition-colors duration-200">
           {renderContent()}
         </main>
       </div>
+
+      {adminReviewTarget && (
+        <AdminReviewDialog
+          module={adminReviewTarget.module}
+          submissionId={adminReviewTarget.id}
+          onClose={() => setAdminReviewTarget(null)}
+        />
+      )}
     </div>
   )
 }

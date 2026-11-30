@@ -33,6 +33,7 @@ export const getMyCompanyApi = async () => {
 // Creates or updates company profile for the logged-in guest
 export const upsertMyCompanyApi = async ({
   companyName,
+  industry,
   logoUrl,
   address,
   email,
@@ -42,6 +43,7 @@ export const upsertMyCompanyApi = async ({
 }) => {
   const res = await api.put('/companies/me', {
     company_name: companyName,
+    industry,
     logo_url: logoUrl,
     address,
     email,

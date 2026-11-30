@@ -11,6 +11,8 @@ import {
   CheckCheck,
   Handshake,
   Briefcase,
+  TrendingUp,
+  ClipboardList,
   Moon,
   Sun,
 } from 'lucide-react'
@@ -74,6 +76,7 @@ export default function Topbar({
   user: userProp,
   setActiveNav,
   onNavigate,
+  onNotificationNavigate,
 }) {
   const { user: authUser, role: authRole, logout } = useAuth()
   const { theme, isDark, toggleTheme } = useTheme()
@@ -160,9 +163,15 @@ export default function Topbar({
           console.error('Gagal menandai notifikasi sebagai dibaca:', err)
         }
       }
-      // Arahkan ke halaman pengelolaan pengajuan jika relevan
+      // Arahkan ke halaman pengajuan dengan deep-link ke detail jika tersedia
       if (item.target_key) {
-        setActiveNav?.(item.target_key)
+        const targetId = item.target_id || null
+        if (onNotificationNavigate) {
+          // Gunakan callback khusus yang mendukung deep-link ke detail entry
+          onNotificationNavigate(item.target_key, targetId)
+        } else {
+          setActiveNav?.(item.target_key)
+        }
         setNotifOpen(false)
       }
     } else {
@@ -347,6 +356,8 @@ export default function Topbar({
                         const isUnread = !item.read_at
                         const isCollab = item.type === 'company_collaboration_submitted'
                         const isProj = item.type === 'company_project_submitted'
+                        const isInvest = item.type === 'company_investment_submitted'
+                        const isJob = item.type === 'company_job_vacancy_submitted'
                         return (
                           <div
                             key={item.id}
@@ -363,6 +374,14 @@ export default function Topbar({
                               ) : isProj ? (
                                 <span className="grid h-7 w-7 place-items-center rounded-lg bg-sky-50 dark:bg-sky-950/60 text-sky-600 dark:text-sky-400">
                                   <Briefcase size={14} />
+                                </span>
+                              ) : isInvest ? (
+                                <span className="grid h-7 w-7 place-items-center rounded-lg bg-violet-50 dark:bg-violet-950/60 text-violet-600 dark:text-violet-400">
+                                  <TrendingUp size={14} />
+                                </span>
+                              ) : isJob ? (
+                                <span className="grid h-7 w-7 place-items-center rounded-lg bg-orange-50 dark:bg-orange-950/60 text-orange-600 dark:text-orange-400">
+                                  <ClipboardList size={14} />
                                 </span>
                               ) : (
                                 <div

@@ -30,6 +30,17 @@ import {
   uploadProfileImageApi,
 } from '../api/profile'
 
+export const COMPANY_INDUSTRIES = [
+  'Teknologi Informasi',
+  'Konsultan IT',
+  'Pengembangan Perangkat Lunak',
+  'Pendidikan',
+  'Pemasaran',
+  'Manufaktur',
+  'Keuangan',
+  'Lainnya',
+]
+
 export default function ProfilePage() {
   const { user: authUser, role: authRole, updateSessionUser } = useAuth()
 
@@ -57,6 +68,7 @@ export default function ProfilePage() {
   // State Company (Company & Guest)
   const [companyData, setCompanyData] = useState(null)
   const [formCompanyName, setFormCompanyName] = useState('')
+  const [formCompanyIndustry, setFormCompanyIndustry] = useState('')
   const [formCompanyEmail, setFormCompanyEmail] = useState('')
   const [formCompanyPhone, setFormCompanyPhone] = useState('')
   const [formCompanyAddress, setFormCompanyAddress] = useState('')
@@ -148,6 +160,7 @@ export default function ProfilePage() {
   const actualAvatar = profileUser?.avatar_url || ''
 
   const actualCompanyName = companyData?.company_name || profileUser?.company || authUser?.company || ''
+  const actualCompanyIndustry = companyData?.industry || ''
   const actualCompanyEmail = companyData?.email || ''
   const actualCompanyPhone = companyData?.phone_number || ''
   const actualCompanyAddress = companyData?.address || ''
@@ -169,7 +182,7 @@ export default function ProfilePage() {
 
   // B. Company Information Checklist
   // Wajib: Company Name, Company Email
-  // Opsional: Company Phone, Company Address, Website, Description, Logo
+  // Opsional: Industry, Company Phone, Company Address, Website, Description, Logo
   const companyRequiredFields = isGuest
     ? [
         { label: 'Company Name', filled: !!actualCompanyName?.trim() },
@@ -178,6 +191,7 @@ export default function ProfilePage() {
     : []
   const companyOptionalFields = isGuest
     ? [
+        { label: 'Industry', filled: !!actualCompanyIndustry?.trim() },
         { label: 'Company Phone', filled: !!actualCompanyPhone?.trim() },
         { label: 'Company Address', filled: !!actualCompanyAddress?.trim() },
         { label: 'Company Website', filled: !!actualCompanyWebsite?.trim() },
@@ -259,6 +273,7 @@ export default function ProfilePage() {
           if (compData) {
             setCompanyData(compData)
             setFormCompanyName(compData.company_name || '')
+            setFormCompanyIndustry(compData.industry || '')
             setFormCompanyEmail(compData.email || '')
             setFormCompanyPhone(compData.phone_number || '')
             setFormCompanyAddress(compData.address || '')
@@ -269,6 +284,7 @@ export default function ProfilePage() {
           } else {
             setCompanyData(null)
             setFormCompanyName(userData?.company || authUser?.company || '')
+            setFormCompanyIndustry('')
             setFormCompanyEmail('')
             setFormCompanyPhone('')
             setFormCompanyAddress('')
@@ -376,6 +392,7 @@ export default function ProfilePage() {
     // Reset form company ke data aktual
     if (companyData) {
       setFormCompanyName(companyData.company_name || '')
+      setFormCompanyIndustry(companyData.industry || '')
       setFormCompanyEmail(companyData.email || '')
       setFormCompanyPhone(companyData.phone_number || '')
       setFormCompanyAddress(companyData.address || '')
@@ -384,6 +401,7 @@ export default function ProfilePage() {
       setPreviewLogoUrl(currentLogoUrl)
     } else {
       setFormCompanyName(profileUser?.company || '')
+      setFormCompanyIndustry('')
       setFormCompanyEmail('')
       setFormCompanyPhone('')
       setFormCompanyAddress('')
@@ -500,6 +518,7 @@ export default function ProfilePage() {
         try {
           const updatedCompany = await upsertMyCompanyApi({
             companyName: formCompanyName.trim(),
+            industry: formCompanyIndustry.trim(),
             logoUrl: finalLogoUrl,
             address: formCompanyAddress.trim(),
             email: formCompanyEmail.trim(),
@@ -758,10 +777,10 @@ export default function ProfilePage() {
         {/* ── 2. Unified Content Body (View / Edit Form) ────────────────── */}
         <form onSubmit={handleSave}>
           <div className="p-6 sm:p-8 space-y-10">
-            {/* ── Two-Column Layout (Desktop) or Stacked (Mobile) ───────────── */}
-            <div className={`grid grid-cols-1 ${isGuest ? 'lg:grid-cols-2' : ''} gap-8 lg:gap-10 items-start`}>
+            {/* ── Vertical Layout: Personal Information on top, Company Information below ───────────── */}
+            <div className="flex flex-col space-y-10">
               
-              {/* ── COLUMN 1: Personal Information ──────────────────────────── */}
+              {/* ── SECTION 1: Personal Information ──────────────────────────── */}
               <section ref={personalSectionRef} className="space-y-6 scroll-mt-6">
                 <div className="pb-3 border-b border-gray-100 dark:border-slate-800 flex items-center justify-between gap-3">
                   <div>
@@ -975,9 +994,9 @@ export default function ProfilePage() {
                 </div>
               </section>
 
-              {/* ── COLUMN 2: Company Information (GUEST ONLY) ─────────────── */}
+              {/* ── SECTION 2: Company Information (GUEST ONLY) ─────────────── */}
               {isGuest && (
-                <section ref={companySectionRef} className="space-y-6 scroll-mt-6">
+                <section ref={companySectionRef} className="space-y-6 scroll-mt-6 pt-6 border-t border-gray-200 dark:border-slate-800">
                   <div className="pb-3 border-b border-gray-100 dark:border-slate-800 flex items-center justify-between gap-3">
                     <div>
                       <h3 className="text-sm font-bold text-gray-900 dark:text-slate-100 flex items-center gap-2">
@@ -1120,6 +1139,34 @@ export default function ProfilePage() {
                       ) : (
                         <div className="px-4 py-2.5 bg-slate-50/80 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700/60 rounded-xl text-xs font-semibold text-gray-800 dark:text-slate-200">
                           {companyData?.company_name || profileUser?.company || authUser?.company || (
+                            <span className="text-gray-400 dark:text-slate-500 font-normal italic">Not set</span>
+                          )}
+                        </div>
+                      )}
+                    </div>
+
+                    {/* Company Industry (Bidang Usaha) */}
+                    <div className="space-y-1.5">
+                      <label className="text-xs font-semibold text-gray-700 dark:text-slate-300">
+                        Bidang Usaha (Industry)
+                      </label>
+                      {isEditing ? (
+                        <select
+                          value={formCompanyIndustry}
+                          onChange={(e) => setFormCompanyIndustry(e.target.value)}
+                          disabled={saving}
+                          className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs text-gray-800 dark:text-slate-100 focus:outline-none focus:border-sky-500 focus:bg-white dark:focus:bg-slate-800 transition-colors cursor-pointer"
+                        >
+                          <option value="">Pilih Bidang Usaha...</option>
+                          {COMPANY_INDUSTRIES.map((ind) => (
+                            <option key={ind} value={ind}>
+                              {ind}
+                            </option>
+                          ))}
+                        </select>
+                      ) : (
+                        <div className="px-4 py-2.5 bg-slate-50/80 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700/60 rounded-xl text-xs font-semibold text-gray-800 dark:text-slate-200">
+                          {companyData?.industry || (
                             <span className="text-gray-400 dark:text-slate-500 font-normal italic">Not set</span>
                           )}
                         </div>
