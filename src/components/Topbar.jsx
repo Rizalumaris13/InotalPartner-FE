@@ -13,6 +13,7 @@ import {
   Briefcase,
 } from 'lucide-react'
 import { navItems } from '../data/sidebarNavItems'
+import { COMPANY_REQUESTS_NAV, getIncomingCompanyRequestType } from '../data/companyRequests'
 import { JOIN_SECTION_NAV_GROUP } from '../data/homepageJoinSection'
 import { ABOUT_INTRO_NAV } from '../data/aboutIntro'
 import { HOMEPAGE_SERVICES_NAV } from '../data/homepageServices'
@@ -80,7 +81,7 @@ export default function Topbar({
     'guest'
   const isGuestRole = currentRole === 'guest'
   const isCompany = currentRole === 'company'
-  const isAdminOrSuperAdmin = currentRole === 'admin' || currentRole === 'super_admin'
+  const isAdminOrSuperAdmin = COMPANY_REQUESTS_NAV.roles.includes(currentRole)
   const isServerNotificationRole = isCompany || isAdminOrSuperAdmin
 
   // State notifikasi
@@ -156,9 +157,11 @@ export default function Topbar({
           console.error('Gagal menandai notifikasi sebagai dibaca:', err)
         }
       }
-      // Arahkan ke halaman pengelolaan pengajuan jika relevan
-      if (item.target_key) {
-        setActiveNav?.(item.target_key)
+      const target = isAdminOrSuperAdmin && getIncomingCompanyRequestType(item)
+        ? COMPANY_REQUESTS_NAV.key
+        : item.target_key
+      if (target) {
+        setActiveNav?.(target)
         setNotifOpen(false)
       }
     } else {
@@ -342,14 +345,15 @@ export default function Topbar({
                         const isCollab = item.type === 'company_collaboration_submitted'
                         const isProj = item.type === 'company_project_submitted'
                         return (
-                          <div
+                          <button
+                            type="button"
                             key={item.id}
                             onClick={() => handleNotificationClick(item)}
-                            className={`p-3.5 flex items-start gap-3 hover:bg-slate-50 transition-colors cursor-pointer ${
+                            className={`flex w-full cursor-pointer items-start gap-3 p-3.5 text-left transition-colors hover:bg-slate-50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-sky-600 ${
                               isUnread ? 'bg-sky-50/40' : ''
                             }`}
                           >
-                            <div className="mt-1 shrink-0">
+                            <span aria-hidden="true" className="mt-1 shrink-0">
                               {isCollab ? (
                                 <span className="grid h-7 w-7 place-items-center rounded-lg bg-emerald-50 text-emerald-600">
                                   <Handshake size={14} />
@@ -359,16 +363,16 @@ export default function Topbar({
                                   <Briefcase size={14} />
                                 </span>
                               ) : (
-                                <div
-                                  className={`w-2 h-2 rounded-full mt-2.5 ${
+                                <span
+                                  className={`block w-2 h-2 rounded-full mt-2.5 ${
                                     isUnread ? 'bg-sky-500' : 'bg-transparent'
                                   }`}
                                 />
                               )}
-                            </div>
-                            <div className="flex-1 min-w-0">
-                              <div className="flex items-center justify-between gap-2">
-                                <p
+                            </span>
+                            <span className="flex-1 min-w-0">
+                              <span className="flex items-center justify-between gap-2">
+                                <span
                                   className={`text-xs ${
                                     isUnread
                                       ? 'font-bold text-gray-900'
@@ -376,19 +380,19 @@ export default function Topbar({
                                   }`}
                                 >
                                   {item.title}
-                                </p>
+                                </span>
                                 {isUnread && (
                                   <span className="w-1.5 h-1.5 rounded-full bg-sky-500 shrink-0" />
                                 )}
-                              </div>
-                              <p className="text-[11.5px] leading-relaxed text-gray-500 mt-1 line-clamp-2 break-words">
+                              </span>
+                              <span className="text-[11.5px] leading-relaxed text-gray-500 mt-1 line-clamp-2 break-words">
                                 {item.message}
-                              </p>
+                              </span>
                               <span className="inline-block text-[10px] font-medium text-gray-400 mt-1.5">
                                 {item.created_at ? new Date(item.created_at).toLocaleString('id-ID', { dateStyle: 'short', timeStyle: 'short' }) : ''}
                               </span>
-                            </div>
-                          </div>
+                            </span>
+                          </button>
                         )
                       })
                     )

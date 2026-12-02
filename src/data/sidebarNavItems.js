@@ -1,9 +1,10 @@
 import {
   LayoutDashboard, Building2, Users, Settings, Pin, House,
-  MessageSquare, Info, PanelsTopLeft,
+  MessageSquare, Info, PanelsTopLeft, Inbox,
 } from 'lucide-react'
 import { PAGE_BANNER_PAGES, PAGE_BANNER_ROLES } from './pageBanners'
 import { COMPANY_MENUS, COMPANY_ROLES } from './companyInputs'
+import { COMPANY_REQUESTS_NAV } from './companyRequests'
 
 export const navItems = [
   { key: 'dashboard', label: 'Dashboard',     icon: LayoutDashboard, roles: ['super_admin','admin','operator','company','guest'] },
@@ -22,6 +23,7 @@ export const navItems = [
     ],
   },
   { key: 'contact',   label: 'Kontak',        icon: MessageSquare,   roles: ['super_admin','admin','operator'] },
+  { ...COMPANY_REQUESTS_NAV, icon: Inbox },
   {
     key: 'home',
     label: 'Home Page',

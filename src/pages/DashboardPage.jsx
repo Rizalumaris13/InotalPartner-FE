@@ -44,6 +44,8 @@ import HomepageServicesPage from './HomepageServicesPage'
 import HomepageCtaPage from './HomepageCtaPage'
 import { PAGE_BANNER_PAGES } from '../data/pageBanners'
 import CompanyInputPage from './CompanyInputPage'
+import CompanyRequestsPage from './CompanyRequestsPage'
+import { COMPANY_REQUESTS_NAV } from '../data/companyRequests'
 
 import { useAuth } from '../hooks/useAuth'
 
@@ -167,6 +169,8 @@ export default function DashboardPage({ onNavigate, initialSubPage = null }) {
 
       case 'contact':
         return <KontakInboxPage />
+      case COMPANY_REQUESTS_NAV.key:
+        return <CompanyRequestsPage key={user?.id} role={user?.role} />
 
       case 'partners':
         return <KemitraanPage role={user?.role} />

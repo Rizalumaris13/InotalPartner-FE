@@ -7,8 +7,8 @@ import api from './axios'
  * @param {number} params.limit
  * @param {boolean} params.unread_only
  */
-export const getMyNotificationsApi = async (params = {}) => {
-  const response = await api.get('/notifications', { params })
+export const getMyNotificationsApi = async (params = {}, { signal } = {}) => {
+  const response = await api.get('/notifications', { params, signal })
   return response.data
 }
 
