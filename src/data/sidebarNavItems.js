@@ -22,6 +22,7 @@ export const navItems = [
     ],
   },
   { key: 'contact',   label: 'Kontak',        icon: MessageSquare,   roles: ['super_admin','admin','operator'] },
+  { key: 'companySubmissions', label: 'Company Submissions', icon: Building2, roles: ['super_admin','admin'] },
   {
     key: 'home',
     label: 'Home Page',

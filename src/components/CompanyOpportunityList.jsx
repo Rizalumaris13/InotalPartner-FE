@@ -9,20 +9,35 @@ function StatusBadge({ status }) {
     return (
       <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 dark:bg-amber-950/60 px-2.5 py-1 text-[11px] font-semibold text-amber-700 dark:text-amber-400 border border-amber-200 dark:border-amber-800">
         <Clock size={12} aria-hidden="true" />
-        Menunggu Pemeriksaan
+        Menunggu Persetujuan
+      </span>
+    )
+  }
+  if (status === 'approved') {
+    return (
+      <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 px-2.5 py-1 text-[11px] font-semibold text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800">
+        Disetujui
+      </span>
+    )
+  }
+  if (status === 'rejected') {
+    return (
+      <span className="inline-flex items-center gap-1 rounded-full bg-rose-50 dark:bg-rose-950/60 px-2.5 py-1 text-[11px] font-semibold text-rose-700 dark:text-rose-400 border border-rose-200 dark:border-rose-800">
+        Ditolak
       </span>
     )
   }
   return (
     <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 dark:bg-slate-800 px-2.5 py-1 text-[11px] font-semibold text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-700">
-      Draf
+      Draft
     </span>
   )
 }
 
 function OpportunityRow({ entry, menu, factFields, onEdit, onOpen, onRequestDelete, onRequestSubmit }) {
   const { draft, status = 'draft' } = entry
-  const isPending = status === 'pending'
+  const isLocked = status !== 'draft'
+  const rejectionReason = (entry.rejection_reason || draft.rejection_reason || '').trim()
   const isSupportedModule = ['companyCollaborations', 'companyProjects', 'companyInvestments', 'companyJobs', 'companyInternships'].includes(menu.key)
 
   return (
@@ -40,10 +55,15 @@ function OpportunityRow({ entry, menu, factFields, onEdit, onOpen, onRequestDele
             <p className="mt-1 break-words text-xs font-normal text-gray-500 dark:text-slate-400">
               {[draft.company, draft.location].filter(Boolean).join(' · ') || 'Perusahaan belum diisi'}
             </p>
-            {isPending && (
+            {status === 'pending' && (
               <p className="mt-1 text-[11px] text-amber-700 dark:text-amber-400 flex items-center gap-1 font-normal">
                 <Clock size={12} className="shrink-0" />
                 Sedang menunggu pemeriksaan Admin. Pengajuan terkunci dari pengubahan.
+              </p>
+            )}
+            {status === 'rejected' && rejectionReason && (
+              <p className="mt-1.5 rounded-lg border border-rose-200 dark:border-rose-800/80 bg-rose-50 dark:bg-rose-950/40 px-2.5 py-1.5 text-[11px] font-normal text-rose-700 dark:text-rose-300 break-words">
+                <span className="font-semibold">Alasan Penolakan:</span> {rejectionReason}
               </p>
             )}
           </div>
@@ -63,7 +83,7 @@ function OpportunityRow({ entry, menu, factFields, onEdit, onOpen, onRequestDele
       </td>
       <td className="px-5 py-4">
         <div className="flex justify-end items-center gap-1">
-          {isSupportedModule && !isPending && onRequestSubmit && (
+          {isSupportedModule && !isLocked && onRequestSubmit && (
             <button
               type="button"
               aria-label={`Kirim pengajuan ${draft.title || menu.label}`}
@@ -77,13 +97,13 @@ function OpportunityRow({ entry, menu, factFields, onEdit, onOpen, onRequestDele
           <button
             type="button"
             aria-label={isPending ? `Lihat ${draft.title || menu.label}` : `Edit ${draft.title || menu.label}`}
-            onClick={() => (isPending && onOpen ? onOpen(entry) : onEdit(entry.id))}
-            title={isPending ? 'Lihat Detail (Read-Only)' : 'Edit Pengajuan'}
+            onClick={() => (isLocked && onOpen ? onOpen(entry) : onEdit(entry.id))}
+            title={isLocked ? 'Lihat Detail (Read-Only)' : 'Edit Pengajuan'}
             className="rounded-lg p-2.5 text-sky-600 dark:text-sky-400 transition hover:bg-sky-50 dark:hover:bg-slate-800"
           >
-            {isPending ? <Eye size={16} aria-hidden="true" /> : <Pencil size={16} aria-hidden="true" />}
+            {isLocked ? <Eye size={16} aria-hidden="true" /> : <Pencil size={16} aria-hidden="true" />}
           </button>
-          {!isPending && (
+          {!isLocked && (
             <button
               type="button"
               aria-label={`Hapus ${draft.title || menu.label}`}
@@ -102,8 +122,9 @@ function OpportunityRow({ entry, menu, factFields, onEdit, onOpen, onRequestDele
 
 function ProjectCard({ entry, menu, onOpen, onRequestSubmit, submitting = false }) {
   const { draft, status = 'draft' } = entry
+  const isLocked = status !== 'draft'
   const isPending = status === 'pending'
-  const locked = isPending || submitting
+  const locked = isLocked || submitting
   const open = () => onOpen(entry)
 
   return (
@@ -118,9 +139,9 @@ function ProjectCard({ entry, menu, onOpen, onRequestSubmit, submitting = false 
         }
       }}
       aria-label={`Lihat detail ${draft.title || menu.previewTitle}`}
-      className="group cursor-pointer rounded-2xl border border-sky-100 bg-white p-5 text-left shadow-sm transition hover:border-sky-300 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600"
+      className="group cursor-pointer rounded-2xl border border-sky-100 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 text-left shadow-sm transition hover:border-sky-300 dark:hover:border-sky-700 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600"
     >
-      <p className="break-words text-sm font-bold text-gray-900">{draft.title || menu.previewTitle}</p>
+      <p className="break-words text-sm font-bold text-gray-900 dark:text-white">{draft.title || menu.previewTitle}</p>
       <p className="mt-1 break-words text-xs text-gray-500">
         {draft.company || 'Perusahaan belum diisi'}
       </p>
@@ -151,8 +172,8 @@ function ProjectCard({ entry, menu, onOpen, onRequestSubmit, submitting = false 
               : 'inline-flex items-center gap-1.5 rounded-lg bg-amber-600 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-amber-700'
           }
         >
-          <Send size={13} aria-hidden="true" />
-          {submitting && !isPending ? 'Mengirim...' : 'Kirim'}
+          <Send size={13} aria-hidden="true" className="dark:text-amber-200" />
+          {submitting && !isLocked ? 'Mengirim...' : 'Kirim'}
         </button>
       </div>
     </div>
@@ -161,7 +182,8 @@ function ProjectCard({ entry, menu, onOpen, onRequestSubmit, submitting = false 
 
 function ProjectDetailDialog({ entry, menu, onClose, onEdit, onRequestDelete }) {
   const { draft, status = 'draft' } = entry
-  const isPending = status === 'pending'
+  const isLocked = status !== 'draft'
+  const rejectionReason = (entry.rejection_reason || draft.rejection_reason || '').trim()
 
   return (
     <PartnerDialog
@@ -209,10 +231,17 @@ function ProjectDetailDialog({ entry, menu, onClose, onEdit, onRequestDelete }) 
           ))}
         </div>
 
-        {isPending && (
+        {status === 'pending' && (
           <p className="mt-4 rounded-xl border border-amber-200 dark:border-amber-800/80 bg-amber-50 dark:bg-amber-950/40 px-4 py-3 text-xs text-amber-800 dark:text-amber-300">
             Pengajuan sedang menunggu pemeriksaan Admin, jadi belum bisa diubah atau dihapus.
           </p>
+        )}
+
+        {status === 'rejected' && rejectionReason && (
+          <div className="mt-4 rounded-xl border border-rose-200 dark:border-rose-800/80 bg-rose-50 dark:bg-rose-950/40 px-4 py-3 text-xs text-rose-800 dark:text-rose-300 break-words">
+            <span className="font-bold">Alasan Penolakan: </span>
+            {rejectionReason}
+          </div>
         )}
 
         <div className="mt-6 flex flex-wrap justify-end gap-3">
@@ -223,7 +252,7 @@ function ProjectDetailDialog({ entry, menu, onClose, onEdit, onRequestDelete }) 
           >
             Tutup
           </button>
-          {!isPending && (
+          {!isLocked && (
             <>
               <button
                 type="button"

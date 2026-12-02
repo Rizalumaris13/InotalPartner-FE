@@ -1,7 +1,12 @@
 import { useFeedback } from '../hooks/useFeedback';
 import { useState, useEffect, useMemo } from 'react';
 import { Search, Edit, Eye, Send, ArrowDownCircle, AlertCircle, ShieldAlert, X } from 'lucide-react';
-import { getPostsApi, publishPostApi, takedownPostApi, resolveImageUrl } from '../api/posts';
+import {
+  getPostsApi,
+  publishPostApi,
+  takedownPostApi,
+  resolveImageUrl,
+} from '../api/posts';
 import PostPreview from '../components/Postpreview';
 import { SkeletonTable } from '../components/SkeletonLoaders';
 import { useAuth } from '../hooks/useAuth';
@@ -35,7 +40,11 @@ const StatusBadge = ({ status }) => {
     published: 'text-emerald-700 bg-emerald-100 dark:bg-emerald-950/60 dark:text-emerald-400 dark:border dark:border-emerald-800',
     taken_down: 'text-red-700 bg-red-100 dark:bg-red-950/60 dark:text-red-400 dark:border dark:border-red-800',
   };
-  const labels = { draft: 'Draft', published: 'Dipublikasi', taken_down: 'Diturunkan' };
+  const labels = {
+    draft: 'Draft',
+    published: 'Dipublikasi',
+    taken_down: 'Diturunkan',
+  };
   return (
     <span className={`px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider rounded-full ${styles[status] || 'text-gray-700 dark:text-slate-300 bg-gray-100 dark:bg-slate-800'}`}>
       {labels[status] || status}
@@ -117,12 +126,14 @@ export default function PostListPage({ onEdit }) {
   const pageItems = filtered.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
 
   // ── Permission helper ─────────────────────────────────────────────
-  const canEdit = (p) =>
-  isOperator &&
-  ['draft', 'taken_down'].includes(p.status) &&
-  p.author_id === currentUser?.id;
-  const canPublish = (p) =>
-  isAdmin && ['draft', 'taken_down'].includes(p.status);  
+  const canEdit = (p) => {
+    if (postType === 'news') {
+      if (isAdmin) return ['draft', 'taken_down'].includes(p.status);
+      return isOperator && p.status === 'draft' && p.author_id === currentUser?.id;
+    }
+    return isOperator && ['draft', 'taken_down'].includes(p.status) && p.author_id === currentUser?.id;
+  };
+  const canPublish = (p) => isAdmin && ['draft', 'taken_down'].includes(p.status);
   const canTakedown = (p) => isAdmin && p.status === 'published';
 
   // ── Actions ───────────────────────────────────────────────────────
@@ -288,14 +299,14 @@ export default function PostListPage({ onEdit }) {
                           <Eye size={16} />
                         </button>
 
-                        {isOperator && (
+                        {(isOperator || (isAdmin && postType === 'news')) && (
                           <button
                             onClick={() => canEdit(p) && onEdit?.(postType, p)}
                             disabled={!canEdit(p)}
                             className={`${iconBtn} ${
                               canEdit(p) ? 'hover:text-sky-500 dark:hover:text-sky-400 hover:bg-sky-50 dark:hover:bg-slate-800' : 'text-gray-300 dark:text-slate-700 cursor-not-allowed'
                             }`}
-                            title={canEdit(p) ? 'Edit post' : 'Hanya post milikmu yang bisa diedit'}
+                            title={canEdit(p) ? 'Edit post' : 'Tidak dapat diedit pada status ini'}
                           >
                             <Edit size={16} />
                           </button>
@@ -305,7 +316,7 @@ export default function PostListPage({ onEdit }) {
                           <button
                             onClick={() => handlePublish(p)}
                             className={`${iconBtn} hover:text-emerald-600 dark:hover:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-950/40`}
-                            title="Publikasikan ke Landing Page"
+                            title={postType === 'news' && p.status === 'taken_down' ? 'Publish Ulang ke Landing Page' : 'Publikasikan ke Landing Page'}
                           >
                             <Send size={16} />
                           </button>

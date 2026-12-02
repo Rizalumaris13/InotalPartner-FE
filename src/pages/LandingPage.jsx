@@ -670,6 +670,7 @@ export default function LandingPage({ onNavigate }) {
                 {eventItems.map((ev) => (
                   <div
                     key={ev.id}
+                    onClick={() => onNavigate?.('event')}
                     className="group relative landing-carousel-item h-[400px] sm:h-[440px] rounded-3xl overflow-hidden shadow-md hover:shadow-2xl transition-shadow duration-300 cursor-pointer bg-gray-200 dark:bg-slate-700"
                   >
                     {ev.img ? (
@@ -790,6 +791,7 @@ export default function LandingPage({ onNavigate }) {
                 {articleItems.map((art) => (
                   <div
                     key={art.id}
+                    onClick={() => onNavigate?.('artikel')}
                     className={`group landing-carousel-item rounded-2xl overflow-hidden bg-white dark:bg-slate-900 shadow-sm hover:shadow-xl transition-shadow duration-300 cursor-pointer flex flex-col ${articleItems.length === 1 ? 'md:flex-row' : ''}`}
                   >
                     <div className={`aspect-[16/10] bg-gray-100 dark:bg-slate-800 overflow-hidden ${articleItems.length === 1 ? 'md:w-2/5 md:shrink-0' : ''}`}>
@@ -811,7 +813,7 @@ export default function LandingPage({ onNavigate }) {
                         {art.category}
                       </p>
 
-                      <h3 className="font-bold text-[#0f172a] text-base leading-snug mb-2 line-clamp-2 group-hover:text-sky-600 transition-colors">
+                      <h3 className="font-bold text-[#0f172a] dark:text-white text-base leading-snug mb-2 line-clamp-2 group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors">
                         {art.title}
                       </h3>
 
@@ -832,7 +834,7 @@ export default function LandingPage({ onNavigate }) {
       <section className="landing-section px-6 bg-white dark:bg-slate-900">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-8 md:mb-10">
-            <h2 className="text-3xl md:text-4xl lg:text-[40px] font-bold text-[#1a202c] leading-tight max-w-3xl mx-auto">
+            <h2 className="text-3xl md:text-4xl lg:text-[40px] font-bold text-[#1a202c] dark:text-white leading-tight max-w-3xl mx-auto">
               Ratusan partner di seluruh Indonesia,
               <br />
               tumbuh bersama dengan penuh kepercayaan
@@ -920,11 +922,11 @@ export default function LandingPage({ onNavigate }) {
                         </div>
 
                         <div className="flex flex-col text-center sm:text-left flex-1 min-w-0">
-                          <p className="text-[#0f172a] text-[15px] sm:text-[17px] font-medium italic leading-relaxed mb-4">
+                          <p className="text-[#0f172a] dark:text-slate-100 text-[15px] sm:text-[17px] font-medium italic leading-relaxed mb-4">
                             "{t.content}"
                           </p>
 
-                          <p className="font-bold text-[#0f172a] text-base">
+                          <p className="font-bold text-[#0f172a] dark:text-white text-base">
                             {t.name}
                           </p>
 
@@ -994,7 +996,7 @@ export default function LandingPage({ onNavigate }) {
         />
 
         <div
-          className="absolute top-1/3 -right-20 w-[420px] h-[420px] bg-gradient-to-bl from-sky-100 to-blue-50 opacity-70 blur-3xl pointer-events-none"
+          className="absolute top-1/3 -right-20 w-[420px] h-[420px] bg-gradient-to-bl from-sky-100 to-blue-50 opacity-70 dark:opacity-15 blur-3xl pointer-events-none"
           style={{
             borderRadius:
               '42% 58% 65% 35% / 45% 55% 40% 60%',
@@ -1002,7 +1004,7 @@ export default function LandingPage({ onNavigate }) {
         />
 
         <div
-          className="absolute -bottom-32 left-1/4 w-[360px] h-[360px] bg-gradient-to-tr from-sky-100 to-sky-200 opacity-50 blur-3xl pointer-events-none"
+          className="absolute -bottom-32 left-1/4 w-[360px] h-[360px] bg-gradient-to-tr from-sky-100 to-sky-200 opacity-50 dark:opacity-15 blur-3xl pointer-events-none"
           style={{
             borderRadius:
               '50% 50% 40% 60% / 60% 40% 60% 40%',
@@ -1015,7 +1017,7 @@ export default function LandingPage({ onNavigate }) {
               Mengapa Bergabung
             </p>
 
-            <h2 className="text-4xl md:text-5xl font-extrabold text-[#0f172a] mb-5">
+            <h2 className="text-4xl md:text-5xl font-extrabold text-[#0f172a] dark:text-white mb-5">
               Saatnya Bersama Beraksi
             </h2>
 
@@ -1050,14 +1052,18 @@ export default function LandingPage({ onNavigate }) {
         <div className="max-w-7xl mx-auto">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 pb-4 border-b border-gray-200 dark:border-slate-700 gap-4">
             <div>
-              <h2 className="text-3xl md:text-4xl font-extrabold text-[#0f172a]">
+              <h2 className="text-3xl md:text-4xl font-extrabold text-[#0f172a] dark:text-white">
                 Informasi & Berita
               </h2>
             </div>
 
             <a
-              href="#"
-              className="flex items-center gap-1 text-sky-500 font-semibold hover:text-sky-600 transition-colors"
+              href="#berita"
+              onClick={(e) => {
+                e.preventDefault()
+                onNavigate?.('berita')
+              }}
+              className="flex items-center gap-1 text-sky-500 font-semibold hover:text-sky-600 transition-colors cursor-pointer"
             >
               Lihat semua
               <ChevronRight size={18} />
@@ -1111,7 +1117,10 @@ export default function LandingPage({ onNavigate }) {
             !newsError &&
             newsItems.length > 0 && (
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
-                <div className={`${newsItems.length > 1 ? 'lg:col-span-7' : 'lg:col-span-12'} group cursor-pointer`}>
+                <div
+                  onClick={() => onNavigate?.(`berita/${newsItems[0].slug || newsItems[0].id}`)}
+                  className={`${newsItems.length > 1 ? 'lg:col-span-7' : 'lg:col-span-12'} group cursor-pointer`}
+                >
                   <div className="overflow-hidden rounded-xl mb-5 bg-gray-100 dark:bg-slate-800">
                     {newsItems[0].img ? (
                       <img
@@ -1130,7 +1139,7 @@ export default function LandingPage({ onNavigate }) {
                     {newsItems[0].category}
                   </p>
 
-                  <h3 className="text-2xl md:text-3xl font-bold text-[#0f172a] mb-3 group-hover:text-sky-600 transition-colors leading-snug">
+                  <h3 className="text-2xl md:text-3xl font-bold text-[#0f172a] dark:text-white mb-3 group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors leading-snug">
                     {newsItems[0].title}
                   </h3>
 
@@ -1147,6 +1156,7 @@ export default function LandingPage({ onNavigate }) {
                   {newsItems.slice(1).map((news) => (
                     <div
                       key={news.id}
+                      onClick={() => onNavigate?.(`berita/${news.slug || news.id}`)}
                       className="flex gap-4 group cursor-pointer items-center sm:items-start"
                     >
                       <div className="w-[120px] sm:w-[160px] aspect-[4/3] flex-shrink-0 overflow-hidden rounded-lg bg-gray-100 dark:bg-slate-800">
@@ -1168,7 +1178,7 @@ export default function LandingPage({ onNavigate }) {
                           {news.category}
                         </p>
 
-                        <h4 className="font-bold text-[#0f172a] text-sm sm:text-base group-hover:text-sky-600 transition-colors leading-snug line-clamp-3">
+                        <h4 className="font-bold text-[#0f172a] dark:text-white text-sm sm:text-base group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors leading-snug line-clamp-3">
                           {news.title}
                         </h4>
 

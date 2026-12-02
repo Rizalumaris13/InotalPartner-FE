@@ -308,7 +308,7 @@ function StatCard({ icon, value, decimals, suffix, label, note, index }) {
     >
       <span className="absolute left-0 top-0 h-full w-1 bg-sky-500 origin-top scale-y-0 transition-transform duration-500 group-hover:scale-y-100" />
       <div className="flex items-start justify-between gap-4 mb-6">
-        <span className="inline-flex w-12 h-12 rounded-lg bg-[#F0F4F8] text-[#0284c7] items-center justify-center transition-colors duration-500 group-hover:bg-[#0284c7] group-hover:text-white">
+        <span className="inline-flex w-12 h-12 rounded-lg bg-[#F0F4F8] dark:bg-slate-800 text-[#0284c7] dark:text-sky-400 items-center justify-center transition-colors duration-500 group-hover:bg-[#0284c7] group-hover:text-white">
           {ICON_PATHS[icon] ? (
             <SvgIcon shape={icon} className="w-[23px] h-[23px]" />
           ) : (
@@ -515,7 +515,7 @@ export default function TentangPage({ onNavigate }) {
   }
 
   return (
-    <div className="min-h-screen bg-white dark:bg-slate-900 text-[#0c4a6e]" style={{ fontFamily: "'Mona Sans', system-ui, sans-serif" }}>
+    <div className="min-h-screen bg-white dark:bg-slate-950 text-[#0c4a6e] dark:text-slate-100" style={{ fontFamily: "'Mona Sans', system-ui, sans-serif" }}>
 
       <div className="h-[68px]">
         <PublicNavbar onNavigate={onNavigate} activePage="tentang" />
@@ -554,7 +554,7 @@ export default function TentangPage({ onNavigate }) {
                 {videoHighlightsList.map((item, i) => (
                   <Reveal key={item.id || item.title || i} delay={i * 120}>
                     <div className="flex items-start gap-4">
-                      <span className="shrink-0 grid place-items-center w-11 h-11 rounded-xl bg-[#F0F4F8] text-[#0284c7] shadow-xs">
+                      <span className="shrink-0 grid place-items-center w-11 h-11 rounded-xl bg-[#F0F4F8] dark:bg-slate-800 text-[#0284c7] dark:text-sky-400 shadow-xs">
                         <DynamicHighlightIcon name={item.icon} size={20} />
                       </span>
                       <div>
@@ -629,7 +629,7 @@ export default function TentangPage({ onNavigate }) {
           })}
         </div>
       </section>
-      <section className="bg-[#F0F4F8] py-12 md:py-16">
+      <section className="bg-[#F0F4F8] dark:bg-slate-900 py-12 md:py-16">
         <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-[0.85fr_1.4fr] gap-8 lg:gap-10 items-start">
 
           <Reveal>
@@ -668,8 +668,8 @@ export default function TentangPage({ onNavigate }) {
                   <Reveal key={f.id || f.question || i} delay={i * 60}>
                     <div className={`rounded-xl border transition-all duration-300 ${
                       open
-                        ? 'bg-white dark:bg-slate-900 border-[#0284c7]/40 shadow-lg shadow-blue-100'
-                        : 'bg-white dark:bg-slate-900/70 border-gray-200 dark:border-slate-700 hover:border-gray-300 dark:border-slate-700'
+                        ? 'bg-white dark:bg-slate-950 border-[#0284c7]/40 shadow-lg shadow-blue-100 dark:shadow-none'
+                        : 'bg-white dark:bg-slate-950/70 border-gray-200 dark:border-slate-700 hover:border-gray-300 dark:hover:border-slate-600'
                     }`}>
                       <button
                         onClick={() => setOpenFaq(open ? -1 : i)}
@@ -677,14 +677,14 @@ export default function TentangPage({ onNavigate }) {
                         className="w-full flex items-center justify-between gap-4 px-5 sm:px-7 py-5 text-left cursor-pointer"
                       >
                         <span className={`font-semibold text-[15px] leading-relaxed transition-colors ${
-                          open ? 'text-[#0284c7]' : 'text-[#0c4a6e]'
+                          open ? 'text-[#0284c7] dark:text-sky-400' : 'text-[#0c4a6e] dark:text-slate-100'
                         }`}>
                           {f.question}
                         </span>
                         <span className={`shrink-0 w-9 h-9 rounded-full flex items-center justify-center transition-all duration-300 ${
-                          open ? 'bg-[#0284c7]' : 'bg-[#F0F4F8]'
+                          open ? 'bg-[#0284c7]' : 'bg-[#F0F4F8] dark:bg-slate-800'
                         }`}>
-                          <ToggleIcon size={16} className={open ? 'text-white' : 'text-[#0c4a6e]'} strokeWidth={2.5} />
+                          <ToggleIcon size={16} className={open ? 'text-white' : 'text-[#0c4a6e] dark:text-slate-300'} strokeWidth={2.5} />
                         </span>
                       </button>
                       <div className={`grid transition-all duration-300 ease-out ${

@@ -1,8 +1,12 @@
 import React from 'react'
 import { MapPin } from 'lucide-react'
 import { socialLinks } from '../data/socialLinks'
+import { useTheme } from '../hooks/useTheme'
+import logoLight from '../assets/images/inotal-logo-light.png'
+import logoDark from '../assets/images/inotal-logo-dark.png'
 
 export default function PublicFooter({ onNavigate }) {
+  const { isDark } = useTheme()
   // Navigasi Kolom Explore: Halaman utama yang valid dan aktif di App.jsx
   const exploreLinks = [
     { label: 'Home', target: 'landing' },
@@ -82,15 +86,11 @@ export default function PublicFooter({ onNavigate }) {
               onClick={() => onNavigate?.('landing')}
               className="flex items-center gap-2.5 text-left focus:outline-none group cursor-pointer"
             >
-              <div className="w-9 h-9 rounded-xl bg-sky-500 flex items-center justify-center shadow-xs group-hover:bg-sky-400 transition-colors">
-                <span className="text-white font-extrabold text-sm tracking-tight">
-                  IN
-                </span>
-              </div>
-              <span className="font-extrabold text-xl text-white tracking-tight">
-                INOTAL
-                <span className="text-sky-400"> PARTNER</span>
-              </span>
+              <img
+                src={isDark ? logoDark : logoLight}
+                alt="INOTAL PARTNER"
+                className="h-9 w-auto object-contain"
+              />
             </button>
 
             <p className="text-sm leading-relaxed text-gray-300 max-w-sm">

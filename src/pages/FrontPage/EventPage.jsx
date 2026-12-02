@@ -79,7 +79,7 @@ export default function EventPage({ onNavigate }) {
   const spotsLeft = (e) => e.quota - e.registered - (registered.has(e.id) ? 1 : 0)
 
   return (
-    <div className="min-h-screen bg-white dark:bg-slate-900 text-[#0c4a6e]" style={{ fontFamily: "'Mona Sans', system-ui, sans-serif" }}>
+    <div className="min-h-screen bg-white dark:bg-slate-900 text-[#0c4a6e] dark:text-slate-100" style={{ fontFamily: "'Mona Sans', system-ui, sans-serif" }}>
 
       <div className="h-[68px]">
         <PublicNavbar onNavigate={onNavigate} activePage="event" />
@@ -164,7 +164,7 @@ export default function EventPage({ onNavigate }) {
                   className={`px-4 py-2 rounded-full text-[13px] font-semibold transition-all ${
                     type === c.name
                       ? 'bg-[#0284c7] text-white'
-                      : 'bg-[#F0F4F8] text-[#0c4a6e] hover:bg-[#0284c7]/10'
+                      : 'bg-[#F0F4F8] dark:bg-slate-800 text-[#0c4a6e] dark:text-slate-100 hover:bg-[#0284c7]/10'
                   }`}
                 >
                   {c.name}
@@ -188,11 +188,11 @@ export default function EventPage({ onNavigate }) {
 
             {pool.length === 0 ? (
               <div className="text-center px-6 py-10 md:py-12 border border-dashed border-gray-200 dark:border-slate-700 rounded-2xl">
-                <p className="text-[#0c4a6e] font-bold text-lg mb-2">Belum ada event di kategori ini</p>
+                <p className="text-[#0c4a6e] dark:text-slate-100 font-bold text-lg mb-2">Belum ada event di kategori ini</p>
                 <p className="text-[14px] text-[#364e52] mb-6">Coba lihat kategori lain atau cek lagi nanti.</p>
                 <button
                   onClick={() => pick('Semua')}
-                  className="text-[13.5px] font-bold text-[#0284c7] hover:text-[#0c4a6e] transition-colors"
+                  className="text-[13.5px] font-bold text-[#0284c7] hover:text-[#0c4a6e] dark:text-slate-100 transition-colors"
                 >
                   Lihat semua event
                 </button>
@@ -220,7 +220,7 @@ export default function EventPage({ onNavigate }) {
                             {featured.title}
                           </h2>
                           <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px] text-gray-500 dark:text-slate-400 mb-4">
-                            <span className="inline-flex items-center gap-1.5 font-semibold text-[#0c4a6e]">
+                            <span className="inline-flex items-center gap-1.5 font-semibold text-[#0c4a6e] dark:text-slate-100">
                               <Calendar size={14} className="text-[#0284c7]" />
                               {formatDay(featured.date)}, {formatDate(featured.date)}
                             </span>
@@ -248,7 +248,7 @@ export default function EventPage({ onNavigate }) {
                               disabled={featured.status === 'past'}
                               className={`inline-flex items-center gap-2 font-bold text-[13.5px] px-5 py-3 rounded-xl transition-all disabled:opacity-40 disabled:cursor-not-allowed ${
                                 registered.has(featured.id)
-                                  ? 'bg-[#F0F4F8] text-[#0c4a6e] border border-gray-200 dark:border-slate-700'
+                                  ? 'bg-[#F0F4F8] dark:bg-slate-800 text-[#0c4a6e] dark:text-slate-100 border border-gray-200 dark:border-slate-700'
                                   : 'bg-[#0284c7] text-white hover:bg-[#0c4a6e]'
                               }`}
                             >
@@ -256,7 +256,7 @@ export default function EventPage({ onNavigate }) {
                                 : registered.has(featured.id) ? 'Terdaftar ✓'
                                 : featured.status === 'full' ? 'Kuota penuh' : 'Daftar Sekarang'}
                             </button>
-                            <span className="text-[13px] font-bold text-[#0c4a6e]">
+                            <span className="text-[13px] font-bold text-[#0c4a6e] dark:text-slate-100">
                               {featured.price}
                             </span>
                           </div>
@@ -299,7 +299,7 @@ export default function EventPage({ onNavigate }) {
                               {e.title}
                             </h3>
                             <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[12.5px] text-gray-500 dark:text-slate-400 mb-3">
-                              <span className="inline-flex items-center gap-1.5 font-semibold text-[#0c4a6e]">
+                              <span className="inline-flex items-center gap-1.5 font-semibold text-[#0c4a6e] dark:text-slate-100">
                                 <Calendar size={13} className="text-[#0284c7]" />
                                 {formatDate(e.date)}
                               </span>
@@ -317,7 +317,7 @@ export default function EventPage({ onNavigate }) {
                             </p>
                             <div className="flex flex-wrap items-center gap-2">
                               {e.topics.map(t => (
-                                <span key={t} className="bg-[#F0F4F8] text-[11px] font-semibold text-[#0c4a6e] px-2.5 py-1 rounded-md">
+                                <span key={t} className="bg-[#F0F4F8] dark:bg-slate-800 text-[11px] font-semibold text-[#0c4a6e] dark:text-slate-100 px-2.5 py-1 rounded-md">
                                   {t}
                                 </span>
                               ))}
@@ -328,7 +328,7 @@ export default function EventPage({ onNavigate }) {
                                 disabled={e.status === 'past' || e.status === 'full'}
                                 className={`inline-flex items-center gap-2 font-bold text-[12.5px] px-4 py-2.5 rounded-lg transition-all disabled:opacity-40 disabled:cursor-not-allowed ${
                                   registered.has(e.id)
-                                    ? 'bg-[#F0F4F8] text-[#0c4a6e] border border-gray-200 dark:border-slate-700'
+                                    ? 'bg-[#F0F4F8] dark:bg-slate-800 text-[#0c4a6e] dark:text-slate-100 border border-gray-200 dark:border-slate-700'
                                     : 'bg-[#0284c7] text-white hover:bg-[#0c4a6e]'
                                 }`}
                               >
@@ -338,7 +338,7 @@ export default function EventPage({ onNavigate }) {
                                   : 'Daftar'}
                               </button>
                               {e.status !== 'past' && (
-                                <span className="text-[12.5px] font-bold text-[#0c4a6e]">{e.price}</span>
+                                <span className="text-[12.5px] font-bold text-[#0c4a6e] dark:text-slate-100">{e.price}</span>
                               )}
                             </div>
                           </div>
@@ -350,7 +350,7 @@ export default function EventPage({ onNavigate }) {
                               loading="lazy"
                             />
                             {e.status !== 'past' && (
-                              <span className="absolute bottom-2.5 right-2.5 bg-white dark:bg-slate-900/95 backdrop-blur rounded-md px-2 py-1 text-[11px] font-bold text-[#0c4a6e]">
+                              <span className="absolute bottom-2.5 right-2.5 bg-white dark:bg-slate-900/95 backdrop-blur rounded-md px-2 py-1 text-[11px] font-bold text-[#0c4a6e] dark:text-slate-100">
                                 {spotsLeft(e)} kursi
                               </span>
                             )}
@@ -366,7 +366,7 @@ export default function EventPage({ onNavigate }) {
                     <button
                       onClick={() => setPage(Math.max(1, currentPage - 1))}
                       disabled={currentPage === 1}
-                      className="w-10 h-10 rounded-lg border border-gray-200 dark:border-slate-700 flex items-center justify-center text-[#0c4a6e] disabled:opacity-30 disabled:cursor-not-allowed hover:border-[#0284c7]/50 transition-colors"
+                      className="w-10 h-10 rounded-lg border border-gray-200 dark:border-slate-700 flex items-center justify-center text-[#0c4a6e] dark:text-slate-100 disabled:opacity-30 disabled:cursor-not-allowed hover:border-[#0284c7]/50 transition-colors"
                     >
                       <ChevronLeft size={16} />
                     </button>
@@ -377,7 +377,7 @@ export default function EventPage({ onNavigate }) {
                         className={`w-10 h-10 rounded-lg border text-[14px] font-bold transition-all ${
                           n === currentPage
                             ? 'bg-[#0284c7] border-[#0284c7] text-white'
-                            : 'border-gray-200 dark:border-slate-700 text-[#0c4a6e] hover:border-[#0284c7]/50'
+                            : 'border-gray-200 dark:border-slate-700 text-[#0c4a6e] dark:text-slate-100 hover:border-[#0284c7]/50'
                         }`}
                       >
                         {n}
@@ -386,7 +386,7 @@ export default function EventPage({ onNavigate }) {
                     <button
                       onClick={() => setPage(Math.min(totalPages, currentPage + 1))}
                       disabled={currentPage === totalPages}
-                      className="w-10 h-10 rounded-lg border border-gray-200 dark:border-slate-700 flex items-center justify-center text-[#0c4a6e] disabled:opacity-30 disabled:cursor-not-allowed hover:border-[#0284c7]/50 transition-colors">
+                      className="w-10 h-10 rounded-lg border border-gray-200 dark:border-slate-700 flex items-center justify-center text-[#0c4a6e] dark:text-slate-100 disabled:opacity-30 disabled:cursor-not-allowed hover:border-[#0284c7]/50 transition-colors">
                       <ChevronRight size={16} />
                     </button>
                     <span className="ml-3 text-[12.5px] text-gray-400 dark:text-slate-400">
@@ -414,13 +414,13 @@ export default function EventPage({ onNavigate }) {
                     <button
                       key={e.id}
                       onClick={() => { setShowPast(false); pick(e.type) }}
-                      className="w-full text-left px-5 py-4 hover:bg-[#F0F4F8] transition-colors flex gap-3.5 items-start"
+                      className="w-full text-left px-5 py-4 hover:bg-[#F0F4F8] dark:bg-slate-800 transition-colors flex gap-3.5 items-start"
                     >
-                      <div className="shrink-0 w-12 text-center bg-[#F0F4F8] rounded-lg py-1.5 group-hover:bg-[#0284c7]/10">
+                      <div className="shrink-0 w-12 text-center bg-[#F0F4F8] dark:bg-slate-800 rounded-lg py-1.5 group-hover:bg-[#0284c7]/10">
                         <div className="text-[10px] font-bold uppercase tracking-wider text-sky-500">
                           {p.month.slice(0, 3)}
                         </div>
-                        <div className="text-lg font-extrabold leading-none text-[#0c4a6e]">
+                        <div className="text-lg font-extrabold leading-none text-[#0c4a6e] dark:text-slate-100">
                           {p.day}
                         </div>
                       </div>
@@ -428,7 +428,7 @@ export default function EventPage({ onNavigate }) {
                         <span className="text-[10px] font-bold uppercase tracking-[0.1em] text-[#0284c7]">
                           {e.type}
                         </span>
-                        <h4 className="text-[13px] font-bold leading-[1.4] text-[#0c4a6e] line-clamp-2 mt-0.5">
+                        <h4 className="text-[13px] font-bold leading-[1.4] text-[#0c4a6e] dark:text-slate-100 line-clamp-2 mt-0.5">
                           {e.title}
                         </h4>
                         <div className="flex items-center gap-1.5 text-[11px] text-gray-400 dark:text-slate-400 mt-1.5">
@@ -459,14 +459,14 @@ export default function EventPage({ onNavigate }) {
                     return (
                       <div key={e.id} className="block w-full text-left group">
                         <div className="flex items-center justify-between gap-3 mb-2">
-                          <span className="text-[12.5px] font-bold text-[#0c4a6e] line-clamp-1 group-hover:text-[#0284c7] transition-colors">
+                          <span className="text-[12.5px] font-bold text-[#0c4a6e] dark:text-slate-100 line-clamp-1 group-hover:text-[#0284c7] transition-colors">
                             {e.title}
                           </span>
                           <span className="text-[11px] font-bold text-sky-600 shrink-0 tabular-nums">
                             {pct}%
                           </span>
                         </div>
-                        <div className="h-1.5 rounded-full bg-[#F0F4F8] overflow-hidden">
+                        <div className="h-1.5 rounded-full bg-[#F0F4F8] dark:bg-slate-800 overflow-hidden">
                           <div
                             className={`h-full rounded-full transition-all duration-700 ${
                               pct >= 100 ? 'bg-sky-300' : pct >= 80 ? 'bg-sky-500' : 'bg-sky-400'

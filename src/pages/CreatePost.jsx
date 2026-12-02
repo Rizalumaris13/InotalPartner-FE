@@ -1,7 +1,7 @@
 import { useFeedback } from "../hooks/useFeedback";
 import { useState, useRef, useEffect } from "react";
 import { getCategoriesApi, getTagsApi, createCategoryApi, createTagApi } from "../api/taxonomy";
-import { createPostApi, updatePostApi, uploadImageApi, resolveImageUrl } from "../api/posts";
+import { createPostApi, updatePostApi, getPostApi, uploadImageApi, resolveImageUrl } from "../api/posts";
 import PostPreview from "../components/Postpreview";
 import {
   Bold, CalendarDays, Eye, Hash, Italic, Link, List, Newspaper,
@@ -60,6 +60,64 @@ export default function CreatePost({ editingPost = null, onFinishEdit }) {
     };
     fetchTaxonomy();
   }, []);
+
+  // Sinkronkan & ambil detail terbaru dari backend saat mode Edit dibuka atau berpindah konten
+  useEffect(() => {
+    let isMounted = true;
+
+    const applyPostData = (p, type) => {
+      if (!p) return;
+      setPostType(toLabel(type));
+      setTitle(p.title || "");
+      setContent(p.content || "");
+      setSelectedCategoryIds(
+        p.categories?.length
+          ? p.categories.map((c) => c.id)
+          : p.category_id
+          ? [p.category_id]
+          : []
+      );
+      setTags(p.tags?.map((t) => t.name) || []);
+      setFeaturedImage(resolveImageUrl(p.thumbnail_url) || null);
+      setImageFile(null);
+      setEventDate(p.event_date ? p.event_date.slice(0, 10) : "");
+      setEventTime(p.event_time ? p.event_time.slice(0, 5) : "");
+      setLocation(p.event_location || "");
+      setStatus(p.status === "published" ? "Published" : p.status === "taken_down" ? "Taken Down" : "Draft");
+    };
+
+    if (!editingPost?.post?.id) {
+      setPostType("Event");
+      setTitle("");
+      setContent("");
+      setSelectedCategoryIds([]);
+      setTags([]);
+      setFeaturedImage(null);
+      setImageFile(null);
+      setEventDate("");
+      setEventTime("");
+      setLocation("");
+      setStatus("Draft");
+      return;
+    }
+
+    // Isi awal dari data daftar, lalu perbarui dengan data terbaru dari GET /:id
+    applyPostData(editingPost.post, editingPost.postType);
+
+    getPostApi(editingPost.postType, editingPost.post.id)
+      .then((fresh) => {
+        if (isMounted && fresh) {
+          applyPostData(fresh, editingPost.postType);
+        }
+      })
+      .catch((err) => {
+        console.error("Gagal mengambil detail post terbaru:", err);
+      });
+
+    return () => {
+      isMounted = false;
+    };
+  }, [editingPost?.post?.id, editingPost?.postType]);
 
   const handleImageUpload = (e) => {
     const file = e.target.files[0];

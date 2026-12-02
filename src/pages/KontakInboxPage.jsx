@@ -209,7 +209,7 @@ export default function KontakInboxPage() {
         </div>
         <button
           onClick={() => setRefreshKey((k) => k + 1)}
-          className="inline-flex items-center gap-2 px-3 py-2 text-xs font-semibold text-sky-600 bg-sky-50 hover:bg-sky-100 rounded-lg transition-colors shrink-0"
+          className="inline-flex items-center gap-2 px-3 py-2 text-xs font-semibold text-sky-600 dark:text-sky-400 bg-sky-50 dark:bg-slate-800 hover:bg-sky-100 dark:hover:bg-slate-700 rounded-lg transition-colors shrink-0"
           title="Muat ulang pesan"
         >
           <RefreshCw size={14} className={loading ? 'animate-spin' : ''} />
@@ -220,7 +220,7 @@ export default function KontakInboxPage() {
       {/* Ringkasan */}
       <div className="grid grid-cols-3 gap-4 mb-5">
         {[
-          { label: 'Total Pesan', value: counts.total, icon: MessageSquare, cls: 'text-sky-600 bg-sky-50' },
+          { label: 'Total Pesan', value: counts.total, icon: MessageSquare, cls: 'text-sky-600 dark:text-sky-400 bg-sky-50 dark:bg-slate-800' },
           { label: 'Belum Dibaca', value: counts.unread, icon: AlertCircle, cls: 'text-amber-600 bg-amber-50 dark:bg-amber-950/40' },
           { label: 'Sudah Dibaca', value: counts.read, icon: CheckCheck, cls: 'text-emerald-600 bg-emerald-50 dark:bg-emerald-950/40' },
         ].map(({ label, value, icon: Icon, cls }) => (
@@ -257,7 +257,7 @@ export default function KontakInboxPage() {
                 onClick={() => changeFilter(f.key)}
                 className={`px-3 py-1.5 text-xs font-medium rounded-full border transition-colors ${
                   filter === f.key
-                    ? 'bg-sky-50 text-sky-600 border-sky-200'
+                    ? 'bg-sky-50 dark:bg-sky-950/50 text-sky-600 dark:text-sky-400 border-sky-200 dark:border-sky-800'
                     : 'bg-white dark:bg-slate-900 text-gray-500 dark:text-slate-400 border-gray-200 dark:border-slate-700 hover:bg-gray-50 dark:hover:bg-slate-800 dark:bg-slate-800'
                 }`}
               >

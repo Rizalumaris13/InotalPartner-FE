@@ -1,9 +1,13 @@
 import { useState } from 'react'
 import { Eye, EyeOff, Loader2 } from 'lucide-react'
 import { useAuth } from '../hooks/useAuth'
+import { useTheme } from '../hooks/useTheme'
 import GoogleLoginButton from '../components/GoogleLoginButton'
+import logoLight from '../assets/images/inotal-logo-light.png'
+import logoDark from '../assets/images/inotal-logo-dark.png'
 
 export default function LoginPage({ onNavigate }) {
+  const { isDark } = useTheme()
   const [showPassword, setShowPassword] = useState(false)
   const [email, setEmail]               = useState('')
   const [password, setPassword]         = useState('')
@@ -47,12 +51,11 @@ export default function LoginPage({ onNavigate }) {
 
         <div className="relative z-20 flex flex-col justify-between p-12 w-full">
           <div className="flex items-center gap-2 cursor-pointer" onClick={() => onNavigate?.('landing')}>
-            <div className="w-9 h-9 rounded-xl bg-white/20 backdrop-blur flex items-center justify-center border border-white/30">
-              <span className="text-white font-extrabold text-xs tracking-tight">IN</span>
-            </div>
-            <span className="font-extrabold text-xl text-white tracking-tight">
-              INOTAL <span className="text-sky-400">PARTNER</span>
-            </span>
+            <img
+              src={isDark ? logoDark : logoLight}
+              alt="INOTAL PARTNER"
+              className="h-9 w-auto object-contain"
+            />
           </div>
 
           <div>
@@ -78,12 +81,11 @@ export default function LoginPage({ onNavigate }) {
         {/* Top bar */}
         <div className="flex items-center justify-between px-8 py-5 border-b border-gray-100 dark:border-slate-800">
           <div className="flex lg:hidden items-center gap-2 cursor-pointer" onClick={() => onNavigate?.('landing')}>
-            <div className="w-7 h-7 rounded-lg bg-sky-500 flex items-center justify-center">
-              <span className="text-white font-extrabold text-[10px]">IN</span>
-            </div>
-            <span className="font-extrabold text-base text-gray-900 dark:text-white">
-              INOTAL <span className="text-sky-400">PARTNER</span>
-            </span>
+            <img
+              src={isDark ? logoDark : logoLight}
+              alt="INOTAL PARTNER"
+              className="h-7 w-auto object-contain"
+            />
           </div>
           <div className="hidden lg:block" />
 

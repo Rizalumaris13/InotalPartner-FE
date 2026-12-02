@@ -74,7 +74,7 @@ export default function ArtikelPage({ onNavigate }) {
   }, [])
 
   return (
-    <div className="min-h-screen bg-white dark:bg-slate-900 text-[#0c4a6e]" style={{ fontFamily: "'Mona Sans', system-ui, sans-serif" }}>
+    <div className="min-h-screen bg-white dark:bg-slate-900 text-[#0c4a6e] dark:text-slate-100" style={{ fontFamily: "'Mona Sans', system-ui, sans-serif" }}>
 
       <div className="h-[68px]">
         <PublicNavbar onNavigate={onNavigate} activePage="artikel" />
@@ -100,7 +100,7 @@ export default function ArtikelPage({ onNavigate }) {
               </div>
               <button
                 onClick={() => setSortNewest(v => !v)}
-                className="shrink-0 inline-flex items-center gap-2 px-4 py-3.5 rounded-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-[13.5px] font-semibold text-[#0c4a6e] hover:border-[#0284c7]/50 transition-colors"
+                className="shrink-0 inline-flex items-center gap-2 px-4 py-3.5 rounded-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-[13.5px] font-semibold text-[#0c4a6e] dark:text-slate-100 hover:border-[#0284c7]/50 transition-colors"
               >
                 {sortNewest ? 'Terbaru' : 'Terlama'}
                 <ChevronDown size={15} className={sortNewest ? 'rotate-180 transition-transform' : 'transition-transform'} />
@@ -115,7 +115,7 @@ export default function ArtikelPage({ onNavigate }) {
                   className={`px-4 py-2 rounded-full text-[13px] font-semibold transition-all ${
                     category === c.name
                       ? 'bg-[#0284c7] text-white'
-                      : 'bg-[#F0F4F8] text-[#0c4a6e] hover:bg-[#0284c7]/10'
+                      : 'bg-[#F0F4F8] dark:bg-slate-800 text-[#0c4a6e] dark:text-slate-100 hover:bg-[#0284c7]/10'
                   }`}
                 >
                   {c.name}
@@ -135,13 +135,13 @@ export default function ArtikelPage({ onNavigate }) {
 
             {visible.length === 0 ? (
               <div className="text-center px-6 py-10 border border-dashed border-gray-200 dark:border-slate-700 rounded-2xl">
-                <p className="text-[#0c4a6e] font-bold text-lg mb-2">Nggak ada hasilnya</p>
+                <p className="text-[#0c4a6e] dark:text-slate-100 font-bold text-lg mb-2">Nggak ada hasilnya</p>
                 <p className="text-[14px] text-[#364e52] mb-6">
                   Coba kata kunci lain atau ganti kategorinya.
                 </p>
                 <button
                   onClick={() => { setQuery(''); setCategory('Semua'); setPage(1) }}
-                  className="text-[13.5px] font-bold text-[#0284c7] hover:text-[#0c4a6e] transition-colors"
+                  className="text-[13.5px] font-bold text-[#0284c7] hover:text-[#0c4a6e] dark:text-slate-100 transition-colors"
                 >
                   Reset semua filter
                 </button>
@@ -176,13 +176,13 @@ export default function ArtikelPage({ onNavigate }) {
                             {a.views.toLocaleString('id-ID')}
                           </span>
                         </div>
-                        <h3 className="text-[19px] md:text-[21px] font-extrabold leading-[1.3] mb-3 group-hover:text-[#0284c7] transition-colors line-clamp-2">
+                        <h3 className="text-[19px] md:text-[21px] font-extrabold leading-[1.3] mb-3 text-[#0c4a6e] dark:text-white group-hover:text-[#0284c7] dark:group-hover:text-sky-400 transition-colors line-clamp-2">
                           {a.title}
                         </h3>
                         <p className="text-[14px] leading-relaxed text-[#364e52] mb-4 line-clamp-2">{a.excerpt}</p>
                         <div className="flex flex-wrap gap-1.5 mb-5">
                           {a.tags.map(t => (
-                            <span key={t} className="inline-flex items-center gap-1 bg-[#F0F4F8] text-[11px] font-semibold text-[#0c4a6e] px-2.5 py-1 rounded-md">
+                            <span key={t} className="inline-flex items-center gap-1 bg-[#F0F4F8] dark:bg-slate-800 text-[11px] font-semibold text-[#0c4a6e] dark:text-slate-100 px-2.5 py-1 rounded-md">
                               {t}
                             </span>
                           ))}
@@ -206,7 +206,7 @@ export default function ArtikelPage({ onNavigate }) {
                 <button
                   onClick={() => go(Math.max(1, currentPage - 1))}
                   disabled={currentPage === 1}
-                  className="w-10 h-10 rounded-lg border border-gray-200 dark:border-slate-700 flex items-center justify-center text-[#0c4a6e] disabled:opacity-30 disabled:cursor-not-allowed hover:border-[#0284c7]/50 transition-colors"
+                  className="w-10 h-10 rounded-lg border border-gray-200 dark:border-slate-700 flex items-center justify-center text-[#0c4a6e] dark:text-slate-100 disabled:opacity-30 disabled:cursor-not-allowed hover:border-[#0284c7]/50 transition-colors"
                 >
                   <ChevronLeft size={16} />
                 </button>
@@ -217,7 +217,7 @@ export default function ArtikelPage({ onNavigate }) {
                     className={`w-10 h-10 rounded-lg border text-[14px] font-bold transition-all ${
                       n === currentPage
                         ? 'bg-[#0284c7] border-[#0284c7] text-white'
-                        : 'border-gray-200 dark:border-slate-700 text-[#0c4a6e] hover:border-[#0284c7]/50'
+                        : 'border-gray-200 dark:border-slate-700 text-[#0c4a6e] dark:text-slate-100 hover:border-[#0284c7]/50'
                     }`}
                   >
                     {n}
@@ -226,7 +226,7 @@ export default function ArtikelPage({ onNavigate }) {
                 <button
                   onClick={() => go(Math.min(totalPages, currentPage + 1))}
                   disabled={currentPage === totalPages}
-                  className="w-10 h-10 rounded-lg border border-gray-200 dark:border-slate-700 flex items-center justify-center text-[#0c4a6e] disabled:opacity-30 disabled:cursor-not-allowed hover:border-[#0284c7]/50 transition-colors">
+                  className="w-10 h-10 rounded-lg border border-gray-200 dark:border-slate-700 flex items-center justify-center text-[#0c4a6e] dark:text-slate-100 disabled:opacity-30 disabled:cursor-not-allowed hover:border-[#0284c7]/50 transition-colors">
                   <ChevronRight size={16} />
                 </button>
               </div>
@@ -249,7 +249,7 @@ export default function ArtikelPage({ onNavigate }) {
                       {String(i + 1).padStart(2, '0')}
                     </span>
                     <div className="min-w-0">
-                      <h4 className="text-[13.5px] font-bold leading-[1.4] text-[#0c4a6e] line-clamp-2">
+                      <h4 className="text-[13.5px] font-bold leading-[1.4] text-[#0c4a6e] dark:text-slate-100 line-clamp-2">
                         {a.title}
                       </h4>
                       <div className="flex items-center gap-2 text-[11px] text-gray-400 dark:text-slate-400 mt-1.5">
@@ -277,7 +277,7 @@ export default function ArtikelPage({ onNavigate }) {
                   <button
                     key={c.name}
                     onClick={() => { setCategory(c.name); setPage(1) }}
-                    className="w-full inline-flex items-center justify-between text-[13.5px] font-semibold text-[#0c4a6e] hover:text-[#0284c7] transition-colors"
+                    className="w-full inline-flex items-center justify-between text-[13.5px] font-semibold text-[#0c4a6e] dark:text-slate-100 hover:text-[#0284c7] transition-colors"
                   >
                     <span>{c.name}</span>
                     <span className="text-[11px] text-gray-400 dark:text-slate-400">{c.count}</span>
@@ -298,7 +298,7 @@ export default function ArtikelPage({ onNavigate }) {
                   <button
                     key={t}
                     onClick={() => setQuery(t)}
-                    className="inline-flex items-center gap-1.5 bg-[#F0F4F8] hover:bg-[#0284c7]/10 text-[12px] font-semibold text-[#0c4a6e] px-3 py-1.5 rounded-lg transition-colors"
+                    className="inline-flex items-center gap-1.5 bg-[#F0F4F8] dark:bg-slate-800 hover:bg-[#0284c7]/10 text-[12px] font-semibold text-[#0c4a6e] dark:text-slate-100 px-3 py-1.5 rounded-lg transition-colors"
                   >
                     {t}
                     <span className="text-[10px] text-gray-400 dark:text-slate-400">{n}</span>

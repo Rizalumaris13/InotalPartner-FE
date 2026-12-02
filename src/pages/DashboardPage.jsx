@@ -7,6 +7,7 @@ import ActivePartnersList from '../components/ActivePartnersList'
 import CollaborationProjectsList from '../components/CollaborationProjectsList'
 import PlaceholderPage from '../components/PlaceholderPage'
 import ProfilePage from './ProfilePage'
+import AdminCompanySubmissionsPage from './AdminCompanySubmissionsPage'
 import ChangePasswordPage from './ChangePasswordPage'
 import UserPage from './UserPage'
 import CreatePost from './CreatePost'
@@ -86,8 +87,11 @@ export default function DashboardPage({ onNavigate, initialSubPage = null }) {
 
   // Sinkronkan activeNav jika initialSubPage berubah (misal dari popstate / hashchange tombol Back/Forward)
   useEffect(() => {
+    const isFormRoute = Object.values(EDITOR_ROUTES).some((r) => r.form === initialSubPage)
     if (initialSubPage && initialSubPage !== activeNav) {
-      setEditing(EMPTY_EDITING)
+      if (!isFormRoute) {
+        setEditing(EMPTY_EDITING)
+      }
       setActiveNav(initialSubPage)
     } else if (!initialSubPage && activeNav !== 'dashboard') {
       setEditing(EMPTY_EDITING)
@@ -95,8 +99,10 @@ export default function DashboardPage({ onNavigate, initialSubPage = null }) {
     }
   }, [initialSubPage])
 
-  const handleNav = (key) => {
-    setEditing(EMPTY_EDITING)
+  const handleNav = (key, { preserveEditing = false } = {}) => {
+    if (!preserveEditing) {
+      setEditing(EMPTY_EDITING)
+    }
     setActiveNav(key)
     const targetHash = key === 'dashboard' ? 'dashboard' : `dashboard/${key}`
     if (window.location.hash !== `#${targetHash}`) {
@@ -133,7 +139,7 @@ export default function DashboardPage({ onNavigate, initialSubPage = null }) {
 
   const beginEdit = (kind, value) => {
     selectRecord(kind, value)
-    handleNav(EDITOR_ROUTES[kind].form)
+    handleNav(EDITOR_ROUTES[kind].form, { preserveEditing: true })
   }
 
   const finishEditing = (kind) => {
@@ -200,6 +206,9 @@ export default function DashboardPage({ onNavigate, initialSubPage = null }) {
 
       case 'contact':
         return <KontakInboxPage />
+
+      case 'companySubmissions':
+        return <AdminCompanySubmissionsPage />
 
       case 'partners':
         return <KemitraanPage role={user?.role} />

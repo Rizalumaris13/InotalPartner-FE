@@ -352,7 +352,7 @@ export default function TeamMemberMultiForm({
                     {index + 1}
                   </div>
                   <div>
-                    <h3 className="text-sm font-bold text-gray-900">
+                    <h3 className="text-sm font-bold text-gray-900 dark:text-white">
                       Anggota Tim {index + 1}
                     </h3>
                     <p className="text-xs text-gray-400">
@@ -456,7 +456,7 @@ export default function TeamMemberMultiForm({
                   </label>
 
                   {form.imagePreview ? (
-                    <div className="relative overflow-hidden rounded-xl border border-gray-200 bg-slate-50 w-full aspect-square max-w-[200px] mx-auto lg:mx-0">
+                    <div className="relative overflow-hidden rounded-xl border border-gray-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 w-full aspect-square max-w-[200px] mx-auto lg:mx-0">
                       <img
                         src={form.imagePreview}
                         alt={`Preview Anggota ${index + 1}`}
@@ -482,9 +482,9 @@ export default function TeamMemberMultiForm({
                     <button
                       type="button"
                       onClick={() => fileInputRefs.current[index]?.click()}
-                      className="flex aspect-square w-full max-w-[200px] mx-auto lg:mx-0 flex-col items-center justify-center rounded-xl border-2 border-dashed border-gray-200 bg-gray-50 px-3 transition hover:border-sky-400 hover:bg-sky-50/40"
+                      className="flex aspect-square w-full max-w-[200px] mx-auto lg:mx-0 flex-col items-center justify-center rounded-xl border-2 border-dashed border-gray-200 dark:border-slate-700 bg-gray-50 dark:bg-slate-800/60 px-3 transition hover:border-sky-400 hover:bg-sky-50/40 dark:hover:bg-sky-950/30"
                     >
-                      <div className="mb-2 flex h-10 w-10 items-center justify-center rounded-full bg-white text-sky-500 shadow-xs">
+                      <div className="mb-2 flex h-10 w-10 items-center justify-center rounded-full bg-white dark:bg-slate-700 text-sky-500 shadow-xs">
                         <Upload size={18} />
                       </div>
                       <p className="text-xs font-semibold text-gray-700">
@@ -516,7 +516,7 @@ export default function TeamMemberMultiForm({
             type="button"
             onClick={onOpenList}
             disabled={saving || uploading}
-            className="rounded-lg border border-gray-200 bg-white px-5 py-2.5 text-sm font-medium text-gray-700 transition hover:bg-gray-50 disabled:opacity-50"
+            className="rounded-lg border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-5 py-2.5 text-sm font-medium text-gray-700 dark:text-slate-200 transition hover:bg-gray-50 dark:hover:bg-slate-700 disabled:opacity-50"
           >
             Lihat List About
           </button>

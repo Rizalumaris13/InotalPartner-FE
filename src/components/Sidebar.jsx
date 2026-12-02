@@ -1,8 +1,12 @@
 import { useState, useEffect, useRef } from 'react'
 import { LogOut, Key, ChevronDown } from 'lucide-react'
 import { navItems } from '../data/sidebarNavItems'
+import { useTheme } from '../hooks/useTheme'
+import logoLight from '../assets/images/inotal-logo-light.png'
+import logoDark from '../assets/images/inotal-logo-dark.png'
 
 export default function Sidebar({ user, activeNav, setActiveNav, sidebarOpen, setSidebarOpen, onNavigate }) {
+  const { isDark } = useTheme()
   const [showUserMenu, setShowUserMenu] = useState(false)
   const [openDropdowns, setOpenDropdowns] = useState({})
   const menuRef = useRef(null)
@@ -101,12 +105,11 @@ export default function Sidebar({ user, activeNav, setActiveNav, sidebarOpen, se
           className="flex items-center gap-2.5 px-5 py-5 border-b border-sky-100 dark:border-slate-800 cursor-pointer shrink-0"
           onClick={() => onNavigate?.('landing')}
         >
-          <div className="w-8 h-8 rounded-lg bg-sky-500 flex items-center justify-center">
-            <span className="text-white font-extrabold text-xs">IN</span>
-          </div>
-          <span className="font-extrabold text-base text-gray-900 dark:text-white tracking-tight">
-            INOTAL <span className="text-sky-400">PARTNER</span>
-          </span>
+          <img
+            src={isDark ? logoDark : logoLight}
+            alt="INOTAL PARTNER"
+            className="h-8 w-auto object-contain"
+          />
         </div>
 
         <nav className="flex-1 px-3 py-4 space-y-1 overflow-y-auto">

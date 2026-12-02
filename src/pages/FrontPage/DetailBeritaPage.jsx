@@ -258,7 +258,7 @@ export default function DetailBeritaPage({
   if (loading) {
     return (
       <div
-        className="min-h-screen bg-white dark:bg-slate-900 text-[#0c4a6e]"
+        className="min-h-screen bg-white dark:bg-slate-900 text-[#0c4a6e] dark:text-slate-100"
         style={{
           fontFamily:
             "'Mona Sans', system-ui, sans-serif",
@@ -285,7 +285,7 @@ export default function DetailBeritaPage({
   if (error || !news) {
     return (
       <div
-        className="min-h-screen bg-white dark:bg-slate-900 text-[#0c4a6e]"
+        className="min-h-screen bg-white dark:bg-slate-900 text-[#0c4a6e] dark:text-slate-100"
         style={{
           fontFamily:
             "'Mona Sans', system-ui, sans-serif",
@@ -338,7 +338,7 @@ export default function DetailBeritaPage({
 
   return (
     <div
-      className="min-h-screen bg-white dark:bg-slate-900 text-[#0c4a6e]"
+      className="min-h-screen bg-white dark:bg-slate-900 text-[#0c4a6e] dark:text-slate-100"
       style={{
         fontFamily:
           "'Mona Sans', system-ui, sans-serif",
@@ -359,7 +359,7 @@ export default function DetailBeritaPage({
 
             <button
                 onClick={() => onNavigate?.('berita')}
-                className="inline-flex items-center gap-2 text-[#0c4a6e]/70 hover:text-[#0284c7] text-sm font-semibold mb-6 transition"
+                className="inline-flex items-center gap-2 text-[#0c4a6e]/70 dark:text-slate-300 hover:text-[#0284c7] text-sm font-semibold mb-6 transition"
             >
                 <ArrowLeft size={16} />
                 Kembali ke Berita
@@ -412,7 +412,7 @@ export default function DetailBeritaPage({
             </div>
 
             {image && (
-                <div className="overflow-hidden rounded-2xl mb-8 bg-[#F0F4F8]">
+                <div className="overflow-hidden rounded-2xl mb-8 bg-[#F0F4F8] dark:bg-slate-800">
                 <img
                     src={image}
                     alt={news.title}
@@ -436,16 +436,16 @@ export default function DetailBeritaPage({
                 [&_h2]:text-2xl
                 [&_h2]:md:text-3xl
                 [&_h2]:font-extrabold
-                [&_h2]:text-[#0c4a6e]
+                [&_h2]:text-[#0c4a6e] dark:text-slate-100
                 [&_h2]:mt-10
                 [&_h2]:mb-5
                 [&_h3]:text-xl
                 [&_h3]:font-bold
-                [&_h3]:text-[#0c4a6e]
+                [&_h3]:text-[#0c4a6e] dark:text-slate-100
                 [&_h3]:mt-8
                 [&_h3]:mb-4
                 [&_strong]:font-bold
-                [&_strong]:text-[#0c4a6e]
+                [&_strong]:text-[#0c4a6e] dark:text-slate-100
                 [&_a]:text-[#0284c7]
                 [&_a]:font-semibold
                 [&_a:hover]:underline
@@ -467,7 +467,7 @@ export default function DetailBeritaPage({
 
             {Array.isArray(news.tags) && news.tags.length > 0 && (
                 <div className="mt-10 pt-6 border-t border-gray-200 dark:border-slate-700">
-                <h2 className="text-sm font-bold text-[#0c4a6e] mb-3">
+                <h2 className="text-sm font-bold text-[#0c4a6e] dark:text-slate-100 mb-3">
                     Tags
                 </h2>
 
@@ -537,7 +537,7 @@ export default function DetailBeritaPage({
                                 className="w-24 h-20 shrink-0 object-cover rounded-lg"
                             />
                             ) : (
-                            <div className="w-24 h-20 shrink-0 rounded-lg bg-[#F0F4F8]" />
+                            <div className="w-24 h-20 shrink-0 rounded-lg bg-[#F0F4F8] dark:bg-slate-800" />
                             )}
 
                             <div className="min-w-0">
@@ -547,7 +547,7 @@ export default function DetailBeritaPage({
                                 'Berita'}
                             </span>
 
-                            <h3 className="mt-1 text-[13px] font-bold leading-[1.4] text-[#0c4a6e] line-clamp-3">
+                            <h3 className="mt-1 text-[13px] font-bold leading-[1.4] text-[#0c4a6e] dark:text-slate-100 line-clamp-3">
                                 {post.title}
                             </h3>
 

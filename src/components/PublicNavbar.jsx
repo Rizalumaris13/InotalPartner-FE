@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { Menu, X, Sun, Moon } from 'lucide-react'
 import { useTheme } from '../hooks/useTheme'
+import logoLight from '../assets/images/inotal-logo-light.png'
+import logoDark from '../assets/images/inotal-logo-dark.png'
 
 export default function PublicNavbar({ onNavigate, activePage, scrolled }) {
   const [menuOpen, setMenuOpen] = useState(false)
@@ -40,14 +42,11 @@ export default function PublicNavbar({ onNavigate, activePage, scrolled }) {
           className="flex items-center gap-2 cursor-pointer"
           onClick={() => handleNav('landing')}
         >
-          <div className="w-8 h-8 rounded-lg bg-sky-500 flex items-center justify-center">
-            <span className="text-white font-extrabold text-xs tracking-tight">IN</span>
-          </div>
-          <span className={`font-extrabold text-lg tracking-tight transition-colors ${
-            transparent ? 'text-white' : 'text-gray-900 dark:text-white'
-          }`}>
-            INOTAL <span className="text-sky-400">PARTNER</span>
-          </span>
+          <img
+            src={isDark ? logoDark : logoLight}
+            alt="INOTAL PARTNER"
+            className="h-12 w-auto object-contain"
+          />
         </button>
 
         <div className="hidden xl:flex items-center gap-6 text-sm font-medium">

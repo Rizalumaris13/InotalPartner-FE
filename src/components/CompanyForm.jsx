@@ -425,7 +425,7 @@ export default function CompanyForm({
                       </>
                     ) : (
                       <>
-                        <Send size={15} aria-hidden="true" />
+                        <Send size={15} aria-hidden="true" className="dark:text-amber-200" />
                         Kirim Pengajuan
                       </>
                     )}

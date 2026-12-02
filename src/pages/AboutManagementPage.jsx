@@ -273,7 +273,7 @@ export default function AboutManagementPage({ onNavigate, onSelectNav, role }) {
             >
               <div>
                 <div className="flex items-center justify-between mb-3">
-                  <div className="w-9 h-9 rounded-lg bg-sky-50 text-sky-600 flex items-center justify-center transition-colors group-hover:bg-sky-500 group-hover:text-white">
+                  <div className="w-9 h-9 rounded-lg bg-sky-50 dark:bg-slate-800 text-sky-600 dark:text-sky-400 flex items-center justify-center transition-colors group-hover:bg-sky-500 group-hover:text-white">
                     <Icon size={18} strokeWidth={2} />
                   </div>
                   <ChevronRight size={14} className="text-gray-300 group-hover:text-sky-500 transition-colors" />

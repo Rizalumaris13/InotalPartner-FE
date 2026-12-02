@@ -69,7 +69,7 @@ function validate(form) {
 }
 
 const inputClass =
-  'w-full rounded-xl border bg-white dark:bg-slate-900 px-4 py-3 text-[14.5px] text-[#0c4a6e] placeholder:text-gray-400 dark:text-slate-400 outline-none transition-colors focus:border-sky-400 focus:ring-2 focus:ring-sky-100'
+  'w-full rounded-xl border bg-white dark:bg-slate-950 px-4 py-3 text-[14.5px] text-[#0c4a6e] dark:text-slate-100 placeholder:text-gray-400 dark:placeholder:text-slate-500 outline-none transition-colors focus:border-sky-400 focus:ring-2 focus:ring-sky-100 dark:focus:ring-sky-900/40'
 
 export default function KontakPage({ onNavigate }) {
   const [form, setForm] = useState(initialForm)
@@ -119,7 +119,7 @@ export default function KontakPage({ onNavigate }) {
   }
 
   return (
-    <div className="min-h-screen bg-white dark:bg-slate-900 text-[#0c4a6e]" style={{ fontFamily: "'Mona Sans', system-ui, sans-serif" }}>
+    <div className="min-h-screen bg-white dark:bg-slate-950 text-[#0c4a6e] dark:text-slate-100" style={{ fontFamily: "'Mona Sans', system-ui, sans-serif" }}>
 
       <div className="h-[68px]">
         <PublicNavbar onNavigate={onNavigate} activePage="kontak" />
@@ -168,8 +168,8 @@ export default function KontakPage({ onNavigate }) {
 
           <Reveal delay={120}>
             {status === 'success' ? (
-              <div className="rounded-2xl border border-green-100 bg-green-50/50 p-8 md:p-10 text-center">
-                <span className="inline-flex w-16 h-16 rounded-full bg-green-50 text-green-500 items-center justify-center mb-5">
+              <div className="rounded-2xl border border-green-100 dark:border-green-900/50 bg-green-50/50 dark:bg-green-950/30 p-8 md:p-10 text-center">
+                <span className="inline-flex w-16 h-16 rounded-full bg-green-50 dark:bg-green-950/60 text-green-500 items-center justify-center mb-5">
                   <CheckCircle2 size={32} />
                 </span>
                 <h3 className="text-2xl font-extrabold mb-2">Pesan terkirim!</h3>
@@ -186,7 +186,7 @@ export default function KontakPage({ onNavigate }) {
                 </button>
               </div>
             ) : (
-              <div className="rounded-2xl border border-sky-100 dark:border-slate-800 bg-[#F8FAFC] p-6 md:p-8 shadow-sm">
+              <div className="rounded-2xl border border-sky-100 dark:border-slate-800 bg-[#F8FAFC] dark:bg-slate-900 p-6 md:p-8 shadow-sm">
                 {status === 'error' && (
                   <div className="flex items-start gap-3 rounded-xl bg-red-50 dark:bg-red-950/40 border border-red-100 px-4 py-3.5 mb-6 text-[13.5px] text-red-600">
                     <AlertCircle size={16} className="mt-0.5 shrink-0" />
@@ -302,7 +302,7 @@ export default function KontakPage({ onNavigate }) {
         </div>
       </section>
 
-      <section className="border-y border-sky-100 dark:border-slate-800 bg-[#F8FAFC]">
+      <section className="border-y border-sky-100 dark:border-slate-800 bg-[#F8FAFC] dark:bg-slate-900">
         <div className="max-w-7xl mx-auto px-6 py-12 md:py-16 text-center">
           <h2 className="text-2xl md:text-3xl font-extrabold tracking-tight mb-10">
             Sudah dipercaya 120+ mitra.{' '}

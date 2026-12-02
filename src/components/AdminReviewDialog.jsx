@@ -111,11 +111,32 @@ export default function AdminReviewDialog({
                   </p>
                 )}
               </div>
-              <span className="inline-flex items-center gap-1 shrink-0 rounded-full bg-amber-50 dark:bg-amber-950/60 px-2.5 py-1 text-[11px] font-semibold text-amber-700 dark:text-amber-400 border border-amber-200 dark:border-amber-800">
+              <span
+                className={`inline-flex items-center gap-1 shrink-0 rounded-full px-2.5 py-1 text-[11px] font-semibold border ${
+                  status === 'approved'
+                    ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400 border-emerald-200 dark:border-emerald-800'
+                    : status === 'rejected'
+                    ? 'bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-400 border-rose-200 dark:border-rose-800'
+                    : 'bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-400 border-amber-200 dark:border-amber-800'
+                }`}
+              >
                 <Clock size={12} aria-hidden="true" />
-                {status === 'pending' ? 'Menunggu Pemeriksaan' : status}
+                {status === 'pending'
+                  ? 'Pending Review'
+                  : status === 'approved'
+                  ? 'Approved'
+                  : status === 'rejected'
+                  ? 'Rejected'
+                  : status}
               </span>
             </div>
+
+            {status === 'rejected' && draft.rejection_reason && (
+              <div className="mt-4 rounded-xl border border-rose-200 dark:border-rose-800 bg-rose-50 dark:bg-rose-950/40 p-3 text-xs text-rose-700 dark:text-rose-300">
+                <span className="font-bold">Rejection Reason: </span>
+                {draft.rejection_reason}
+              </div>
+            )}
 
             <div className="mt-5 max-h-[55vh] space-y-5 overflow-y-auto pr-1">
               {menu?.sections?.map((section) => (

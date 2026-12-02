@@ -248,7 +248,7 @@ function AboutEmpoweringEditor({ onNavigateCards }) {
               </div>
               <p className="px-5 pt-3 text-xs leading-relaxed text-gray-500 dark:text-slate-400">Label dan judul mengikuti formulir. Isi kartu dikelola melalui Kelola Kartu. Pratinjau diskalakan dari lebar desktop.</p>
               <ScaledPreview>
-                <div className="max-w-7xl mx-auto px-6 py-16 text-[#0c4a6e]">
+                <div className="max-w-7xl mx-auto px-6 py-16 text-[#0c4a6e] dark:text-slate-100">
                   <div className="mb-10">
                     <AboutEmpoweringHeader configuration={toAboutEmpoweringPayload(form)} preview />
                   </div>

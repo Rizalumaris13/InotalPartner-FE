@@ -286,7 +286,7 @@ export default function BeritaPage({ onNavigate }) {
 
   return (
     <div
-      className="min-h-screen bg-white dark:bg-slate-900 text-[#0c4a6e]"
+      className="min-h-screen bg-white dark:bg-slate-900 text-[#0c4a6e] dark:text-slate-100"
       style={{
         fontFamily:
           "'Mona Sans', system-ui, sans-serif",
@@ -404,7 +404,7 @@ export default function BeritaPage({ onNavigate }) {
                   className={`px-4 py-2 rounded-full text-[13px] font-semibold transition-all ${
                     category === c.name
                       ? 'bg-[#0284c7] text-white'
-                      : 'bg-[#F0F4F8] text-[#0c4a6e] hover:bg-[#0284c7]/10'
+                      : 'bg-[#F0F4F8] dark:bg-slate-800 text-[#0c4a6e] dark:text-slate-100 hover:bg-[#0284c7]/10'
                   }`}
                 >
 
@@ -474,7 +474,7 @@ export default function BeritaPage({ onNavigate }) {
                   onClick={() =>
                     window.location.reload()
                   }
-                  className="text-[13.5px] font-bold text-[#0284c7] hover:text-[#0c4a6e]"
+                  className="text-[13.5px] font-bold text-[#0284c7] hover:text-[#0c4a6e] dark:text-slate-100"
                 >
                   Coba lagi
                 </button>
@@ -485,7 +485,7 @@ export default function BeritaPage({ onNavigate }) {
 
               <div className="text-center px-6 py-10 border border-dashed border-gray-200 dark:border-slate-700 rounded-2xl">
 
-                <p className="text-[#0c4a6e] font-bold text-lg mb-2">
+                <p className="text-[#0c4a6e] dark:text-slate-100 font-bold text-lg mb-2">
                   Nggak ada hasilnya
                 </p>
 
@@ -500,7 +500,7 @@ export default function BeritaPage({ onNavigate }) {
                     setSortBy('terbaru')
                     setPage(1)
                   }}
-                  className="text-[13.5px] font-bold text-[#0284c7] hover:text-[#0c4a6e] transition-colors"
+                  className="text-[13.5px] font-bold text-[#0284c7] hover:text-[#0c4a6e] dark:text-slate-100 transition-colors"
                 >
                   Reset semua filter
                 </button>
@@ -543,7 +543,7 @@ export default function BeritaPage({ onNavigate }) {
 
                         ) : (
 
-                          <div className="absolute inset-0 w-full h-full bg-[#F0F4F8] flex items-center justify-center">
+                          <div className="absolute inset-0 w-full h-full bg-[#F0F4F8] dark:bg-slate-800 flex items-center justify-center">
 
                             <span className="text-sm text-gray-400 dark:text-slate-400">
                               Tidak ada gambar
@@ -585,7 +585,7 @@ export default function BeritaPage({ onNavigate }) {
 
                         </div>
 
-                        <h3 className="text-[17px] font-bold leading-[1.35] mb-3 group-hover:text-[#0284c7] transition-colors line-clamp-2 min-h-[2.7em]">
+                        <h3 className="text-[17px] font-bold leading-[1.35] mb-3 text-[#0c4a6e] dark:text-white group-hover:text-[#0284c7] dark:group-hover:text-sky-400 transition-colors line-clamp-2 min-h-[2.7em]">
                           {p.title}
                         </h3>
 
@@ -638,7 +638,7 @@ export default function BeritaPage({ onNavigate }) {
                     disabled={
                       currentPage === 1
                     }
-                    className="w-10 h-10 rounded-lg border border-gray-200 dark:border-slate-700 flex items-center justify-center text-[#0c4a6e] disabled:opacity-30 disabled:cursor-not-allowed hover:border-[#0284c7]/50 transition-colors"
+                    className="w-10 h-10 rounded-lg border border-gray-200 dark:border-slate-700 flex items-center justify-center text-[#0c4a6e] dark:text-slate-100 disabled:opacity-30 disabled:cursor-not-allowed hover:border-[#0284c7]/50 transition-colors"
                   >
                     <ChevronLeft
                       size={16}
@@ -662,7 +662,7 @@ export default function BeritaPage({ onNavigate }) {
                       className={`w-10 h-10 rounded-lg border text-[14px] font-bold transition-all ${
                         n === currentPage
                           ? 'bg-[#0284c7] border-[#0284c7] text-white'
-                          : 'border-gray-200 dark:border-slate-700 text-[#0c4a6e] hover:border-[#0284c7]/50'
+                          : 'border-gray-200 dark:border-slate-700 text-[#0c4a6e] dark:text-slate-100 hover:border-[#0284c7]/50'
                       }`}
                     >
                       {n}
@@ -683,7 +683,7 @@ export default function BeritaPage({ onNavigate }) {
                       currentPage ===
                       totalPages
                     }
-                    className="w-10 h-10 rounded-lg border border-gray-200 dark:border-slate-700 flex items-center justify-center text-[#0c4a6e] disabled:opacity-30 disabled:cursor-not-allowed hover:border-[#0284c7]/50 transition-colors"
+                    className="w-10 h-10 rounded-lg border border-gray-200 dark:border-slate-700 flex items-center justify-center text-[#0c4a6e] dark:text-slate-100 disabled:opacity-30 disabled:cursor-not-allowed hover:border-[#0284c7]/50 transition-colors"
                   >
                     <ChevronRight
                       size={16}
@@ -738,7 +738,7 @@ export default function BeritaPage({ onNavigate }) {
                           }
 
                         }}
-                        className="w-full text-left px-5 py-4 border-b border-gray-100 dark:border-slate-800 last:border-b-0 hover:bg-[#F0F4F8] transition-colors"
+                        className="w-full text-left px-5 py-4 border-b border-gray-100 dark:border-slate-800 last:border-b-0 hover:bg-[#F0F4F8] dark:bg-slate-800 transition-colors"
                       >
 
                         <div className="flex gap-3 items-start">
@@ -751,7 +751,7 @@ export default function BeritaPage({ onNavigate }) {
 
                           <div className="min-w-0 flex-1">
 
-                            <h4 className="text-[13.5px] font-bold leading-[1.4] text-[#0c4a6e] line-clamp-2">
+                            <h4 className="text-[13.5px] font-bold leading-[1.4] text-[#0c4a6e] dark:text-slate-100 line-clamp-2">
                               {news.title}
                             </h4>
 
@@ -818,7 +818,7 @@ export default function BeritaPage({ onNavigate }) {
 
                         setPage(1)
                       }}
-                      className="w-full inline-flex items-center justify-between text-[13.5px] font-semibold text-[#0c4a6e] hover:text-[#0284c7] transition-colors"
+                      className="w-full inline-flex items-center justify-between text-[13.5px] font-semibold text-[#0c4a6e] dark:text-slate-100 hover:text-[#0284c7] transition-colors"
                     >
 
                       <span>

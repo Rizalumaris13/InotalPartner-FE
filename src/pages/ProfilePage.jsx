@@ -567,7 +567,7 @@ export default function ProfilePage() {
           </div>
           <div className="h-9 w-24 bg-gray-200 rounded-xl animate-pulse" />
         </div>
-        <div className="bg-white border border-gray-200/80 rounded-2xl p-8 space-y-6">
+        <div className="bg-white dark:bg-slate-900 border border-gray-200/80 dark:border-slate-800 rounded-2xl p-8 space-y-6">
           <div className="flex items-center gap-6">
             <div className="w-24 h-24 rounded-2xl bg-gray-200 animate-pulse" />
             <div className="space-y-3 flex-1">
